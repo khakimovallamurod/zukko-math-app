@@ -113,7 +113,7 @@ internal object UzbekStrings : Strings {
         "pizza" -> "Kasr pitsasi"
         "sudoku" -> "Mini-sudoku"
         "tangram" -> "Shakl ustasi"
-        "adventure" -> adventureTitle
+        "practice" -> stepPractice
         else -> gameId
     }
     override fun gameSubtitle(gameId: String) = when (gameId) {
@@ -126,7 +126,7 @@ internal object UzbekStrings : Strings {
         "pizza" -> "Buyurtmaga mos bo‘laklarni tanla"
         "sudoku" -> "4×4, 6×6 yoki 9×9"
         "tangram" -> "7 bo‘lakdan shakl yig‘"
-        "adventure" -> "Xarita bo‘ylab bosqichma-bosqich"
+        "practice" -> "Xarita bo‘ylab bosqichma-bosqich"
         else -> ""
     }
     override fun questionProgress(current: Int, total: Int) = "$current / $total"
@@ -223,7 +223,7 @@ internal object UzbekStrings : Strings {
     override val ageTitle = "Necha yoshdasan?"
     override fun ageLabel(age: Int) = "$age yosh"
     override val ageRequired = "Yoshingni tanla"
-    override val personalPrivacyNote = "Ism, familiya va yosh faqat shu telefonda saqlanadi. Reytingda va boshqalarga faqat taxallusing ko‘rinadi."
+    override val personalPrivacyNote = "Ism, familiya va yosh faqat shu telefonda saqlanadi, hech qayerga yuborilmaydi."
     override val profileTitle = "Profil"
     override val editProfile = "Tahrirlash"
     override val save = "Saqlash"
@@ -262,4 +262,22 @@ internal object UzbekStrings : Strings {
     override val locked = "Yopiq"
     override val boss = "Boss"
     override fun difficultyName(index: Int) = listOf("Oson", "O‘rta", "Qiyin").getOrElse(index) { "" }
+
+    override val roadmapTitle = "Yo‘l xaritasi"
+    override val todayPath = "Bugungi yo‘l"
+    override val todayNew = "Yangi"
+    override val todayReview = "Takrorlash"
+    override val stepLearn = "Bilib ol"
+    override val stepPractice = "Mashq"
+    override val stepGame = "O‘yin"
+    override val stepLockedHint = "Avval oldingi qadamni bajar"
+    override val lessonNext = "Keyingisi"
+    override val lessonDone = "Mashqqa tayyorman!"
+    override val chest = "Xazina sandig‘i"
+    override val chestOpen = "Ochish"
+    override fun chestReward(coins: Int) = "Sandiqdan $coins tanga chiqdi!"
+    override val worldLocked = "Bu olam oldingi olam bossi yengilgach ochiladi"
+    override val freePlay = "Erkin o‘yinlar"
+    override val nameRequired = "Ismingni yoz"
+    override val allDoneToday = "Barcha bekatlar bajarilgan. Zo‘r!"
 }

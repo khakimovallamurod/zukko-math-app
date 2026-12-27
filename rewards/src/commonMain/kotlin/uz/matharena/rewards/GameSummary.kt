@@ -28,5 +28,7 @@ object GameIds {
     const val PIZZA = "pizza"
     const val SUDOKU = "sudoku"
     const val TANGRAM = "tangram"
-    const val ADVENTURE = "adventure"
+    const val PRACTICE = "practice"
+    /** Bosh ekrandagi yo'l xaritasi (o'yin emas, bo'lim). */
+    const val ROADMAP = "roadmap"
 }

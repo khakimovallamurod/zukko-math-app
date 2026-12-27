@@ -71,7 +71,10 @@ fun TangramScreen(viewModel: TangramViewModel, onExit: () -> Unit) {
             LevelList(state.solvedLevels, onOpen = { viewModel.onIntent(TangramIntent.OpenLevel(it)) })
             return@Column
         }
-        BackTopBar(strings.tangramLevelName(board.level.id), onBack = { viewModel.onIntent(TangramIntent.BackToLevels) })
+        BackTopBar(
+            strings.tangramLevelName(board.level.id),
+            onBack = { if (state.singleLevel) onExit() else viewModel.onIntent(TangramIntent.BackToLevels) },
+        )
         Column(
             Modifier.verticalScroll(rememberScrollState()).padding(MathArena.dimensions.screenPadding),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -83,9 +86,17 @@ fun TangramScreen(viewModel: TangramViewModel, onExit: () -> Unit) {
                 PuzzleSolved(
                     outcome = state.outcome,
                     saveStatus = state.saveStatus,
-                    primaryLabel = if (hasNext) strings.nextLevel else strings.levelsTitle,
+                    primaryLabel = when {
+                        state.singleLevel -> strings.continueAction
+                        hasNext -> strings.nextLevel
+                        else -> strings.levelsTitle
+                    },
                     onPrimary = {
-                        viewModel.onIntent(if (hasNext) TangramIntent.OpenLevel(levelIndex + 1) else TangramIntent.BackToLevels)
+                        when {
+                            state.singleLevel -> onExit()
+                            hasNext -> viewModel.onIntent(TangramIntent.OpenLevel(levelIndex + 1))
+                            else -> viewModel.onIntent(TangramIntent.BackToLevels)
+                        }
                     },
                     onHome = onExit,
                 )

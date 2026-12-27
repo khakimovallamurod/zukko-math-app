@@ -42,6 +42,11 @@ class LocalProfileRepository(
         }
     }
 
+    override suspend fun addRewards(xp: Int, coins: Int) {
+        require(xp >= 0 && coins >= 0)
+        withContext(ioDispatcher) { queries.addRewards(xp = xp.toLong(), coins = coins.toLong()) }
+    }
+
     override suspend fun updatePersonalInfo(personal: PersonalInfo) {
         withContext(ioDispatcher) {
             queries.updatePersonalInfo(personal.firstName, personal.lastName, personal.age?.toLong())

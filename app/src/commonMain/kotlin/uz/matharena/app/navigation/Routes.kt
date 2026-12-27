@@ -21,7 +21,7 @@ data object HomeRoute
 data object QuickMathTopicRoute
 
 @Serializable
-data class QuickMathRoute(val topicCode: String)
+data class QuickMathRoute(val topicCode: String, val stageId: String? = null)
 
 @Serializable
 data object SettingsRoute
@@ -38,19 +38,25 @@ data class SeriesRoute(
     val gameId: String,
     val topicCode: String? = null,
     val questionCount: Int,
-    /** Sarguzasht tuguni id va belgilangan qiyinlik (Difficulty nomi). */
+    /** Yo'l xaritasi bosqichi: yulduzlar shu id bilan saqlanadi. */
     val stageId: String? = null,
-    val difficulty: String? = null,
 )
 
 @Serializable
 data object ProfileRoute
 
+/** [size] — SudokuSize nomi; `null` bo'lsa o'lcham tanlanadi. */
 @Serializable
-data object SudokuRoute
+data class SudokuRoute(val size: String? = null, val stageId: String? = null)
 
 @Serializable
-data object TangramRoute
+data class TangramRoute(val level: Int? = null, val stageId: String? = null)
 
 @Serializable
-data object AdventureRoute
+data object FreePlayRoute
+
+@Serializable
+data class StationRoute(val stationId: String)
+
+@Serializable
+data class LessonRoute(val stationId: String)

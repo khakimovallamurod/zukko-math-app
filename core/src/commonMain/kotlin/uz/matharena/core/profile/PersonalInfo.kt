@@ -3,7 +3,7 @@ package uz.matharena.core.profile
 /**
  * Bolaning ismi, familiyasi va yoshi. **Faqat shu telefonda saqlanadi**, serverga yuborilmaydi,
  * reyting va boshqa o'quvchilarga ko'rsatilmaydi (2026-12-27 qarori, docs/00-reja.md 9-bo'lim).
- * Ism va familiya ixtiyoriy, yosh majburiy (1-bosqichda yaratilgan profillarda bo'sh bo'lishi mumkin).
+ * Ism majburiy; familiya va yosh ixtiyoriy (2026-12-27 qarori: profil — bolaning o'z ismi).
  */
 data class PersonalInfo(
     val firstName: String = "",
@@ -27,5 +27,6 @@ data class PersonalInfo(
         fun isValidAge(age: Int?): Boolean = age != null && age in ages
     }
 
-    val isValid: Boolean get() = isValidName(firstName) && isValidName(lastName) && isValidAge(age)
+    val isValid: Boolean
+        get() = firstName.isNotBlank() && isValidName(firstName) && isValidName(lastName) && (age == null || isValidAge(age))
 }

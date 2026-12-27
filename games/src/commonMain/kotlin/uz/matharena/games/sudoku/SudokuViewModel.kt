@@ -12,6 +12,7 @@ import kotlinx.coroutines.withContext
 import uz.matharena.core.model.Difficulty
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.mvi.MviViewModel
+import uz.matharena.core.stage.StageRepository
 import uz.matharena.core.time.AppClock
 import uz.matharena.core.time.MonotonicClock
 import uz.matharena.engine.game.GameId
@@ -47,16 +48,24 @@ sealed interface SudokuIntent {
 class SudokuViewModel(
     private val grade: GradeLevel,
     private val recorder: GameRecorder,
+    private val stageRepository: StageRepository,
     private val appClock: AppClock,
     private val monotonicClock: MonotonicClock,
     private val random: Random = Random.Default,
     /** 9×9 generatsiyasi asosiy oqimni band qilmasligi uchun. */
     private val computeDispatcher: CoroutineDispatcher = Dispatchers.Default,
+    /** Yo'l xaritasi bekati: o'lcham oldindan tanlangan, yechilsa 3 yulduz saqlanadi. */
+    initialSize: SudokuSize? = null,
+    private val stageId: String? = null,
 ) : MviViewModel<SudokuState, SudokuIntent, Nothing>(SudokuState()) {
 
     private var timer: Job? = null
     private var startedAt = 0L
     private var startedAtEpochMillis = 0L
+
+    init {
+        initialSize?.let(::start)
+    }
 
     override fun onIntent(intent: SudokuIntent) {
         when (intent) {
@@ -109,6 +118,7 @@ class SudokuViewModel(
         setState { copy(elapsedMillis = duration) }
         viewModelScope.launch {
             try {
+                stageId?.let { stageRepository.saveStars(it, 3) }
                 val (xp, coins) = rewardFor(puzzle.size)
                 val outcome = recorder.recordPuzzle(
                     gameId = GameId.SUDOKU,

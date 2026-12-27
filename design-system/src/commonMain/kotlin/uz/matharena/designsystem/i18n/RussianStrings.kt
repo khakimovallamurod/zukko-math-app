@@ -113,7 +113,7 @@ internal object RussianStrings : Strings {
         "pizza" -> "Пицца из дробей"
         "sudoku" -> "Мини-судоку"
         "tangram" -> "Мастер фигур"
-        "adventure" -> adventureTitle
+        "practice" -> stepPractice
         else -> gameId
     }
     override fun gameSubtitle(gameId: String) = when (gameId) {
@@ -126,7 +126,7 @@ internal object RussianStrings : Strings {
         "pizza" -> "Выбери куски по заказу"
         "sudoku" -> "4×4, 6×6 или 9×9"
         "tangram" -> "Собери фигуру из 7 частей"
-        "adventure" -> "Шаг за шагом по карте"
+        "practice" -> "Шаг за шагом по карте"
         else -> ""
     }
     override fun questionProgress(current: Int, total: Int) = "$current / $total"
@@ -244,7 +244,7 @@ internal object RussianStrings : Strings {
         else -> "лет"
     }
     override val ageRequired = "Выбери свой возраст"
-    override val personalPrivacyNote = "Имя, фамилия и возраст хранятся только на этом телефоне. В рейтинге и другим виден только твой ник."
+    override val personalPrivacyNote = "Имя, фамилия и возраст хранятся только на этом телефоне и никуда не отправляются."
     override val profileTitle = "Профиль"
     override val editProfile = "Изменить"
     override val save = "Сохранить"
@@ -283,4 +283,22 @@ internal object RussianStrings : Strings {
     override val locked = "Закрыто"
     override val boss = "Босс"
     override fun difficultyName(index: Int) = listOf("Легко", "Средне", "Трудно").getOrElse(index) { "" }
+
+    override val roadmapTitle = "Карта пути"
+    override val todayPath = "Путь на сегодня"
+    override val todayNew = "Новое"
+    override val todayReview = "Повторение"
+    override val stepLearn = "Узнай"
+    override val stepPractice = "Тренировка"
+    override val stepGame = "Игра"
+    override val stepLockedHint = "Сначала выполни предыдущий шаг"
+    override val lessonNext = "Дальше"
+    override val lessonDone = "Я готов к тренировке!"
+    override val chest = "Сундук с сокровищами"
+    override val chestOpen = "Открыть"
+    override fun chestReward(coins: Int) = "В сундуке $coins монет!"
+    override val worldLocked = "Этот мир откроется после победы над боссом предыдущего"
+    override val freePlay = "Свободная игра"
+    override val nameRequired = "Напиши своё имя"
+    override val allDoneToday = "Все станции пройдены. Отлично!"
 }

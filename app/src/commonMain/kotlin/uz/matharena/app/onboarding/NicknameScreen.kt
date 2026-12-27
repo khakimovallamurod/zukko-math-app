@@ -59,34 +59,19 @@ fun NicknameScreen(
             PersonalInfoFields(
                 info = state.personal,
                 onChange = { viewModel.onIntent(NicknameIntent.ChangePersonal(it)) },
-                showAgeError = state.submitAttempted,
+                showErrors = state.submitAttempted,
             )
             Text(strings.personalPrivacyNote, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
             Image(Images.avatar(state.avatarId), contentDescription = strings.avatarDescription, modifier = Modifier.size(112.dp))
             Text(strings.chooseAvatar, style = MaterialTheme.typography.titleMedium)
             AvatarPicker(selected = state.avatarId, onSelect = { viewModel.onIntent(NicknameIntent.SelectAvatar(it)) })
-            Text(strings.nicknameTitle, style = MaterialTheme.typography.titleMedium)
-            Text(strings.nicknameSubtitle, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
-            OutlinedTextField(
-                value = state.nickname,
-                onValueChange = { viewModel.onIntent(NicknameIntent.Change(it)) },
-                singleLine = true,
-                isError = !state.isValid,
-                supportingText = { if (!state.isValid) Text(strings.nicknameInvalid) },
-                textStyle = MaterialTheme.typography.titleLarge,
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, imeAction = ImeAction.Done),
-                modifier = Modifier.fillMaxWidth(),
-            )
-            TextButton(onClick = { viewModel.onIntent(NicknameIntent.Regenerate) }) {
-                Text(strings.nicknameRegenerate, style = MaterialTheme.typography.titleMedium)
-            }
             if (state.saveFailed) {
                 Text(strings.errorTitle, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyLarge)
             }
             PrimaryButton(
                 strings.startPlaying,
                 onClick = { viewModel.onIntent(NicknameIntent.Submit(language)) },
-                enabled = state.isValid && !state.isSaving,
+                enabled = !state.isSaving,
             )
         }
     }

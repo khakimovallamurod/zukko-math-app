@@ -24,7 +24,6 @@ import uz.matharena.core.model.GradeLevel
 import uz.matharena.engine.generator.TopicCodes
 import uz.matharena.engine.puzzle.SudokuSize
 import uz.matharena.engine.puzzle.Tangram
-import uz.matharena.games.adventure.Adventure
 import uz.matharena.games.common.GameRecorder
 import uz.matharena.games.common.SaveStatus
 import uz.matharena.games.series.SeriesIntent
@@ -54,15 +53,18 @@ class PuzzleGamesTest {
     @Test
     fun sudokuSolvedIsRecorded() = runTest(dispatcher) {
         val repository = FakePracticeRepository()
+        val stages = FakeStageRepository()
         val vm = SudokuViewModel(
             grade = GradeLevel(2),
             recorder = recorder(repository),
+            stageRepository = stages,
             appClock = FixedClock,
             monotonicClock = { testScheduler.currentTime },
             random = Random(1),
             computeDispatcher = dispatcher,
+            initialSize = SudokuSize.FOUR,
+            stageId = "r.g1.l2",
         )
-        vm.onIntent(SudokuIntent.Start(SudokuSize.FOUR))
         runCurrent()
         val puzzle = assertNotNull(vm.state.value.puzzle)
         val empty = puzzle.givens.indices.filter { !puzzle.isGiven(it) }
@@ -95,6 +97,7 @@ class PuzzleGamesTest {
         assertEquals("sudoku", record.gameId)
         assertEquals(TopicCodes.SUDOKU, record.topicCode)
         assertEquals(1, repository.progress.value.logicCorrect)
+        assertEquals(3, stages.stars.value["r.g1.l2"])
     }
 
     @Test
@@ -142,60 +145,6 @@ class PuzzleGamesTest {
         vm.onIntent(TangramIntent.TapCell(cell.x, cell.y))
         assertFalse(placement.piece in assertNotNull(vm.state.value.board).placed)
         assertEquals(placement.piece, vm.state.value.selectedPiece)
-    }
-
-    @Test
-    fun adventureNodesUnlockInOrder() {
-        val nodes = Adventure.nodes(GradeLevel(1))
-        assertEquals(2 * 3 + 1, nodes.size)
-        assertTrue(nodes.last().isBoss)
-        assertEquals(Difficulty.EASY, nodes.first().difficulty)
-        assertTrue(Adventure.isUnlocked(nodes, 0, emptyMap()))
-        assertFalse(Adventure.isUnlocked(nodes, 1, emptyMap()))
-        assertFalse(Adventure.isUnlocked(nodes, 1, mapOf(nodes[0].id to 0)))
-        assertTrue(Adventure.isUnlocked(nodes, 1, mapOf(nodes[0].id to 1)))
-        assertTrue(Adventure.nodes(GradeLevel(7)).isEmpty())
-        assertEquals(uz.matharena.games.adventure.AdventureWorld.SPACE, Adventure.worldFor(GradeLevel(4)))
-    }
-
-    private fun TestScope.seriesVm(
-        kind: SeriesKind,
-        repository: FakePracticeRepository,
-        stages: FakeStageRepository,
-        topic: String? = null,
-        stageId: String? = null,
-        fixed: Difficulty? = null,
-    ) = SeriesViewModel(
-        kind = kind,
-        grade = GradeLevel(1),
-        testTopic = topic,
-        questionCount = kind.defaultQuestionCount,
-        practiceRepository = repository,
-        recorder = recorder(repository),
-        stageRepository = stages,
-        stageId = stageId,
-        fixedDifficulty = fixed,
-        appClock = FixedClock,
-        monotonicClock = { testScheduler.currentTime },
-        random = Random(8),
-    )
-
-    @Test
-    fun adventureNodeUsesFixedDifficultyAndSavesStars() = runTest(dispatcher) {
-        val repository = FakePracticeRepository(difficulty = Difficulty.EASY)
-        val stages = FakeStageRepository()
-        val node = Adventure.nodes(GradeLevel(1))[2]
-        val vm = seriesVm(SeriesKind.ADVENTURE, repository, stages, node.topicCode, node.id, node.difficulty)
-        runCurrent()
-        repeat(SeriesKind.ADVENTURE.defaultQuestionCount) {
-            val q = assertNotNull(vm.state.value.question)
-            assertEquals(Difficulty.HARD, q.difficulty, "belgilangan qiyinlik o'zgarmaydi")
-            vm.onIntent(SeriesIntent.Choose(q.correctIndex))
-            advanceUntilIdle()
-        }
-        assertEquals(SeriesPhase.FINISHED, vm.state.value.phase)
-        assertEquals(3, stages.stars.value[node.id])
-        assertEquals("adventure", repository.saved.single().gameId)
     }
 
     @Test

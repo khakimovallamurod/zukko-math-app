@@ -39,12 +39,16 @@ class QuickMathViewModelTest {
     @AfterTest
     fun tearDown() = Dispatchers.resetMain()
 
+    private val stages = FakeStageRepository()
+
     private fun TestScope.viewModel(repository: PracticeRepository) = QuickMathViewModel(
         topicCode = "g3.multiply",
         grade = GradeLevel(3),
         practiceRepository = repository,
         recorder = GameRecorder(RecordGameResult(repository), repository, FixedClock, Random(9)),
+        stageRepository = stages,
         appClock = FixedClock,
+        stageId = "r.g3.t0.game",
         monotonicClock = { testScheduler.currentTime },
         random = Random(3),
     )
@@ -93,6 +97,7 @@ class QuickMathViewModelTest {
         assertEquals(result.xp, record.estimatedXp)
         assertEquals(2, record.totalCount)
         assertEquals(32, record.clientSessionId.length)
+        assertEquals(result.stars, stages.stars.value["r.g3.t0.game"])
         assertEquals(1, repository.progress.value.gamesFinished)
         assertTrue(Badge.FIRST_STEP.code in assertNotNull(finished.rewards).newBadges)
 

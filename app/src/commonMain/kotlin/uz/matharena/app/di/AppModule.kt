@@ -10,7 +10,6 @@ import uz.matharena.core.database.LocalPracticeRepository
 import uz.matharena.core.database.LocalProfileRepository
 import uz.matharena.core.database.LocalStageRepository
 import uz.matharena.core.database.MathArenaDatabase
-import uz.matharena.core.model.Difficulty
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.stage.StageRepository
 import uz.matharena.core.practice.PracticeRepository
@@ -19,7 +18,8 @@ import uz.matharena.core.time.AppClock
 import uz.matharena.core.time.MonotonicClock
 import uz.matharena.core.time.SystemAppClock
 import uz.matharena.core.time.SystemMonotonicClock
-import uz.matharena.games.adventure.AdventureViewModel
+import uz.matharena.engine.puzzle.SudokuSize
+import uz.matharena.games.roadmap.RoadmapViewModel
 import uz.matharena.games.common.GameRecorder
 import uz.matharena.games.sudoku.SudokuViewModel
 import uz.matharena.games.tangram.TangramViewModel
@@ -48,27 +48,46 @@ val appModule = module {
     viewModel { SettingsViewModel(get()) }
     viewModel { params ->
         QuickMathViewModel(
-            topicCode = params.get<String>(),
-            grade = GradeLevel(params.get<Int>()),
+            topicCode = params.get<String>(0),
+            grade = GradeLevel(params.get<Int>(1)),
             practiceRepository = get(),
             recorder = get(),
+            stageRepository = get(),
             appClock = get(),
             monotonicClock = get(),
+            stageId = params.values.getOrNull(2) as String?,
         )
     }
     viewModel { HomeViewModel(get(), get()) }
     viewModel { ProfileViewModel(get(), get(), get()) }
-    viewModel { AdventureViewModel(get()) }
     viewModel { params ->
-        SudokuViewModel(grade = GradeLevel(params.get<Int>()), recorder = get(), appClock = get(), monotonicClock = get())
+        RoadmapViewModel(
+            grade = GradeLevel(params.get<Int>(0)),
+            stageRepository = get(),
+            profileRepository = get(),
+            appClock = get(),
+        )
+    }
+    viewModel { params ->
+        SudokuViewModel(
+            grade = GradeLevel(params.get<Int>(0)),
+            recorder = get(),
+            stageRepository = get(),
+            appClock = get(),
+            monotonicClock = get(),
+            initialSize = (params.values.getOrNull(1) as String?)?.let { SudokuSize.valueOf(it) },
+            stageId = params.values.getOrNull(2) as String?,
+        )
     }
     viewModel { params ->
         TangramViewModel(
-            grade = GradeLevel(params.get<Int>()),
+            grade = GradeLevel(params.get<Int>(0)),
             stageRepository = get(),
             recorder = get(),
             appClock = get(),
             monotonicClock = get(),
+            initialLevel = params.values.getOrNull(1) as Int?,
+            stageId = params.values.getOrNull(2) as String?,
         )
     }
     viewModel { params ->
@@ -81,8 +100,7 @@ val appModule = module {
             practiceRepository = get(),
             recorder = get(),
             stageRepository = get(),
-            stageId = params.values[4] as String?,
-            fixedDifficulty = (params.values[5] as String?)?.let { name -> Difficulty.valueOf(name) },
+            stageId = params.values.getOrNull(4) as String?,
             appClock = get(),
             monotonicClock = get(),
         )

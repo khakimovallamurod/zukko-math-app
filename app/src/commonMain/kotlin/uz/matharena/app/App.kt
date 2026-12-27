@@ -26,8 +26,12 @@ import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import uz.matharena.app.badges.BadgesScreen
-import uz.matharena.app.home.HomeScreen
-import uz.matharena.app.navigation.AdventureRoute
+import uz.matharena.app.home.FreePlayScreen
+import uz.matharena.app.home.HomeHeader
+import uz.matharena.app.home.HomeViewModel
+import uz.matharena.app.navigation.FreePlayRoute
+import uz.matharena.app.navigation.LessonRoute
+import uz.matharena.app.navigation.StationRoute
 import uz.matharena.app.navigation.BadgesRoute
 import uz.matharena.app.navigation.SudokuRoute
 import uz.matharena.app.navigation.TangramRoute
@@ -63,8 +67,15 @@ import uz.matharena.designsystem.components.SpeechSettings
 import uz.matharena.designsystem.theme.MathArena
 import uz.matharena.designsystem.theme.MathArenaTheme
 import uz.matharena.games.quickmath.QuickMathScreen
-import uz.matharena.games.adventure.AdventureNode
-import uz.matharena.games.adventure.AdventureScreen
+import uz.matharena.games.roadmap.LessonScreen
+import uz.matharena.games.roadmap.LogicGame
+import uz.matharena.games.roadmap.Roadmap
+import uz.matharena.games.roadmap.RoadmapIntent
+import uz.matharena.games.roadmap.RoadmapScreen
+import uz.matharena.games.roadmap.RoadmapViewModel
+import uz.matharena.games.roadmap.Station
+import uz.matharena.games.roadmap.StationScreen
+import uz.matharena.games.roadmap.TopicGame
 import uz.matharena.games.quickmath.QuickMathTopicScreen
 import uz.matharena.games.sudoku.SudokuScreen
 import uz.matharena.games.tangram.TangramScreen
@@ -134,13 +145,71 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
         }
         composable<HomeRoute> {
             WithProfile(appState, retry) { profile ->
-                HomeScreen(
-                    profile = profile,
-                    viewModel = koinViewModel(),
-                    onGame = { gameId -> navController.navigate(routeForGame(gameId)) },
-                    onBadges = { navController.navigate(BadgesRoute) },
-                    onProfile = { navController.navigate(ProfileRoute) },
-                    onSettings = { navController.navigate(SettingsRoute) },
+                val homeViewModel = koinViewModel<HomeViewModel>()
+                RoadmapScreen(
+                    grade = profile.grade,
+                    viewModel = koinViewModel { parametersOf(profile.grade.value) },
+                    header = {
+                        HomeHeader(
+                            profile = profile,
+                            viewModel = homeViewModel,
+                            onProfile = { navController.navigate(ProfileRoute) },
+                            onSettings = { navController.navigate(SettingsRoute) },
+                        )
+                    },
+                    onStation = { station -> navController.navigate(routeForStation(station)) },
+                    onFreePlay = { navController.navigate(FreePlayRoute) },
+                )
+            }
+        }
+        composable<FreePlayRoute> {
+            FreePlayScreen(
+                onGame = { gameId -> navController.navigate(routeForGame(gameId)) },
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable<StationRoute> { entry ->
+            val route = entry.toRoute<StationRoute>()
+            val station = Roadmap.station(route.stationId) as? Station.Topic
+            WithProfile(appState, retry) { profile ->
+                if (station == null) {
+                    ErrorView(onRetry = { navController.popBackStack() })
+                } else {
+                    StationScreen(
+                        station = station,
+                        viewModel = koinViewModel { parametersOf(profile.grade.value) },
+                        onLearn = { navController.navigate(LessonRoute(station.id)) },
+                        onPractice = {
+                            navController.navigate(
+                                SeriesRoute(GameIds.PRACTICE, station.topicCode, SeriesKind.PRACTICE.defaultQuestionCount, station.practiceKey),
+                            )
+                        },
+                        onGame = {
+                            navController.navigate(
+                                when (station.game) {
+                                    TopicGame.BRIDGE ->
+                                        SeriesRoute(GameIds.BRIDGE, station.topicCode, SeriesKind.BRIDGE.defaultQuestionCount, station.gameKey)
+                                    TopicGame.QUICK_MATH -> QuickMathRoute(station.topicCode, station.gameKey)
+                                },
+                            )
+                        },
+                        onBack = { navController.popBackStack() },
+                    )
+                }
+            }
+        }
+        composable<LessonRoute> { entry ->
+            val route = entry.toRoute<LessonRoute>()
+            val station = Roadmap.station(route.stationId) as? Station.Topic
+            WithProfile(appState, retry) { profile ->
+                val roadmapViewModel = koinViewModel<RoadmapViewModel> { parametersOf(profile.grade.value) }
+                LessonScreen(
+                    topicCode = station?.topicCode.orEmpty(),
+                    onDone = {
+                        roadmapViewModel.onIntent(RoadmapIntent.CompleteLesson(route.stationId))
+                        navController.popBackStack()
+                    },
+                    onBack = { navController.popBackStack() },
                 )
             }
         }
@@ -168,29 +237,21 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                 )
             }
         }
-        composable<SudokuRoute> {
+        composable<SudokuRoute> { entry ->
+            val route = entry.toRoute<SudokuRoute>()
             WithProfile(appState, retry) { profile ->
                 SudokuScreen(
-                    viewModel = koinViewModel { parametersOf(profile.grade.value) },
-                    onExit = { navController.popBackStack<HomeRoute>(inclusive = false) },
+                    viewModel = koinViewModel { parametersOf(profile.grade.value, route.size, route.stageId) },
+                    onExit = { navController.popBackStack() },
                 )
             }
         }
-        composable<TangramRoute> {
+        composable<TangramRoute> { entry ->
+            val route = entry.toRoute<TangramRoute>()
             WithProfile(appState, retry) { profile ->
                 TangramScreen(
-                    viewModel = koinViewModel { parametersOf(profile.grade.value) },
-                    onExit = { navController.popBackStack<HomeRoute>(inclusive = false) },
-                )
-            }
-        }
-        composable<AdventureRoute> {
-            WithProfile(appState, retry) { profile ->
-                AdventureScreen(
-                    grade = profile.grade,
-                    viewModel = koinViewModel(),
-                    onPlay = { node -> navController.navigate(routeForNode(node)) },
-                    onBack = { navController.popBackStack() },
+                    viewModel = koinViewModel { parametersOf(profile.grade.value, route.level, route.stageId) },
+                    onExit = { navController.popBackStack() },
                 )
             }
         }
@@ -199,9 +260,9 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
             WithProfile(appState, retry) { profile ->
                 SeriesScreen(
                     viewModel = koinViewModel {
-                        parametersOf(route.gameId, profile.grade.value, route.topicCode, route.questionCount, route.stageId, route.difficulty)
+                        parametersOf(route.gameId, profile.grade.value, route.topicCode, route.questionCount, route.stageId)
                     },
-                    onExit = { navController.popBackStack<HomeRoute>(inclusive = false) },
+                    onExit = { navController.popBackStack() },
                 )
             }
         }
@@ -218,8 +279,8 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
             val route = entry.toRoute<QuickMathRoute>()
             WithProfile(appState, retry) { profile ->
                 QuickMathScreen(
-                    viewModel = koinViewModel { parametersOf(route.topicCode, profile.grade.value) },
-                    onExit = { navController.popBackStack<HomeRoute>(inclusive = false) },
+                    viewModel = koinViewModel { parametersOf(route.topicCode, profile.grade.value, route.stageId) },
+                    onExit = { navController.popBackStack() },
                 )
             }
         }
@@ -231,25 +292,25 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
     }
 }
 
-private fun routeForNode(node: AdventureNode): SeriesRoute =
-    if (node.isBoss) {
-        SeriesRoute(GameIds.BOSS, questionCount = SeriesKind.BOSS.defaultQuestionCount, stageId = node.id)
-    } else {
-        SeriesRoute(
-            GameIds.ADVENTURE,
-            topicCode = node.topicCode,
-            questionCount = SeriesKind.ADVENTURE.defaultQuestionCount,
-            stageId = node.id,
-            difficulty = node.difficulty.name,
-        )
+/** Yo'l xaritasi bekatini ochish (sandiq RoadmapScreen ichida ochiladi). */
+private fun routeForStation(station: Station): Any = when (station) {
+    is Station.Topic -> StationRoute(station.id)
+    is Station.Boss -> SeriesRoute(GameIds.BOSS, questionCount = SeriesKind.BOSS.defaultQuestionCount, stageId = station.id)
+    is Station.Chest -> HomeRoute
+    is Station.Logic -> when (val game = station.game) {
+        LogicGame.Sequence -> SeriesRoute(GameIds.SEQUENCE, questionCount = SeriesKind.SEQUENCE.defaultQuestionCount, stageId = station.id)
+        LogicGame.Balance -> SeriesRoute(GameIds.BALANCE, questionCount = SeriesKind.BALANCE.defaultQuestionCount, stageId = station.id)
+        LogicGame.Pizza -> SeriesRoute(GameIds.PIZZA, questionCount = SeriesKind.PIZZA.defaultQuestionCount, stageId = station.id)
+        is LogicGame.Sudoku -> SudokuRoute(game.size.name, station.id)
+        is LogicGame.Tangram -> TangramRoute(game.levelIndex, station.id)
     }
+}
 
 private fun routeForGame(gameId: String): Any = when (gameId) {
     GameIds.QUICK_MATH -> QuickMathTopicRoute
     GameIds.TEST -> TestSetupRoute
-    GameIds.SUDOKU -> SudokuRoute
-    GameIds.TANGRAM -> TangramRoute
-    GameIds.ADVENTURE -> AdventureRoute
+    GameIds.SUDOKU -> SudokuRoute()
+    GameIds.TANGRAM -> TangramRoute()
     else -> {
         val kind = requireNotNull(SeriesKind.fromGameId(gameId)) { "Noma'lum o'yin: $gameId" }
         SeriesRoute(gameId, topicCode = null, questionCount = kind.defaultQuestionCount)

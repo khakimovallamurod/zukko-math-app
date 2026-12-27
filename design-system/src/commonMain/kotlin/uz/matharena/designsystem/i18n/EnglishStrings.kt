@@ -113,7 +113,7 @@ internal object EnglishStrings : Strings {
         "pizza" -> "Fraction Pizza"
         "sudoku" -> "Mini Sudoku"
         "tangram" -> "Shape Master"
-        "adventure" -> adventureTitle
+        "practice" -> stepPractice
         else -> gameId
     }
     override fun gameSubtitle(gameId: String) = when (gameId) {
@@ -126,7 +126,7 @@ internal object EnglishStrings : Strings {
         "pizza" -> "Pick the slices for the order"
         "sudoku" -> "4×4, 6×6 or 9×9"
         "tangram" -> "Build a shape from 7 pieces"
-        "adventure" -> "Step by step across the map"
+        "practice" -> "Step by step across the map"
         else -> ""
     }
     override fun questionProgress(current: Int, total: Int) = "$current / $total"
@@ -227,7 +227,7 @@ internal object EnglishStrings : Strings {
     override val ageTitle = "How old are you?"
     override fun ageLabel(age: Int) = "$age years"
     override val ageRequired = "Choose your age"
-    override val personalPrivacyNote = "Your name and age are stored only on this phone. Rankings and other players see only your nickname."
+    override val personalPrivacyNote = "Your name and age are stored only on this phone and are never sent anywhere."
     override val profileTitle = "Profile"
     override val editProfile = "Edit"
     override val save = "Save"
@@ -266,4 +266,22 @@ internal object EnglishStrings : Strings {
     override val locked = "Locked"
     override val boss = "Boss"
     override fun difficultyName(index: Int) = listOf("Easy", "Medium", "Hard").getOrElse(index) { "" }
+
+    override val roadmapTitle = "Path map"
+    override val todayPath = "Today's path"
+    override val todayNew = "New"
+    override val todayReview = "Review"
+    override val stepLearn = "Learn"
+    override val stepPractice = "Practice"
+    override val stepGame = "Play"
+    override val stepLockedHint = "Finish the previous step first"
+    override val lessonNext = "Next"
+    override val lessonDone = "I'm ready to practise!"
+    override val chest = "Treasure chest"
+    override val chestOpen = "Open"
+    override fun chestReward(coins: Int) = "The chest had $coins coins!"
+    override val worldLocked = "This world opens after you beat the previous world's boss"
+    override val freePlay = "Free play"
+    override val nameRequired = "Write your name"
+    override val allDoneToday = "All stations done. Great!"
 }

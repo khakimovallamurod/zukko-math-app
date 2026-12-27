@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -28,40 +29,31 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uz.matharena.core.profile.Profile
+import uz.matharena.designsystem.components.BackTopBar
 import uz.matharena.designsystem.components.Images
 import uz.matharena.designsystem.components.StatChip
 import uz.matharena.designsystem.components.XpBar
 import uz.matharena.designsystem.i18n.Strings
 import uz.matharena.designsystem.theme.MathArena
 import uz.matharena.engine.score.LevelProgress
-import uz.matharena.rewards.Badge
 import uz.matharena.rewards.DailyTask
 import uz.matharena.rewards.GameIds
 
-private val homeGames = listOf(
-    GameIds.ADVENTURE, GameIds.QUICK_MATH,
-    GameIds.BRIDGE, GameIds.SEQUENCE,
-    GameIds.BALANCE, GameIds.PIZZA,
-    GameIds.SUDOKU, GameIds.TANGRAM,
-    GameIds.BOSS, GameIds.TEST,
+private val freePlayGames = listOf(
+    GameIds.QUICK_MATH, GameIds.BRIDGE,
+    GameIds.SEQUENCE, GameIds.BALANCE,
+    GameIds.PIZZA, GameIds.SUDOKU,
+    GameIds.TANGRAM, GameIds.BOSS,
+    GameIds.TEST,
 )
 
+/** Yo'l xaritasi tepasi: avatar va ism (profilga), streak, tangalar, sozlamalar, daraja, kunlik topshiriq. */
 @Composable
-fun HomeScreen(
-    profile: Profile,
-    viewModel: HomeViewModel,
-    onGame: (gameId: String) -> Unit,
-    onBadges: () -> Unit,
-    onProfile: () -> Unit,
-    onSettings: () -> Unit,
-) {
+fun HomeHeader(profile: Profile, viewModel: HomeViewModel, onProfile: () -> Unit, onSettings: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val strings = MathArena.strings
     val level = LevelProgress.fromTotalXp(profile.totalXp)
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(MathArena.dimensions.screenPadding),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Image(
                 Images.avatar(profile.avatarId),
@@ -69,8 +61,8 @@ fun HomeScreen(
                 modifier = Modifier.size(56.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onProfile),
             )
             Column(Modifier.weight(1f).clickable(onClick = onProfile)) {
-                Text(profile.nickname, style = MaterialTheme.typography.titleLarge)
-                Text(strings.gradeLabel(profile.grade.value), style = MaterialTheme.typography.bodyMedium, color = MathArena.extraColors.muted)
+                Text(profile.displayName, style = MaterialTheme.typography.titleLarge)
+                Text(strings.level(level.level), style = MaterialTheme.typography.bodyMedium)
             }
             StatChip(Images.fire, state.streakDays.toString(), strings.streakDescription(state.streakDays))
             StatChip(Images.coin, profile.coins.toString(), strings.coinsDescription)
@@ -78,41 +70,27 @@ fun HomeScreen(
                 Icon(Images.settings, contentDescription = strings.settings, modifier = Modifier.size(26.dp))
             }
         }
+        DailyTaskCard(state, level)
+    }
+}
 
-        SurfaceCard {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(strings.level(level.level), style = MaterialTheme.typography.titleMedium)
-                Text(strings.xpProgress(level.xpIntoLevel, level.xpForNextLevel), style = MaterialTheme.typography.bodyMedium)
-            }
-            XpBar(level.fraction)
-        }
-
-        DailyTaskCard(state)
-
-        Text(strings.gamesTitle, style = MaterialTheme.typography.headlineSmall)
-        homeGames.chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { gameId -> GameCard(gameId, onClick = { onGame(gameId) }, modifier = Modifier.weight(1f)) }
-            }
-        }
-
-        Card(
-            onClick = onBadges,
-            shape = MaterialTheme.shapes.medium,
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            modifier = Modifier.fillMaxWidth(),
+/** Yo'l xaritasidan tashqari, istalgan o'yinni o'ynash. */
+@Composable
+fun FreePlayScreen(onGame: (gameId: String) -> Unit, onBack: () -> Unit) {
+    val strings = MathArena.strings
+    Column(Modifier.fillMaxSize()) {
+        BackTopBar(strings.freePlay, onBack)
+        Column(
+            Modifier.verticalScroll(rememberScrollState()).padding(MathArena.dimensions.screenPadding),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Image(Images.trophy, contentDescription = null, modifier = Modifier.size(40.dp))
-                Text(
-                    "${strings.badgesTitle}: ${state.badgesEarned} / ${Badge.entries.size}",
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(start = 12.dp),
-                )
+            freePlayGames.chunked(2).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    row.forEach { gameId -> GameCard(gameId, onClick = { onGame(gameId) }, modifier = Modifier.weight(1f)) }
+                    if (row.size == 1) Spacer(Modifier.weight(1f))
+                }
             }
         }
-
-        Text(strings.unsyncedNote, style = MaterialTheme.typography.bodySmall, color = MathArena.extraColors.muted)
     }
 }
 
@@ -128,9 +106,14 @@ private fun SurfaceCard(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun DailyTaskCard(state: HomeState) {
+private fun DailyTaskCard(state: HomeState, level: LevelProgress) {
     val strings = MathArena.strings
     SurfaceCard {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(strings.level(level.level), style = MaterialTheme.typography.titleSmall)
+            Text(strings.xpProgress(level.xpIntoLevel, level.xpForNextLevel), style = MaterialTheme.typography.bodySmall)
+        }
+        XpBar(level.fraction)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Image(Images.gift, contentDescription = null, modifier = Modifier.size(32.dp))
             Text(strings.dailyTaskTitle, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 8.dp).weight(1f))

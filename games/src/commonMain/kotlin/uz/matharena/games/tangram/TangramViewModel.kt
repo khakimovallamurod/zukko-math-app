@@ -21,6 +21,8 @@ import uz.matharena.games.common.PuzzleOutcome
 import uz.matharena.games.common.SaveStatus
 
 data class TangramState(
+    /** Yo'l xaritasidan ochilgan: bosqichlar ro'yxati va "keyingi bosqich" ko'rsatilmaydi. */
+    val singleLevel: Boolean = false,
     /** Tanlangan bosqich; `null` — bosqichlar ro'yxati. */
     val levelIndex: Int? = null,
     val board: TangramBoard? = null,
@@ -50,7 +52,10 @@ class TangramViewModel(
     private val recorder: GameRecorder,
     private val appClock: AppClock,
     private val monotonicClock: MonotonicClock,
-) : MviViewModel<TangramState, TangramIntent, Nothing>(TangramState()) {
+    /** Yo'l xaritasi bekati: bitta bosqich ochiladi, yechilsa [stageId] ga ham 3 yulduz. */
+    initialLevel: Int? = null,
+    private val stageId: String? = null,
+) : MviViewModel<TangramState, TangramIntent, Nothing>(TangramState(singleLevel = initialLevel != null)) {
 
     private var startedAt = 0L
     private var startedAtEpochMillis = 0L
@@ -59,6 +64,7 @@ class TangramViewModel(
         stageRepository.observeStars()
             .onEach { stars -> setState { copy(solvedLevels = stars.filterValues { it > 0 }.keys) } }
             .launchIn(viewModelScope)
+        initialLevel?.let(::open)
     }
 
     override fun onIntent(intent: TangramIntent) {
@@ -123,6 +129,7 @@ class TangramViewModel(
         viewModelScope.launch {
             try {
                 stageRepository.saveStars(stageId(board.level.id), 3)
+                stageId?.let { stageRepository.saveStars(it, 3) }
                 val outcome = recorder.recordPuzzle(
                     gameId = GameId.TANGRAM,
                     topicCode = TopicCodes.TANGRAM,

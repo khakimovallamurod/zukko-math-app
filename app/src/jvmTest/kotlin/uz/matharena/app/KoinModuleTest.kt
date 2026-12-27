@@ -23,7 +23,7 @@ import uz.matharena.core.practice.PracticeRepository
 import uz.matharena.core.profile.ProfileRepository
 import uz.matharena.games.quickmath.QuickMathViewModel
 import uz.matharena.games.series.SeriesViewModel
-import uz.matharena.games.adventure.AdventureViewModel
+import uz.matharena.games.roadmap.RoadmapViewModel
 import uz.matharena.games.sudoku.SudokuViewModel
 import uz.matharena.games.tangram.TangramViewModel
 import uz.matharena.app.home.HomeViewModel
@@ -50,16 +50,18 @@ class KoinModuleTest {
         assertNotNull(koin.get<AppViewModel>())
         assertNotNull(koin.get<SettingsViewModel>())
         assertNotNull(koin.get<NicknameViewModel> { parametersOf(1) })
-        assertNotNull(koin.get<QuickMathViewModel> { parametersOf("g1.add20", 1) })
+        assertNotNull(koin.get<QuickMathViewModel> { parametersOf("g1.add20", 1, null) })
         assertNotNull(koin.get<HomeViewModel>())
         assertNotNull(koin.get<ProfileViewModel>())
-        assertNotNull(koin.get<SeriesViewModel> { parametersOf("adventure", 1, "g1.add20", 8, "adv.g1.add20.HARD", "HARD") })
-        assertNotNull(koin.get<SeriesViewModel> { parametersOf("pizza", 3, null, 10, null, null) })
-        assertNotNull(koin.get<SudokuViewModel> { parametersOf(2) })
-        assertNotNull(koin.get<TangramViewModel> { parametersOf(2) })
-        assertNotNull(koin.get<AdventureViewModel>())
-        assertNotNull(koin.get<SeriesViewModel> { parametersOf("bridge", 2, null, 10, null, null) })
-        assertNotNull(koin.get<SeriesViewModel> { parametersOf("test", 3, "g3.divide", 20, null, null) })
+        assertNotNull(koin.get<SeriesViewModel> { parametersOf("practice", 1, "g1.add20", 8, "r.g1.t0.practice") })
+        assertNotNull(koin.get<SeriesViewModel> { parametersOf("pizza", 3, null, 10, null) })
+        assertNotNull(koin.get<SudokuViewModel> { parametersOf(2, null, null) })
+        assertNotNull(koin.get<TangramViewModel> { parametersOf(2, null, null) })
+        assertNotNull(koin.get<TangramViewModel> { parametersOf(2, 1, "r.g2.l1") })
+        assertNotNull(koin.get<RoadmapViewModel> { parametersOf(2) })
+        assertNotNull(koin.get<QuickMathViewModel> { parametersOf("g1.add20", 1, "r.g1.t1.game") })
+        assertNotNull(koin.get<SeriesViewModel> { parametersOf("bridge", 2, "g2.add100", 10, "r.g2.t0.game") })
+        assertNotNull(koin.get<SeriesViewModel> { parametersOf("test", 3, "g3.divide", 20, null) })
         koin.close()
     }
 }

@@ -57,7 +57,7 @@ object Images {
         "pizza" to Res.drawable.game_pizza,
         "sudoku" to Res.drawable.game_sudoku,
         "tangram" to Res.drawable.game_tangram,
-        "adventure" to Res.drawable.game_adventure,
+        "practice" to Res.drawable.game_adventure,
     )
 
     /** Sarguzasht olamlari foni: 0 — o'rmon, 1 — tog', 2 — dengiz, 3 — kosmos. */

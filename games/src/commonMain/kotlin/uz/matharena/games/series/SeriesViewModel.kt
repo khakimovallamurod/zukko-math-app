@@ -6,7 +6,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import uz.matharena.core.model.Difficulty
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.mvi.MviViewModel
 import uz.matharena.core.practice.PracticeRepository
@@ -61,10 +60,8 @@ class SeriesViewModel(
     private val practiceRepository: PracticeRepository,
     private val recorder: GameRecorder,
     private val stageRepository: StageRepository,
-    /** Sarguzasht xaritasi tuguni: natija yulduzlari shu id bilan saqlanadi. */
+    /** Yo'l xaritasi bosqichi: natija yulduzlari shu id bilan saqlanadi. */
     private val stageId: String? = null,
-    /** Belgilangan qiyinlik (sarguzasht tuguni); `null` — saqlangan holatdan. */
-    private val fixedDifficulty: Difficulty? = null,
     private val appClock: AppClock,
     private val monotonicClock: MonotonicClock,
     private val random: Random = Random.Default,
@@ -105,7 +102,7 @@ class SeriesViewModel(
             val newSession = SeriesGame(kind, questionCount).newSession(
                 GameConfig(
                     topicCode = topicCode,
-                    startDifficulty = fixedDifficulty ?: kind.startDifficulty(progress.difficulty),
+                    startDifficulty = kind.startDifficulty(progress.difficulty),
                     xpTodayBefore = progress.xpToday,
                     seed = random.nextLong(),
                     startedAtMillis = monotonicClock.nowMillis(),

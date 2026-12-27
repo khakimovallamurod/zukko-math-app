@@ -8,6 +8,7 @@ import kotlinx.coroutines.launch
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.mvi.MviViewModel
 import uz.matharena.core.practice.PracticeRepository
+import uz.matharena.core.stage.StageRepository
 import uz.matharena.core.time.AppClock
 import uz.matharena.core.time.MonotonicClock
 import uz.matharena.engine.game.GameConfig
@@ -51,8 +52,11 @@ class QuickMathViewModel(
     private val grade: GradeLevel,
     private val practiceRepository: PracticeRepository,
     private val recorder: GameRecorder,
+    private val stageRepository: StageRepository,
     private val appClock: AppClock,
     private val monotonicClock: MonotonicClock,
+    /** Yo'l xaritasi bekati: natija yulduzlari shu id bilan saqlanadi. */
+    private val stageId: String? = null,
     private val random: Random = Random.Default,
 ) : MviViewModel<QuickMathState, QuickMathIntent, Nothing>(QuickMathState()) {
 
@@ -154,6 +158,7 @@ class QuickMathViewModel(
         }
         if (result.answers.isEmpty()) return
         try {
+            stageId?.let { stageRepository.saveStars(it, result.stars) }
             val rewards = recorder.record(result, grade, startedAtEpochMillis)
             setState { copy(saveStatus = SaveStatus.SAVED, rewards = rewards) }
         } catch (e: Exception) {

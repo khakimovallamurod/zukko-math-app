@@ -50,13 +50,12 @@ fun ProfileScreen(profile: Profile, viewModel: ProfileViewModel, onBadges: () ->
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Image(Images.avatar(profile.avatarId), contentDescription = strings.avatarDescription, modifier = Modifier.size(120.dp).clip(CircleShape))
-            Text(personal.fullName.ifEmpty { profile.nickname }, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+            Text(profile.displayName, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
             Text("${strings.level(level.level)} · ${strings.gradeLabel(profile.grade.value)}", style = MaterialTheme.typography.titleMedium)
             XpBar(level.fraction)
             Text(strings.xpProgress(level.xpIntoLevel, level.xpForNextLevel), style = MaterialTheme.typography.bodyMedium)
 
             InfoCard {
-                InfoRow(strings.nicknameLabel, profile.nickname)
                 InfoRow(strings.firstNameLabel, personal.firstName.ifEmpty { strings.notSet })
                 InfoRow(strings.lastNameLabel, personal.lastName.ifEmpty { strings.notSet })
                 InfoRow(strings.ageTitle, personal.age?.let { strings.ageLabel(it) } ?: strings.notSet)
@@ -88,7 +87,7 @@ fun ProfileScreen(profile: Profile, viewModel: ProfileViewModel, onBadges: () ->
                     PersonalInfoFields(
                         info = editing,
                         onChange = { viewModel.onIntent(ProfileIntent.ChangeEditing(it)) },
-                        showAgeError = state.editAttempted,
+                        showErrors = state.editAttempted,
                     )
                     if (state.saveFailed) Text(strings.saveFailed, color = MaterialTheme.colorScheme.error)
                 }

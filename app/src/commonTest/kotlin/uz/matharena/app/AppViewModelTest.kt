@@ -51,6 +51,7 @@ class AppViewModelTest {
             profile.value = Profile(nickname, avatarId, grade, language, ThemeMode.SYSTEM, totalXp = 0, coins = 0, personal = personal)
         }
         override suspend fun updatePersonalInfo(personal: PersonalInfo) = profile.update { it?.copy(personal = personal) }
+        override suspend fun addRewards(xp: Int, coins: Int) = profile.update { it?.copy(totalXp = it.totalXp + xp, coins = it.coins + coins) }
         override suspend fun updateGrade(grade: GradeLevel) = profile.update { it?.copy(grade = grade) }
         override suspend fun updateLanguage(language: AppLanguage) = profile.update { it?.copy(language = language) }
         override suspend fun updateThemeMode(mode: ThemeMode) = profile.update { it?.copy(themeMode = mode) }
@@ -71,7 +72,7 @@ class AppViewModelTest {
         nickname.onIntent(NicknameIntent.Change("Lochin7"))
         nickname.onIntent(NicknameIntent.SelectAvatar(5))
         nickname.onIntent(NicknameIntent.Submit(AppLanguage.RUSSIAN))
-        assertEquals(null, profiles.profile.value, "yoshsiz profil yaratilmaydi")
+        assertEquals(null, profiles.profile.value, "ismsiz profil yaratilmaydi")
         assertEquals(true, nickname.state.value.submitAttempted)
         nickname.onIntent(NicknameIntent.ChangePersonal(PersonalInfo("Ali", "Valiyev", 8)))
         val effects = mutableListOf<NicknameEffect>()

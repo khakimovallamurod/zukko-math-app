@@ -62,9 +62,9 @@ class ProfileViewModelTest {
         assertEquals(9, profiles.profile.value!!.avatarId)
 
         vm.onIntent(ProfileIntent.StartEdit(profiles.profile.value!!.personal))
-        vm.onIntent(ProfileIntent.ChangeEditing(PersonalInfo("Ali", "Valiyev", null)))
+        vm.onIntent(ProfileIntent.ChangeEditing(PersonalInfo("", "Valiyev", 9)))
         vm.onIntent(ProfileIntent.SaveEdit)
-        assertNotNull(vm.state.value.editing, "yoshsiz saqlanmaydi")
+        assertNotNull(vm.state.value.editing, "ismsiz saqlanmaydi")
         assertEquals(PersonalInfo("Ali", "", 8), profiles.profile.value!!.personal)
 
         vm.onIntent(ProfileIntent.ChangeEditing(PersonalInfo("Ali", "Valiyev", 9)))

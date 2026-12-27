@@ -28,4 +28,7 @@ interface ProfileRepository {
     suspend fun updateVoiceEnabled(enabled: Boolean)
 
     suspend fun updatePersonalInfo(personal: PersonalInfo)
+
+    /** O'yindan tashqari mukofot (masalan, xazina sandig'i). */
+    suspend fun addRewards(xp: Int, coins: Int)
 }

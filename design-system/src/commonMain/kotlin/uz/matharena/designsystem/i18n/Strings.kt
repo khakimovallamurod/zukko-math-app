@@ -180,6 +180,25 @@ interface Strings {
     val locked: String
     val boss: String
     fun difficultyName(index: Int): String
+
+    // Yo'l xaritasi
+    val roadmapTitle: String
+    val todayPath: String
+    val todayNew: String
+    val todayReview: String
+    val stepLearn: String
+    val stepPractice: String
+    val stepGame: String
+    val stepLockedHint: String
+    val lessonNext: String
+    val lessonDone: String
+    val chest: String
+    val chestOpen: String
+    fun chestReward(coins: Int): String
+    val worldLocked: String
+    val freePlay: String
+    val nameRequired: String
+    val allDoneToday: String
 }
 
 fun stringsFor(language: AppLanguage): Strings = when (language) {

@@ -13,7 +13,7 @@ enum class GameId(val key: String) {
     PIZZA("pizza"),
     SUDOKU("sudoku"),
     TANGRAM("tangram"),
-    ADVENTURE("adventure"),
+    PRACTICE("practice"),
 }
 
 /** O'yin qoidalari. `null` — cheklov yo'q. */
