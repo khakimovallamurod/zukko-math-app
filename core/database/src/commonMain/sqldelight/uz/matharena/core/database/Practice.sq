@@ -1,0 +1,33 @@
+CREATE TABLE PendingSession (
+    client_session_id TEXT NOT NULL PRIMARY KEY,
+    game_id TEXT NOT NULL,
+    grade INTEGER NOT NULL,
+    topic_code TEXT NOT NULL,
+    started_at INTEGER NOT NULL,
+    duration_ms INTEGER NOT NULL,
+    correct_count INTEGER NOT NULL,
+    total_count INTEGER NOT NULL,
+    estimated_xp INTEGER NOT NULL,
+    estimated_coins INTEGER NOT NULL,
+    final_difficulty TEXT NOT NULL,
+    day_tashkent INTEGER NOT NULL
+);
+
+CREATE TABLE TopicState (
+    topic_code TEXT NOT NULL PRIMARY KEY,
+    difficulty TEXT NOT NULL,
+    xp_day INTEGER NOT NULL,
+    xp_today INTEGER NOT NULL
+);
+
+insertSession:
+INSERT INTO PendingSession VALUES ?;
+
+countSessions:
+SELECT COUNT(*) FROM PendingSession;
+
+selectTopicState:
+SELECT * FROM TopicState WHERE topic_code = ?;
+
+upsertTopicState:
+INSERT OR REPLACE INTO TopicState (topic_code, difficulty, xp_day, xp_today) VALUES (?, ?, ?, ?);

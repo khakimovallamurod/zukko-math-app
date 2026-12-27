@@ -1,0 +1,30 @@
+package uz.matharena.app.settings
+
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
+import uz.matharena.core.model.AppLanguage
+import uz.matharena.core.model.GradeLevel
+import uz.matharena.core.model.ThemeMode
+import uz.matharena.core.mvi.MviViewModel
+import uz.matharena.core.profile.ProfileRepository
+
+sealed interface SettingsIntent {
+    data class ChangeLanguage(val language: AppLanguage) : SettingsIntent
+    data class ChangeTheme(val mode: ThemeMode) : SettingsIntent
+    data class ChangeGrade(val grade: GradeLevel) : SettingsIntent
+}
+
+/** Sozlamalar profilda saqlanadi; ekran profilni ilova holatidan oladi, shuning uchun bu yerda holat yo'q. */
+class SettingsViewModel(private val profileRepository: ProfileRepository) :
+    MviViewModel<Unit, SettingsIntent, Nothing>(Unit) {
+
+    override fun onIntent(intent: SettingsIntent) {
+        viewModelScope.launch {
+            when (intent) {
+                is SettingsIntent.ChangeLanguage -> profileRepository.updateLanguage(intent.language)
+                is SettingsIntent.ChangeTheme -> profileRepository.updateThemeMode(intent.mode)
+                is SettingsIntent.ChangeGrade -> profileRepository.updateGrade(intent.grade)
+            }
+        }
+    }
+}

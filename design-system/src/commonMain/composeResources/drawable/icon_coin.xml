@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- icon_coin.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:pathData="M2,32 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0 Z"
+        android:fillColor="#E59400" />
+    <path
+        android:pathData="M6,30 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0 Z"
+        android:fillColor="#FFB020" />
+    <path
+        android:pathData="M13,30 a19,19 0 1,0 38,0 a19,19 0 1,0 -38,0 Z"
+        android:fillColor="#FFC94D" />
+    <path
+        android:pathData="M32.0,18.0 L35.2,26.6 L44.4,27.0 L37.2,32.7 L39.6,41.5 L32.0,36.5 L24.4,41.5 L26.8,32.7 L19.6,27.0 L28.8,26.6 Z"
+        android:fillColor="#E59400" />
+</vector>

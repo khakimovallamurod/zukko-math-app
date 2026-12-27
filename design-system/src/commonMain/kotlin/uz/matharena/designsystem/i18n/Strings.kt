@@ -1,0 +1,120 @@
+package uz.matharena.designsystem.i18n
+
+import androidx.compose.runtime.staticCompositionLocalOf
+import uz.matharena.core.model.AppLanguage
+
+/**
+ * Ilova matnlari. Har bir til shu interfeysni to'liq amalga oshiradi,
+ * shuning uchun tarjima tushib qolsa kod kompilyatsiya bo'lmaydi.
+ */
+interface Strings {
+    val appName: String
+    val continueAction: String
+    val back: String
+    val retry: String
+    val loading: String
+    val errorTitle: String
+    val errorBody: String
+
+    // Onboarding
+    val chooseLanguageTitle: String
+    val chooseGradeTitle: String
+    val chooseGradeSubtitle: String
+    fun gradeLabel(grade: Int): String
+    val gradeComingSoon: String
+    val nicknameTitle: String
+    val nicknameSubtitle: String
+    val nicknameInvalid: String
+    val nicknameRegenerate: String
+    val startPlaying: String
+
+    // Bosh ekran
+    fun level(level: Int): String
+    fun xpProgress(current: Long, total: Long): String
+    val gamesTitle: String
+    val quickMathTitle: String
+    val quickMathSubtitle: String
+    val settings: String
+    val unsyncedNote: String
+
+    // Mavzu tanlash
+    val chooseTopicTitle: String
+    val mixedTopic: String
+    fun topicName(code: String): String
+
+    // O'yin
+    val getReady: String
+    fun streak(count: Int): String
+    val correct: String
+    fun correctAnswerWas(answer: Int): String
+    val exitGameTitle: String
+    val exitGameBody: String
+    val exitGameConfirm: String
+    val exitGameCancel: String
+    val timeLeftDescription: String
+    val scoreDescription: String
+    val questionUnknown: String
+    fun squarePerimeter(side: Int): String
+    fun rectanglePerimeter(length: Int, width: Int): String
+    fun rectangleSideFromPerimeter(perimeter: Int, side: Int): String
+    fun squareArea(side: Int): String
+    fun rectangleArea(length: Int, width: Int): String
+    fun rectangleSideFromArea(area: Int, side: Int): String
+    val unitMeter: String
+    val unitDecimeter: String
+    val unitCentimeter: String
+    val encouragements: List<String>
+
+    // Natija
+    val timeUp: String
+    fun correctOutOf(correct: Int, total: Int): String
+    fun xpGained(xp: Int): String
+    fun coinsGained(coins: Int): String
+    fun bestStreak(count: Int): String
+    val reviewMistakes: String
+    val playAgain: String
+    val toHome: String
+    val savedOnDevice: String
+    val saveFailed: String
+    val noAnswers: String
+
+    // Xatolar tahlili
+    val reviewTitle: String
+    fun yourAnswer(answer: Int): String
+    fun rightAnswer(answer: Int): String
+    val solutionSteps: String
+    val noMistakes: String
+
+    // Sozlamalar
+    val language: String
+    val theme: String
+    val themeSystem: String
+    val themeLight: String
+    val themeDark: String
+    val grade: String
+
+    // Ekran o'quvchi uchun tavsiflar
+    val correctMark: String
+    val wrongMark: String
+    val owlDescription: String
+    val coinsDescription: String
+    val avatarDescription: String
+    val languageName: (AppLanguage) -> String
+}
+
+fun stringsFor(language: AppLanguage): Strings = when (language) {
+    AppLanguage.UZBEK -> UzbekStrings
+    AppLanguage.RUSSIAN -> RussianStrings
+    AppLanguage.ENGLISH -> EnglishStrings
+}
+
+/** Til nomi har doim o'z tilida ko'rsatiladi. */
+internal val nativeLanguageName: (AppLanguage) -> String = { language ->
+    when (language) {
+        AppLanguage.UZBEK -> "O‘zbekcha"
+        AppLanguage.RUSSIAN -> "Русский"
+        AppLanguage.ENGLISH -> "English"
+    }
+}
+
+val LocalStrings = staticCompositionLocalOf<Strings> { UzbekStrings }

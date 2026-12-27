@@ -1,0 +1,50 @@
+package uz.matharena.app
+
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertNotNull
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import org.koin.core.parameter.parametersOf
+import org.koin.core.qualifier.named
+import org.koin.dsl.koinApplication
+import org.koin.dsl.module
+import uz.matharena.app.di.IO_DISPATCHER
+import uz.matharena.app.di.appModule
+import uz.matharena.app.onboarding.NicknameViewModel
+import uz.matharena.app.root.AppViewModel
+import uz.matharena.app.settings.SettingsViewModel
+import uz.matharena.core.database.createJvmDriver
+import uz.matharena.core.practice.PracticeRepository
+import uz.matharena.core.profile.ProfileRepository
+import uz.matharena.games.quickmath.QuickMathViewModel
+
+/** Koin grafidagi barcha bog'liqliklar haqiqatda yaratila olishini tekshiradi. */
+@OptIn(ExperimentalCoroutinesApi::class)
+class KoinModuleTest {
+    @BeforeTest
+    fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
+
+    @AfterTest
+    fun tearDown() = Dispatchers.resetMain()
+
+    @Test
+    fun allDefinitionsResolve() {
+        val platform = module {
+            single { createJvmDriver() }
+            single(named(IO_DISPATCHER)) { Dispatchers.Unconfined }
+        }
+        val koin = koinApplication { modules(platform, appModule) }.koin
+        assertNotNull(koin.get<ProfileRepository>())
+        assertNotNull(koin.get<PracticeRepository>())
+        assertNotNull(koin.get<AppViewModel>())
+        assertNotNull(koin.get<SettingsViewModel>())
+        assertNotNull(koin.get<NicknameViewModel> { parametersOf(1) })
+        assertNotNull(koin.get<QuickMathViewModel> { parametersOf("g1.add20", 1) })
+        koin.close()
+    }
+}

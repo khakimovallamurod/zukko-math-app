@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- icon_star.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:pathData="M32.0,4.0 L39.6,23.5 L60.5,24.7 L44.4,38.0 L49.6,58.3 L32.0,47.0 L14.4,58.3 L19.6,38.0 L3.5,24.7 L24.4,23.5 Z"
+        android:fillColor="#FFB020" />
+    <path
+        android:pathData="M32.0,16.0 L36.7,27.5 L49.1,28.4 L39.6,36.5 L42.6,48.6 L32.0,42.0 L21.4,48.6 L24.4,36.5 L14.9,28.4 L27.3,27.5 Z"
+        android:fillColor="#FFC94D" />
+</vector>

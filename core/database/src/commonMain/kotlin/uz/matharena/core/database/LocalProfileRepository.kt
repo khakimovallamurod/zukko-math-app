@@ -1,0 +1,51 @@
+package uz.matharena.core.database
+
+import app.cash.sqldelight.coroutines.asFlow
+import app.cash.sqldelight.coroutines.mapToOneOrNull
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
+import uz.matharena.core.model.AppLanguage
+import uz.matharena.core.model.GradeLevel
+import uz.matharena.core.model.ThemeMode
+import uz.matharena.core.profile.Profile
+import uz.matharena.core.profile.ProfileRepository
+
+class LocalProfileRepository(
+    private val database: MathArenaDatabase,
+    private val ioDispatcher: CoroutineDispatcher,
+) : ProfileRepository {
+    private val queries get() = database.profileQueries
+
+    override fun observeProfile(): Flow<Profile?> =
+        queries.selectProfile().asFlow().mapToOneOrNull(ioDispatcher).map { row -> row?.toProfile() }
+
+    override suspend fun createProfile(nickname: String, avatarId: Int, grade: GradeLevel, language: AppLanguage) {
+        withContext(ioDispatcher) {
+            queries.insertProfile(nickname, avatarId.toLong(), grade.value.toLong(), language.code)
+        }
+    }
+
+    override suspend fun updateGrade(grade: GradeLevel) {
+        withContext(ioDispatcher) { queries.updateGrade(grade.value.toLong()) }
+    }
+
+    override suspend fun updateLanguage(language: AppLanguage) {
+        withContext(ioDispatcher) { queries.updateLanguage(language.code) }
+    }
+
+    override suspend fun updateThemeMode(mode: ThemeMode) {
+        withContext(ioDispatcher) { queries.updateThemeMode(mode.name) }
+    }
+
+    private fun LocalProfile.toProfile() = Profile(
+        nickname = nickname,
+        avatarId = avatar_id.toInt(),
+        grade = GradeLevel(grade.toInt()),
+        language = AppLanguage.fromCode(language),
+        themeMode = ThemeMode.entries.firstOrNull { it.name == theme_mode } ?: ThemeMode.SYSTEM,
+        totalXp = total_xp,
+        coins = coins,
+    )
+}

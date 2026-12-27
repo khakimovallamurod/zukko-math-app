@@ -1,0 +1,19 @@
+package uz.matharena.core.profile
+
+import kotlinx.coroutines.flow.Flow
+import uz.matharena.core.model.AppLanguage
+import uz.matharena.core.model.GradeLevel
+import uz.matharena.core.model.ThemeMode
+
+interface ProfileRepository {
+    /** Profil hali yaratilmagan bo'lsa `null`. */
+    fun observeProfile(): Flow<Profile?>
+
+    suspend fun createProfile(nickname: String, avatarId: Int, grade: GradeLevel, language: AppLanguage)
+
+    suspend fun updateGrade(grade: GradeLevel)
+
+    suspend fun updateLanguage(language: AppLanguage)
+
+    suspend fun updateThemeMode(mode: ThemeMode)
+}

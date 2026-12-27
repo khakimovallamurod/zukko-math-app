@@ -1,0 +1,49 @@
+package uz.matharena.engine.topic
+
+import kotlin.random.Random
+import uz.matharena.core.model.Difficulty
+import uz.matharena.core.model.GradeLevel
+import uz.matharena.engine.generator.QuestionGenerator
+import uz.matharena.engine.generator.TopicCodes
+import uz.matharena.engine.generator.addWithin100
+import uz.matharena.engine.generator.addWithin20
+import uz.matharena.engine.generator.area
+import uz.matharena.engine.generator.division
+import uz.matharena.engine.generator.lengthUnits
+import uz.matharena.engine.generator.multiplication
+import uz.matharena.engine.generator.perimeter
+import uz.matharena.engine.generator.subtractWithin100
+import uz.matharena.engine.generator.subtractWithin20
+import uz.matharena.engine.question.Question
+
+class Topic(
+    val code: String,
+    val grade: GradeLevel,
+    private val generator: QuestionGenerator,
+) {
+    fun generate(difficulty: Difficulty, random: Random): Question = generator.generate(difficulty, random)
+}
+
+/**
+ * Mavzular katalogi. Ro'yxat O'zbekiston maktab dasturi bilan metodist tomonidan tasdiqlanishi kerak
+ * (docs/00-reja.md, 5-bo'lim). 5–11-sinflar 5-bosqichda qo'shiladi.
+ */
+object TopicCatalog {
+    val all: List<Topic> = listOf(
+        Topic(TopicCodes.G1_ADD_20, GradeLevel(1), addWithin20),
+        Topic(TopicCodes.G1_SUB_20, GradeLevel(1), subtractWithin20),
+        Topic(TopicCodes.G2_ADD_100, GradeLevel(2), addWithin100),
+        Topic(TopicCodes.G2_SUB_100, GradeLevel(2), subtractWithin100),
+        Topic(TopicCodes.G2_LENGTH, GradeLevel(2), lengthUnits),
+        Topic(TopicCodes.G3_MULTIPLY, GradeLevel(3), multiplication),
+        Topic(TopicCodes.G3_DIVIDE, GradeLevel(3), division),
+        Topic(TopicCodes.G4_PERIMETER, GradeLevel(4), perimeter),
+        Topic(TopicCodes.G4_AREA, GradeLevel(4), area),
+    )
+
+    fun forGrade(grade: GradeLevel): List<Topic> = all.filter { it.grade == grade }
+
+    fun byCode(code: String): Topic? = all.firstOrNull { it.code == code }
+
+    fun hasContent(grade: GradeLevel): Boolean = all.any { it.grade == grade }
+}

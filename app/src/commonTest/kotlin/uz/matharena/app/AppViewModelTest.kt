@@ -1,0 +1,83 @@
+package uz.matharena.app
+
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import uz.matharena.app.onboarding.NicknameEffect
+import uz.matharena.app.onboarding.NicknameIntent
+import uz.matharena.app.onboarding.NicknameViewModel
+import uz.matharena.app.root.AppIntent
+import uz.matharena.app.root.AppState
+import uz.matharena.app.root.AppViewModel
+import uz.matharena.core.model.AppLanguage
+import uz.matharena.core.model.GradeLevel
+import uz.matharena.core.model.ThemeMode
+import uz.matharena.core.profile.Profile
+import uz.matharena.core.profile.ProfileRepository
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class AppViewModelTest {
+    private val dispatcher = UnconfinedTestDispatcher()
+
+    @BeforeTest
+    fun setUp() = Dispatchers.setMain(dispatcher)
+
+    @AfterTest
+    fun tearDown() = Dispatchers.resetMain()
+
+    private class FakeProfiles : ProfileRepository {
+        val profile = MutableStateFlow<Profile?>(null)
+        override fun observeProfile(): Flow<Profile?> = profile
+        override suspend fun createProfile(nickname: String, avatarId: Int, grade: GradeLevel, language: AppLanguage) {
+            profile.value = Profile(nickname, avatarId, grade, language, ThemeMode.SYSTEM, totalXp = 0, coins = 0)
+        }
+        override suspend fun updateGrade(grade: GradeLevel) = profile.update { it?.copy(grade = grade) }
+        override suspend fun updateLanguage(language: AppLanguage) = profile.update { it?.copy(language = language) }
+        override suspend fun updateThemeMode(mode: ThemeMode) = profile.update { it?.copy(themeMode = mode) }
+    }
+
+    @Test
+    fun onboardingThenReady() = runTest(dispatcher) {
+        val profiles = FakeProfiles()
+        val app = AppViewModel(profiles)
+        assertEquals(AppState.NeedsOnboarding(AppLanguage.UZBEK), app.state.value)
+
+        app.onIntent(AppIntent.OnboardingLanguageChosen(AppLanguage.RUSSIAN))
+        assertEquals(AppState.NeedsOnboarding(AppLanguage.RUSSIAN), app.state.value)
+
+        val nickname = NicknameViewModel(GradeLevel(2), profiles)
+        nickname.onIntent(NicknameIntent.Change("Lochin7"))
+        val effects = mutableListOf<NicknameEffect>()
+        val job = launch { nickname.effects.collect { effects += it } }
+        nickname.onIntent(NicknameIntent.Submit(AppLanguage.RUSSIAN))
+
+        val ready = assertIs<AppState.Ready>(app.state.value)
+        assertEquals("Lochin7", ready.profile.nickname)
+        assertEquals(AppLanguage.RUSSIAN, ready.profile.language)
+        assertEquals(GradeLevel(2), ready.profile.grade)
+        assertEquals(listOf<NicknameEffect>(NicknameEffect.ProfileCreated), effects)
+        job.cancel()
+    }
+
+    @Test
+    fun invalidNicknameIsNotSubmitted() = runTest(dispatcher) {
+        val profiles = FakeProfiles()
+        val nickname = NicknameViewModel(GradeLevel(1), profiles)
+        nickname.onIntent(NicknameIntent.Change("Ali Valiyev"))
+        assertEquals(false, nickname.state.value.isValid)
+        nickname.onIntent(NicknameIntent.Submit(AppLanguage.UZBEK))
+        assertEquals(null, profiles.profile.value)
+    }
+}

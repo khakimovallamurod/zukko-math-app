@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- icon_fire.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:pathData="M32 3 C37 15 51 22 51 39 C51 52 42 61 32 61 C22 61 13 52 13 39 C13 29 19 22 24 15 C26 23 29 26 32 26 C30 18 29 10 32 3 Z"
+        android:fillColor="#F0616D" />
+    <path
+        android:pathData="M32 28 C35 36 43 40 43 48 C43 55 38 59 32 59 C26 59 21 55 21 48 C21 42 26 38 28 33 C30 38 31 38 33 38 C31 34 31 31 32 28 Z"
+        android:fillColor="#FFB020" />
+</vector>

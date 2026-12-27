@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 432" width="432" height="432">
+  <!-- Ilova ikonkasi. Adaptive icon: asosiy shakl markaziy 288x288 xavfsiz zonada -->
+  <circle cx="216" cy="216" r="170" fill="#6A5BE3"/>
+  <!-- suzuvchi belgilar -->
+  <path d="M110 118 h14 v-14 h12 v14 h14 v12 h-14 v14 h-12 v-14 h-14 Z" fill="#FFB020"/>
+  <path d="M300 112 l10-10 12 12 12-12 10 10 -12 12 12 12 -10 10 -12-12 -12 12 -10-10 12-12 Z" fill="#22B573"/>
+  <!-- boyqush boshi -->
+  <path d="M146 150 L136 98 Q138 92 144 96 L190 128 Z" fill="#2E2580"/>
+  <path d="M286 150 L296 98 Q294 92 288 96 L242 128 Z" fill="#2E2580"/>
+  <path d="M216 118 C160 118 128 160 128 214 C128 276 168 318 216 318 C264 318 304 276 304 214 C304 160 272 118 216 118 Z" fill="#FFFFFF"/>
+  <circle cx="180" cy="200" r="38" fill="#EDEAFF"/>
+  <circle cx="252" cy="200" r="38" fill="#EDEAFF"/>
+  <circle cx="180" cy="200" r="28" fill="#FFFFFF" stroke="#5B4BDB" stroke-width="6"/>
+  <circle cx="252" cy="200" r="28" fill="#FFFFFF" stroke="#5B4BDB" stroke-width="6"/>
+  <circle cx="184" cy="203" r="14" fill="#1E1A3D"/>
+  <circle cx="248" cy="203" r="14" fill="#1E1A3D"/>
+  <circle cx="189" cy="197" r="5" fill="#FFFFFF"/>
+  <circle cx="253" cy="197" r="5" fill="#FFFFFF"/>
+  <path d="M202 236 Q216 228 230 236 L220 256 Q216 262 212 256 Z" fill="#FFB020"/>
+  <!-- "=" belgisi qornida -->
+  <rect x="190" y="278" width="52" height="10" rx="5" fill="#5B4BDB"/>
+  <rect x="190" y="296" width="52" height="10" rx="5" fill="#5B4BDB"/>
+</svg>

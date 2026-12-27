@@ -1,0 +1,163 @@
+package uz.matharena.app
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
+import uz.matharena.app.home.HomeScreen
+import uz.matharena.app.navigation.HomeRoute
+import uz.matharena.app.navigation.LanguageRoute
+import uz.matharena.app.navigation.NicknameRoute
+import uz.matharena.app.navigation.OnboardingGradeRoute
+import uz.matharena.app.navigation.QuickMathRoute
+import uz.matharena.app.navigation.QuickMathTopicRoute
+import uz.matharena.app.navigation.SettingsRoute
+import uz.matharena.app.navigation.SplashRoute
+import uz.matharena.app.onboarding.GradeScreen
+import uz.matharena.app.onboarding.LanguageScreen
+import uz.matharena.app.onboarding.NicknameScreen
+import uz.matharena.app.root.AppIntent
+import uz.matharena.app.root.AppState
+import uz.matharena.app.root.AppViewModel
+import uz.matharena.app.settings.SettingsScreen
+import uz.matharena.core.model.AppLanguage
+import uz.matharena.core.model.ThemeMode
+import uz.matharena.core.profile.Profile
+import uz.matharena.designsystem.components.ErrorView
+import uz.matharena.designsystem.components.Images
+import uz.matharena.designsystem.components.LoadingView
+import uz.matharena.designsystem.theme.MathArena
+import uz.matharena.designsystem.theme.MathArenaTheme
+import uz.matharena.games.quickmath.QuickMathScreen
+import uz.matharena.games.quickmath.QuickMathTopicScreen
+
+@Composable
+fun App() {
+    val appViewModel = koinViewModel<AppViewModel>()
+    val appState by appViewModel.state.collectAsStateWithLifecycle()
+    val profile = (appState as? AppState.Ready)?.profile
+    val language = profile?.language ?: (appState as? AppState.NeedsOnboarding)?.language ?: AppLanguage.UZBEK
+
+    MathArenaTheme(
+        themeMode = profile?.themeMode ?: ThemeMode.SYSTEM,
+        language = language,
+        largeMode = profile?.grade?.isPrimary ?: true,
+    ) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Box(Modifier.safeDrawingPadding()) {
+                AppNavHost(appState, language, onIntent = appViewModel::onIntent)
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (AppIntent) -> Unit) {
+    val navController = rememberNavController()
+    val retry = { onIntent(AppIntent.Retry) }
+    NavHost(navController, startDestination = SplashRoute) {
+        composable<SplashRoute> {
+            SplashContent(appState, navController, onRetry = retry)
+        }
+        composable<LanguageRoute> {
+            LanguageScreen(onLanguageSelected = {
+                onIntent(AppIntent.OnboardingLanguageChosen(it))
+                navController.navigate(OnboardingGradeRoute)
+            })
+        }
+        composable<OnboardingGradeRoute> {
+            GradeScreen(
+                selected = null,
+                onGradeSelected = { navController.navigate(NicknameRoute(it.value)) },
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable<NicknameRoute> { entry ->
+            val route = entry.toRoute<NicknameRoute>()
+            NicknameScreen(
+                viewModel = koinViewModel { parametersOf(route.grade) },
+                language = language,
+                onProfileCreated = {
+                    navController.navigate(HomeRoute) { popUpTo<LanguageRoute> { inclusive = true } }
+                },
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable<HomeRoute> {
+            WithProfile(appState, retry) { profile ->
+                HomeScreen(
+                    profile = profile,
+                    onQuickMath = { navController.navigate(QuickMathTopicRoute) },
+                    onSettings = { navController.navigate(SettingsRoute) },
+                )
+            }
+        }
+        composable<QuickMathTopicRoute> {
+            WithProfile(appState, retry) { profile ->
+                QuickMathTopicScreen(
+                    grade = profile.grade,
+                    onTopicSelected = { navController.navigate(QuickMathRoute(it)) },
+                    onBack = { navController.popBackStack() },
+                )
+            }
+        }
+        composable<QuickMathRoute> { entry ->
+            val route = entry.toRoute<QuickMathRoute>()
+            WithProfile(appState, retry) { profile ->
+                QuickMathScreen(
+                    viewModel = koinViewModel { parametersOf(route.topicCode, profile.grade.value) },
+                    onExit = { navController.popBackStack<HomeRoute>(inclusive = false) },
+                )
+            }
+        }
+        composable<SettingsRoute> {
+            WithProfile(appState, retry) { profile ->
+                SettingsScreen(profile, viewModel = koinViewModel(), onBack = { navController.popBackStack() })
+            }
+        }
+    }
+}
+
+@Composable
+private fun SplashContent(appState: AppState, navController: NavHostController, onRetry: () -> Unit) {
+    LaunchedEffect(appState is AppState.Ready, appState is AppState.NeedsOnboarding) {
+        when (appState) {
+            is AppState.Ready -> navController.navigate(HomeRoute) { popUpTo<SplashRoute> { inclusive = true } }
+            is AppState.NeedsOnboarding -> navController.navigate(LanguageRoute) { popUpTo<SplashRoute> { inclusive = true } }
+            else -> Unit
+        }
+    }
+    if (appState is AppState.LoadFailed) {
+        ErrorView(onRetry)
+    } else {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Image(Images.appIcon, contentDescription = MathArena.strings.appName, modifier = Modifier.size(160.dp))
+        }
+    }
+}
+
+@Composable
+private fun WithProfile(appState: AppState, onRetry: () -> Unit, content: @Composable (Profile) -> Unit) {
+    when (appState) {
+        is AppState.Ready -> content(appState.profile)
+        AppState.LoadFailed -> ErrorView(onRetry)
+        else -> LoadingView()
+    }
+}
