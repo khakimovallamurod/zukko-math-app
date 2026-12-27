@@ -1,6 +1,6 @@
 # 4a-bosqich hisoboti: Aqliy hisob va xotira
 
-Holat: **tasdiq kutilmoqda**. CI: 93 test (hammasi o‘tdi), debug APK yig‘ildi (run 52143665594).
+Holat: **tasdiqlandi**. CI: 93 test (hammasi o‘tdi), debug APK yig‘ildi (run 52143665594).
 
 ## Nima qo‘shildi
 
