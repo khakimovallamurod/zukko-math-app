@@ -147,10 +147,30 @@ class PuzzleGamesTest {
         assertEquals(placement.piece, vm.state.value.selectedPiece)
     }
 
+    private fun TestScope.seriesVm(
+        kind: SeriesKind,
+        repository: FakePracticeRepository,
+        stages: FakeStageRepository,
+        topic: String? = null,
+        stageId: String? = null,
+    ) = SeriesViewModel(
+        kind = kind,
+        grade = GradeLevel(1),
+        testTopic = topic,
+        questionCount = kind.defaultQuestionCount,
+        practiceRepository = repository,
+        recorder = recorder(repository),
+        stageRepository = stages,
+        stageId = stageId,
+        appClock = FixedClock,
+        monotonicClock = { testScheduler.currentTime },
+        random = Random(8),
+    )
+
     @Test
     fun lostBossNodeGivesNoStars() = runTest(dispatcher) {
         val stages = FakeStageRepository()
-        val vm = seriesVm(SeriesKind.BOSS, FakePracticeRepository(), stages, stageId = "adv.g1.boss")
+        val vm = seriesVm(SeriesKind.BOSS, FakePracticeRepository(), stages, stageId = "r.g1.boss")
         runCurrent()
         repeat(3) {
             val q = assertNotNull(vm.state.value.question)
@@ -158,7 +178,7 @@ class PuzzleGamesTest {
             advanceUntilIdle()
         }
         assertEquals(false, assertNotNull(vm.state.value.result).won)
-        assertEquals(0, stages.stars.value["adv.g1.boss"])
+        assertEquals(0, stages.stars.value["r.g1.boss"])
     }
 
     @Test
