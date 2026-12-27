@@ -7,7 +7,12 @@ plugins {
 kotlin {
     android {
         namespace = "uz.matharena.rewards"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        // Compose 1.13 kutubxonalari 37.1 va undan yuqorisini talab qiladi (release yig'ishda tekshiriladi).
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
     }
     jvm()
