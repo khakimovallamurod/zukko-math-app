@@ -34,8 +34,8 @@ jobs:
         if: ${{ !cancelled() }}
         run: ./gradlew :androidApp:assembleDebug --stacktrace 2>&1 | tee ci-apk.log
 
-      - name: Xatolar xulosasi
-        if: failure()
+      - name: Testlar va xatolar xulosasi
+        if: ${{ !cancelled() }}
         run: python3 .github/scripts/ci_summary.py
 
       - name: Test hisobotlari

@@ -14,12 +14,15 @@ for log in sorted(glob.glob("ci-*.log")):
     lines.append(f"### {log}\n```\n" + "\n".join(picked[:200]) + "\n```")
 
 failures = []
+per_module = {}
 for xml in glob.glob("**/build/test-results/**/*.xml", recursive=True):
     try:
         root = ET.parse(xml).getroot()
     except ET.ParseError:
         continue
+    module = xml.split("/build/")[0]
     for case in root.iter("testcase"):
+        per_module[module] = per_module.get(module, 0) + 1
         for f in list(case.findall("failure")) + list(case.findall("error")):
             msg = (f.get("message") or "")[:600]
             body = (f.text or "")[:1500]
@@ -27,7 +30,9 @@ for xml in glob.glob("**/build/test-results/**/*.xml", recursive=True):
 if failures:
     lines.append("### Yiqilgan testlar\n```\n" + "\n\n".join(failures[:30]) + "\n```")
 
-summary = "\n\n".join(lines) or "Xato topilmadi"
+counts = "\n".join(f"| {m} | {n} |" for m, n in sorted(per_module.items()))
+lines.insert(0, f"### Testlar: {sum(per_module.values())} ta\n| Modul | Testlar |\n| --- | --- |\n{counts}")
+summary = "\n\n".join(lines)
 path = os.environ.get("GITHUB_STEP_SUMMARY")
 if path:
     with open(path, "a", encoding="utf-8") as fh:
