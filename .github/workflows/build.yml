@@ -23,10 +23,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Unit testlar (barcha modullar, JVM)
-        run: ./gradlew jvmTest --stacktrace
+        run: ./gradlew jvmTest --continue --stacktrace 2>&1 | tee ci-test.log
 
       - name: Android debug APK
-        run: ./gradlew :androidApp:assembleDebug --stacktrace
+        if: ${{ !cancelled() }}
+        run: ./gradlew :androidApp:assembleDebug --stacktrace 2>&1 | tee ci-apk.log
+
+      - name: Xatolar xulosasi
+        if: failure()
+        run: python3 .github/scripts/ci_summary.py
 
       - name: Test hisobotlari
         if: always()
