@@ -13,6 +13,7 @@ sqldelight = "2.4.1"
 turbine = "1.2.1"
 
 android-compileSdk = "37"
+android-compileSdkMinor = "1"
 android-targetSdk = "36"
 android-minSdk = "26"
 

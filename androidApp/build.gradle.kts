@@ -6,6 +6,8 @@ plugins {
 android {
     namespace = "uz.matharena.app"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+    // Compose 1.13 kutubxonalari 37.1 va undan yuqorisini talab qiladi.
+    compileSdkMinor = libs.versions.android.compileSdkMinor.get().toInt()
 
     defaultConfig {
         applicationId = "uz.matharena.app"
