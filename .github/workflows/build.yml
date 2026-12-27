@@ -17,6 +17,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      # Kalit qo'shilmagan bo'lsa release qadamlari o'tkazib yuboriladi (debug APK baribir yig'iladi).
+      HAS_UPLOAD_KEY: ${{ secrets.ZUKKO_KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -51,3 +54,36 @@ jobs:
         with:
           name: zukko-debug-apk
           path: androidApp/build/outputs/apk/debug/*.apk
+
+      - name: Yuklash kalitini tiklash
+        if: ${{ env.HAS_UPLOAD_KEY == 'true' && github.event_name == 'push' }}
+        env:
+          ZUKKO_KEYSTORE_BASE64: ${{ secrets.ZUKKO_KEYSTORE_BASE64 }}
+        run: echo "$ZUKKO_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+
+      - name: Release AAB (Play Market) va release APK (telefonda sinash uchun)
+        if: ${{ env.HAS_UPLOAD_KEY == 'true' && github.event_name == 'push' }}
+        env:
+          ZUKKO_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          ZUKKO_KEYSTORE_PASSWORD: ${{ secrets.ZUKKO_KEYSTORE_PASSWORD }}
+          ZUKKO_KEY_ALIAS: ${{ secrets.ZUKKO_KEY_ALIAS }}
+          ZUKKO_KEY_PASSWORD: ${{ secrets.ZUKKO_KEY_PASSWORD }}
+        run: ./gradlew :androidApp:bundleRelease :androidApp:assembleRelease --stacktrace 2>&1 | tee ci-release.log
+
+      - name: Release AAB
+        if: ${{ env.HAS_UPLOAD_KEY == 'true' && github.event_name == 'push' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zukko-release-aab
+          path: androidApp/build/outputs/bundle/release/*.aab
+
+      - name: Release APK
+        if: ${{ env.HAS_UPLOAD_KEY == 'true' && github.event_name == 'push' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: zukko-release-apk
+          path: androidApp/build/outputs/apk/release/*.apk
+
+      - name: Kalit faylini o'chirish
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
