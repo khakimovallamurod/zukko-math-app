@@ -32,5 +32,12 @@ path = os.environ.get("GITHUB_STEP_SUMMARY")
 if path:
     with open(path, "a", encoding="utf-8") as fh:
         fh.write(summary + "\n")
-for item in (failures[:5] or [l for l in summary.splitlines() if l.startswith("e: ")][:10]):
+blocks = []
+for log in sorted(glob.glob("ci-*.log")):
+    text = open(log, encoding="utf-8", errors="replace").read().splitlines()
+    for i, l in enumerate(text):
+        if "What went wrong" in l:
+            blocks.append(log + ": " + "\n".join(text[i:i + 30]))
+    blocks += [log + ": " + l for l in text if l.startswith("e: ")][:6]
+for item in (failures[:4] + blocks)[:10]:
     print("::error::" + item.replace("%", "%25").replace("\r", "").replace("\n", "%0A")[:3000])
