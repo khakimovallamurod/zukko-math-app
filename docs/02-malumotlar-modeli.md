@@ -148,6 +148,6 @@ Misol (darajalar): 1→2: 100 XP, 2→3: 200 XP; 8-darajaga yetish uchun jami 28
 ## 6. Noaniq joylar (tasdiqlang)
 
 1. ~~**“XP 20 foizga tushadi”**~~: hal qilindi, 500 XP’dan keyin 20% beriladi.
-2. **Kombo bonusi**: 10 ta ketma-ket to‘g‘rida bonus ikkinchi marta beriladimi (har 5-chida) yoki faqat bir marta sessiyada?
+2. ~~**Kombo bonusi**~~: hal qilindi — har 5-chi ketma-ket to‘g‘ri javobda (10 tasida 2 marta). Avval: 10 ta ketma-ket to‘g‘rida bonus ikkinchi marta beriladimi (har 5-chida) yoki faqat bir marta sessiyada?
 3. **Duel tezlik bonusi**: duelda ham tezlik bonusi XP’ga qo‘shiladimi yoki faqat g‘olibni aniqlashda ishlatiladimi?
 4. **Haftalik reyting nimaga asoslanadi**: shu haftadagi reytingli XP (offline va mashqdan tashqari)? Men “onlayn o‘ynalgan barcha rejimlardagi XP”ni taklif qilaman.

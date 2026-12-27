@@ -1,5 +1,7 @@
 # 1-bosqich hisoboti
 
+Holat: **tasdiqlandi** (2026-12-27). CI: 32 test, debug APK.
+
 Natija: loyiha karkasi, dizayn tizimi, Tezkor hisob (1–4-sinf), offline saqlash.
 
 ## Nima qilindi
@@ -39,7 +41,7 @@ O‘zbekiston maktab dasturi bilan metodist tasdiqlashi kerak.
 - Tezkor hisob sessiyasi va ViewModel (virtual vaqt bilan to‘liq o‘yin, taymer, xato holati).
 - SQLDelight repozitoriylari (xotiradagi baza), onboarding oqimi, Koin grafi.
 
-## Men qo‘shgan qoidalar (tasdiqlang)
+## Men qo‘shgan qoidalar (2026-12-27 da tasdiqlandi)
 
 - Tezkor hisobda tezlik bonusi har savolga 10 soniyalik oyna bo‘yicha hisoblanadi (o‘yin 60 soniya).
 - Yulduzlar: aniqlik ≥ 90% → 3, ≥ 70% → 2, ≥ 40% → 1.
