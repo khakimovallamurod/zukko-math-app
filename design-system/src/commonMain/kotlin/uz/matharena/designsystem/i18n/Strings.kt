@@ -138,24 +138,6 @@ interface Strings {
     val voiceUnavailable: String
     val enabled: String
     val disabled: String
-}
-
-fun stringsFor(language: AppLanguage): Strings = when (language) {
-    AppLanguage.UZBEK -> UzbekStrings
-    AppLanguage.RUSSIAN -> RussianStrings
-    AppLanguage.ENGLISH -> EnglishStrings
-}
-
-/** Til nomi har doim o'z tilida ko'rsatiladi. */
-internal val nativeLanguageName: (AppLanguage) -> String = { language ->
-    when (language) {
-        AppLanguage.UZBEK -> "O‘zbekcha"
-        AppLanguage.RUSSIAN -> "Русский"
-        AppLanguage.ENGLISH -> "English"
-    }
-}
-
-val LocalStrings = staticCompositionLocalOf<Strings> { UzbekStrings
 
     // Profil: ism, familiya, yosh (faqat telefonda)
     val firstNameLabel: String
@@ -178,3 +160,20 @@ val LocalStrings = staticCompositionLocalOf<Strings> { UzbekStrings
     val coinsLabel: String
     val streakLabel: String
 }
+
+fun stringsFor(language: AppLanguage): Strings = when (language) {
+    AppLanguage.UZBEK -> UzbekStrings
+    AppLanguage.RUSSIAN -> RussianStrings
+    AppLanguage.ENGLISH -> EnglishStrings
+}
+
+/** Til nomi har doim o'z tilida ko'rsatiladi. */
+internal val nativeLanguageName: (AppLanguage) -> String = { language ->
+    when (language) {
+        AppLanguage.UZBEK -> "O‘zbekcha"
+        AppLanguage.RUSSIAN -> "Русский"
+        AppLanguage.ENGLISH -> "English"
+    }
+}
+
+val LocalStrings = staticCompositionLocalOf<Strings> { UzbekStrings }
