@@ -139,8 +139,18 @@ Promptning 12-bo‘limidagi “ism-familiya yig‘ilmaydi” qoidasi o‘zgartir
 - “Dasturchi haqida” bo‘limi matni berilgach qo‘shiladi; tashqi havolalar ota-ona darvozasi orqali ochiladi.
 - Maxfiylik siyosati (3-bosqich) shunga ko‘ra yoziladi.
 
-## 10. 3-bosqich qarorlari (2026-12-27)
+## 10. 3-bosqich qarorlari (2026-12-27) — BEKOR QILINDI, 11-bo‘limga qarang
 
 - **Deploy yo‘q**: server kodi yoziladi va CI’da testlanadi (PostgreSQL, Redis — Testcontainers). Ilova server manzili berilmaguncha onlayn qismlarni “server ulanmagan” holatida ko‘rsatadi.
 - **Ota-ona roziligi telefonda**: ota-ona darvozasi (kattalar uchun misol) + rozilik matni. Email orqali tasdiqlash keyin qo‘shiladi.
 - **Maktablar**: admin API orqali qo‘shiladi (CSV import bilan); 14 ta viloyat oldindan kiritiladi.
+
+## 11. Yo‘nalish o‘zgardi (2026-12-27)
+
+Buyurtmachi qarori:
+
+- **Server yo‘q.** Ilova to‘liq offline, ochilib darhol muammosiz ishlaydi. Shu sababli reyting, ligalar, duel, turnir, admin roli va o‘qituvchi paneli rejadan **olib tashlandi** (promptning 5, 8, 11-bo‘limlaridagi server qismlari).
+- **Profil — bolaning o‘z ismi.** Telefonda saqlanadi.
+- **Asosiy maqsad — qiziqarli “yo‘l xaritasi” (road map).** Bola o‘yin o‘ynab o‘tirmasdan emas, xarita bo‘ylab yurib bilim oladi: har bekatda qisqa tushuntirish, mashq va o‘yin; aql va zehn rivojlanadi.
+
+Yangi bosqichlar rejasi [07-yol-xaritasi-reja.md](07-yol-xaritasi-reja.md) da (tasdiq kutilmoqda).
