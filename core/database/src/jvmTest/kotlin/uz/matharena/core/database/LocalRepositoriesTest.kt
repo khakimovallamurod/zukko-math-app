@@ -10,6 +10,7 @@ import uz.matharena.core.model.AppLanguage
 import uz.matharena.core.model.Difficulty
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.model.ThemeMode
+import uz.matharena.core.practice.PlayerProgress
 import uz.matharena.core.practice.PracticeRecord
 
 class LocalRepositoriesTest {
@@ -40,8 +41,8 @@ class LocalRepositoriesTest {
         val day = 20_000L
         assertEquals(Difficulty.EASY, practice.topicProgress("g1.add20", day).difficulty)
 
-        practice.saveResult(record(id = "a", xp = 120, coins = 9, difficulty = Difficulty.MEDIUM, day = day))
-        practice.saveResult(record(id = "b", xp = 30, coins = 2, difficulty = Difficulty.HARD, day = day))
+        practice.saveResult(record(id = "a", xp = 120, coins = 9, difficulty = Difficulty.MEDIUM, day = day), PlayerProgress(), 0, 0)
+        practice.saveResult(record(id = "b", xp = 30, coins = 2, difficulty = Difficulty.HARD, day = day), PlayerProgress(), 0, 0)
 
         val today = practice.topicProgress("g1.add20", day)
         assertEquals(Difficulty.HARD, today.difficulty)
@@ -60,9 +61,46 @@ class LocalRepositoriesTest {
     @Test
     fun xpTodayResetsOnNewDay() = runTest {
         profiles.createProfile("Sher5", 1, GradeLevel(1), AppLanguage.UZBEK)
-        practice.saveResult(record(id = "a", xp = 400, coins = 1, difficulty = Difficulty.EASY, day = 10))
-        practice.saveResult(record(id = "b", xp = 50, coins = 1, difficulty = Difficulty.EASY, day = 11))
+        practice.saveResult(record(id = "a", xp = 400, coins = 1, difficulty = Difficulty.EASY, day = 10), PlayerProgress(), 0, 0)
+        practice.saveResult(record(id = "b", xp = 50, coins = 1, difficulty = Difficulty.EASY, day = 11), PlayerProgress(), 0, 0)
         assertEquals(50, practice.topicProgress("g1.add20", 11).xpToday)
+    }
+
+    @Test
+    fun progressRoundTripsAndBonusGoesToProfile() = runTest {
+        profiles.createProfile("Yulduz3", 1, GradeLevel(1), AppLanguage.UZBEK)
+        assertEquals(PlayerProgress(), practice.loadProgress())
+        val progress = PlayerProgress(
+            totalCorrect = 12, hardCorrect = 3, logicCorrect = 4, gamesFinished = 2, dailyTasksDone = 1,
+            streakDays = 5, lastPlayedDay = 100, freezeUsedWeek = 14, today = 100, todayGames = 2, todayCorrect = 12,
+            todayGameIds = setOf("bridge", "quick_math"), todayTaskDone = true,
+            playedTopics = setOf("g1.add20", "logic.balance"), badges = setOf("first_step"),
+        )
+        practice.saveResult(record(id = "c", xp = 40, coins = 4, difficulty = Difficulty.EASY, day = 100), progress, bonusXp = 50, bonusCoins = 20)
+        assertEquals(progress, practice.loadProgress())
+        practice.observeProgress().test {
+            assertEquals(progress, awaitItem())
+            cancelAndIgnoreRemainingEvents()
+        }
+        profiles.observeProfile().test {
+            val profile = awaitItem()!!
+            assertEquals(90, profile.totalXp)
+            assertEquals(24, profile.coins)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun avatarAndVoiceSettings() = runTest {
+        profiles.createProfile("Sher5", 0, GradeLevel(1), AppLanguage.UZBEK)
+        profiles.updateAvatar(7)
+        profiles.updateVoiceEnabled(false)
+        profiles.observeProfile().test {
+            val profile = awaitItem()!!
+            assertEquals(7, profile.avatarId)
+            assertEquals(false, profile.voiceEnabled)
+            cancelAndIgnoreRemainingEvents()
+        }
     }
 
     private fun record(id: String, xp: Int, coins: Int, difficulty: Difficulty, day: Long) = PracticeRecord(

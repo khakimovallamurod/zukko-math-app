@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 1-bosqichda ilova to'liq offline ishlaydi: hech qanday ruxsat so'ralmaydi. -->
+    <!-- Ilova to'liq offline ishlaydi: hech qanday ruxsat so'ralmaydi. -->
+
+    <!-- Android 11+: qurilmadagi TextToSpeech xizmatini ko'rish uchun. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
 
     <application
         android:name=".MathArenaApplication"

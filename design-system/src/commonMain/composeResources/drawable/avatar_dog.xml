@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- avatar_dog.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="256dp"
+    android:height="256dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M4,128 a124,124 0 1,0 248,0 a124,124 0 1,0 -248,0 Z"
+        android:fillColor="#F3E5F5" />
+    <path
+        android:pathData="M36,142 a26,56 0 1,0 52,0 a26,56 0 1,0 -52,0 Z"
+        android:fillColor="#8D6E63" />
+    <path
+        android:pathData="M168,142 a26,56 0 1,0 52,0 a26,56 0 1,0 -52,0 Z"
+        android:fillColor="#8D6E63" />
+    <path
+        android:pathData="M48,136 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0 Z"
+        android:fillColor="#D7B899" />
+    <path
+        android:pathData="M132,122 a28,26 0 1,0 56,0 a28,26 0 1,0 -56,0 Z"
+        android:fillColor="#A1887F" />
+    <path
+        android:pathData="M86,172 a42,32 0 1,0 84,0 a42,32 0 1,0 -84,0 Z"
+        android:fillColor="#FFF3E0" />
+    <path
+        android:pathData="M85,124 a11,14 0 1,0 22,0 a11,14 0 1,0 -22,0 Z"
+        android:fillColor="#2A1E1E" />
+    <path
+        android:pathData="M149,124 a11,14 0 1,0 22,0 a11,14 0 1,0 -22,0 Z"
+        android:fillColor="#2A1E1E" />
+    <path
+        android:pathData="M95.5,119 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M159.5,119 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M113,158 a15,10 0 1,0 30,0 a15,10 0 1,0 -30,0 Z"
+        android:fillColor="#3A2A2A" />
+    <path
+        android:pathData="M128 168 L128 176 M128 176 Q120 184 112 179 M128 176 Q136 184 144 179"
+        android:strokeColor="#3A2A2A"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M120 184 Q128 204 136 184 Z"
+        android:fillColor="#F06292" />
+</vector>

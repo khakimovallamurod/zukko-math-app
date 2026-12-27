@@ -16,4 +16,8 @@ interface ProfileRepository {
     suspend fun updateLanguage(language: AppLanguage)
 
     suspend fun updateThemeMode(mode: ThemeMode)
+
+    suspend fun updateAvatar(avatarId: Int)
+
+    suspend fun updateVoiceEnabled(enabled: Boolean)
 }

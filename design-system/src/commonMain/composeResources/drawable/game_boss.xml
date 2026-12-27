@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_boss.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M30 40 L22 10 L48 30 Z"
+        android:fillColor="#7B1FA2" />
+    <path
+        android:pathData="M98 40 L106 10 L80 30 Z"
+        android:fillColor="#7B1FA2" />
+    <path
+        android:pathData="M64 22 C30 22 16 48 16 76 C16 104 38 118 64 118 C90 118 112 104 112 76 C112 48 98 22 64 22 Z"
+        android:fillColor="#9C27B0" />
+    <path
+        android:pathData="M34 58 L56 66 L34 72 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M94 58 L72 66 L94 72 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M40,66 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z"
+        android:fillColor="#1E1A3D" />
+    <path
+        android:pathData="M80,66 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z"
+        android:fillColor="#1E1A3D" />
+    <path
+        android:pathData="M40 88 Q64 104 88 88 Q64 96 40 88 Z"
+        android:fillColor="#1E1A3D" />
+    <path
+        android:pathData="M48 90 L52 98 L56 92 Z M72 92 L76 98 L80 90 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

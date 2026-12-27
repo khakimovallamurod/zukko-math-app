@@ -25,3 +25,13 @@ data class QuickMathRoute(val topicCode: String)
 
 @Serializable
 data object SettingsRoute
+
+@Serializable
+data object BadgesRoute
+
+@Serializable
+data object TestSetupRoute
+
+/** Savollar soni belgilangan o'yinlar (Ko'prik, Ketma-ketlik, Tarozi, Boss, Test). */
+@Serializable
+data class SeriesRoute(val gameId: String, val topicCode: String? = null, val questionCount: Int)

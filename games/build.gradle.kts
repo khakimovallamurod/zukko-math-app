@@ -17,6 +17,7 @@ kotlin {
         commonMain.dependencies {
             api(projects.gameEngine)
             api(projects.designSystem)
+            api(projects.rewards)
             implementation(libs.androidx.lifecycle.viewmodel.compose)
             implementation(libs.androidx.lifecycle.runtime.compose)
         }

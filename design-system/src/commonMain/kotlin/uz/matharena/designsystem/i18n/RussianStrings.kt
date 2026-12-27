@@ -102,4 +102,125 @@ internal object RussianStrings : Strings {
     override val coinsDescription = "Монеты"
     override val avatarDescription = "Аватар"
     override val languageName: (AppLanguage) -> String = nativeLanguageName
+
+    override fun gameTitle(gameId: String) = when (gameId) {
+        "quick_math" -> quickMathTitle
+        "bridge" -> "Мост из чисел"
+        "sequence" -> "Последовательность"
+        "balance" -> "Весы"
+        "boss" -> "Битва с боссом"
+        "test" -> "Тест"
+        else -> gameId
+    }
+    override fun gameSubtitle(gameId: String) = when (gameId) {
+        "quick_math" -> quickMathSubtitle
+        "bridge" -> "Каждый верный ответ добавляет доску в мост"
+        "sequence" -> "Найди закономерность и следующее число"
+        "balance" -> "Удержи весы в равновесии"
+        "boss" -> "15 вопросов, 3 жизни. Победи босса!"
+        "test" -> "10, 20 или 30 вопросов, разбор в конце"
+        else -> ""
+    }
+    override fun questionProgress(current: Int, total: Int) = "$current / $total"
+    override fun livesLeft(lives: Int) = "Жизни: $lives"
+    override val bossHealth = "Сила босса"
+    override val finished = "Готово!"
+    override val bossWon = "Босс побеждён!"
+    override val bossLost = "В этот раз победил босс. Попробуй ещё!"
+    override val testLengthTitle = "Количество вопросов"
+    override fun testQuestions(count: Int) = "$count вопросов"
+    override val startTest = "Начать"
+    override fun balanceQuestion(leftCount: Int, leftItem: String, rightCount: Int, rightItem: String, weight: Int) =
+        "${ruCount(leftCount, leftItem)} ${if (leftCount % 10 == 1 && leftCount % 100 != 11) "весит" else "весят"} столько же, сколько ${ruCount(rightCount, rightItem)}. " +
+            "${ruOne(rightItem)} весит $weight г. Сколько граммов весит ${ruOne(leftItem).replaceFirstChar { it.lowercase() }}?"
+    private fun ruForms(key: String): Triple<String, String, String> = when (key) {
+        "apple" -> Triple("яблоко", "яблока", "яблок")
+        "pear" -> Triple("груша", "груши", "груш")
+        "orange" -> Triple("апельсин", "апельсина", "апельсинов")
+        "peach" -> Triple("персик", "персика", "персиков")
+        "lemon" -> Triple("лимон", "лимона", "лимонов")
+        else -> Triple(key, key, key)
+    }
+    private fun ruCount(n: Int, key: String): String {
+        val (one, few, many) = ruForms(key)
+        val form = when {
+            n % 100 in 11..14 -> many
+            n % 10 == 1 -> one
+            n % 10 in 2..4 -> few
+            else -> many
+        }
+        return "$n $form"
+    }
+    private fun ruOne(key: String) = when (key) {
+        "apple" -> "Одно "
+        "pear" -> "Одна "
+        else -> "Один "
+    } + ruForms(key).first
+    override fun spokenArithmetic(left: Int, operatorSymbol: String, right: Int): String {
+        val op = when (operatorSymbol) {
+            "+" -> "плюс"
+            "−" -> "минус"
+            "×" -> "умножить на"
+            else -> "разделить на"
+        }
+        return "$left $op $right, сколько будет?"
+    }
+    override fun spokenSequence(terms: List<Int>) = terms.joinToString(", ") + ". Какое число следующее?"
+    override val spokenUnknown = "сколько"
+    override val readAloud = "Прочитать вслух"
+
+    override val newBadge = "Новый значок!"
+    override val dailyTaskCompleted = "Задание дня выполнено! +50 XP, +20 монет"
+    override fun streakBonus(days: Int) = "Серия $days дней! +150 XP, +50 монет"
+    override val dailyTaskTitle = "Задание дня"
+    override fun dailyPlayGames(count: Int) = "Сыграй сегодня $count игры"
+    override fun dailyCorrectAnswers(count: Int) = "Дай сегодня $count верных ответов"
+    override fun dailyPlayGame(gameTitle: String) = "Сыграй сегодня в «$gameTitle»"
+    override val dailyTaskDoneLabel = "Выполнено!"
+    override fun streakDescription(days: Int) = "Серия: $days дн."
+    override val badgesTitle = "Значки"
+    override fun badgeName(code: String) = when (code) {
+        "first_step" -> "Первый шаг"
+        "lightning" -> "Молния"
+        "patient" -> "Терпеливый"
+        "logic_master" -> "Мастер логики"
+        "week_fire" -> "Огненная неделя"
+        "bridge_builder" -> "Строитель мостов"
+        "boss_slayer" -> "Победитель босса"
+        "perfect_test" -> "Без ошибок"
+        "hundred" -> "Сотня"
+        "thousand" -> "Тысяча"
+        "combo_master" -> "Мастер серий"
+        "daily_ten" -> "Дисциплина"
+        "explorer" -> "Исследователь"
+        "hard_worker" -> "Любитель трудностей"
+        "scale_master" -> "Мастер весов"
+        "sequence_detective" -> "Сыщик"
+        else -> code
+    }
+    override fun badgeCondition(code: String) = when (code) {
+        "first_step" -> "Заверши первую игру"
+        "lightning" -> "20 верных ответов за 60 секунд в «Быстром счёте»"
+        "patient" -> "Серия 30 дней"
+        "logic_master" -> "Реши 100 логических задач"
+        "week_fire" -> "Серия 7 дней"
+        "bridge_builder" -> "Построй мост на 10/10"
+        "boss_slayer" -> "Победи в битве с боссом"
+        "perfect_test" -> "Реши тест на 20 или 30 вопросов без ошибок"
+        "hundred" -> "Всего 100 верных ответов"
+        "thousand" -> "Всего 1000 верных ответов"
+        "combo_master" -> "15 верных ответов подряд в одной игре"
+        "daily_ten" -> "Выполни 10 заданий дня"
+        "explorer" -> "Сыграй в каждой теме своего класса"
+        "hard_worker" -> "50 верных ответов на трудные вопросы"
+        "scale_master" -> "8/8 в «Весах»"
+        "sequence_detective" -> "8/8 в «Последовательности»"
+        else -> ""
+    }
+    override val badgeLocked = "Ещё не открыт"
+    override val chooseAvatar = "Выбери аватар"
+    override val voiceSetting = "Читать вопросы вслух"
+    override val voiceUnavailable = "На этом устройстве нет голоса для этого языка"
+    override val enabled = "Включено"
+    override val disabled = "Выключено"
 }

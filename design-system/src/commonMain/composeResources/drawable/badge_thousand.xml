@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- badge_thousand.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M40 88 L28 124 L44 116 L52 126 L60 96 Z"
+        android:fillColor="#F0616D" />
+    <path
+        android:pathData="M88 88 L100 124 L84 116 L76 126 L68 96 Z"
+        android:fillColor="#5B4BDB" />
+    <path
+        android:pathData="M16,56 a48,48 0 1,0 96,0 a48,48 0 1,0 -96,0 Z"
+        android:fillColor="#B8860B" />
+    <path
+        android:pathData="M24,56 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0 Z"
+        android:fillColor="#E0B000" />
+    <path
+        android:pathData="M46 34 H82 V44 C82 58 74 66 64 66 C54 66 46 58 46 44 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M46 38 H38 C38 50 44 54 48 54 M82 38 H90 C90 50 84 54 80 54"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4" />
+    <path
+        android:pathData="M60,64 h8 v12 h-8 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M53,76 h22 a3,3 0 0,1 3,3 v1 a3,3 0 0,1 -3,3 h-22 a3,3 0 0,1 -3,-3 v-1 a3,3 0 0,1 3,-3 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

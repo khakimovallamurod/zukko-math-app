@@ -100,6 +100,44 @@ interface Strings {
     val coinsDescription: String
     val avatarDescription: String
     val languageName: (AppLanguage) -> String
+
+    // 2a: o'yinlar
+    fun gameTitle(gameId: String): String
+    fun gameSubtitle(gameId: String): String
+    fun questionProgress(current: Int, total: Int): String
+    fun livesLeft(lives: Int): String
+    val bossHealth: String
+    val finished: String
+    val bossWon: String
+    val bossLost: String
+    val testLengthTitle: String
+    fun testQuestions(count: Int): String
+    val startTest: String
+    fun balanceQuestion(leftCount: Int, leftItem: String, rightCount: Int, rightItem: String, weight: Int): String
+    fun spokenArithmetic(left: Int, operatorSymbol: String, right: Int): String
+    fun spokenSequence(terms: List<Int>): String
+    val spokenUnknown: String
+    val readAloud: String
+
+    // 2a: mukofotlar
+    val newBadge: String
+    val dailyTaskCompleted: String
+    fun streakBonus(days: Int): String
+    val dailyTaskTitle: String
+    fun dailyPlayGames(count: Int): String
+    fun dailyCorrectAnswers(count: Int): String
+    fun dailyPlayGame(gameTitle: String): String
+    val dailyTaskDoneLabel: String
+    fun streakDescription(days: Int): String
+    val badgesTitle: String
+    fun badgeName(code: String): String
+    fun badgeCondition(code: String): String
+    val badgeLocked: String
+    val chooseAvatar: String
+    val voiceSetting: String
+    val voiceUnavailable: String
+    val enabled: String
+    val disabled: String
 }
 
 fun stringsFor(language: AppLanguage): Strings = when (language) {

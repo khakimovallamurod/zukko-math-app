@@ -41,8 +41,44 @@ class GeneratorTest {
     }
 
     @Test
+    fun logicTopicsProduceValidQuestions() {
+        for (topic in TopicCatalog.logic) {
+            for (difficulty in Difficulty.entries) {
+                val random = Random(topic.code.hashCode() + difficulty.ordinal)
+                repeat(samplesPerDifficulty) {
+                    val question = topic.generate(difficulty, random)
+                    val context = "${topic.code}/$difficulty: $question"
+                    assertEquals(IndependentSolver.solve(question.prompt), question.answer, context)
+                    assertTrue(question.choices.all { it >= 0 }, "Manfiy variant: $context")
+                    assertTrue(question.solution.last().contains(question.answer.toString()), "Yechim: $context")
+                    when (val p = question.prompt) {
+                        is QuestionPrompt.Sequence -> assertTrue(p.terms.all { it >= 0 } && question.answer <= 1000, context)
+                        is QuestionPrompt.Balance -> {
+                            assertTrue(p.leftItem != p.rightItem && p.leftCount != p.rightCount, context)
+                            assertTrue(question.answer in 10..400 && p.rightWeight in 10..400, context)
+                            assertEquals(0, question.answer % 10, context)
+                            if (difficulty == EASY) assertEquals(1, p.leftCount, context)
+                        }
+                        else -> fail("Kutilmagan savol turi: $context")
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun logicSamplesFromSpecification() {
+        assertEquals(42, IndependentSolver.predictNext(listOf(2, 6, 12, 20, 30)))
+        val balance = QuestionPrompt.Balance(3, uz.matharena.engine.question.BalanceItem.APPLE, 2, uz.matharena.engine.question.BalanceItem.PEAR, 150)
+        assertEquals(100, IndependentSolver.solve(balance))
+        val sequence = TopicCatalog.byCode(TopicCodes.LOGIC_SEQUENCE)!!
+        val random = Random(5)
+        assertTrue(List(20_000) { sequence.generate(HARD, random).prompt }.contains(QuestionPrompt.Sequence(listOf(2, 6, 12, 20, 30))))
+    }
+
+    @Test
     fun generatorIsDeterministicForSameSeed() {
-        for (topic in TopicCatalog.all) {
+        for (topic in TopicCatalog.all + TopicCatalog.logic) {
             val first = List(50) { topic.generate(MEDIUM, Random(7 + it)) }
             val second = List(50) { topic.generate(MEDIUM, Random(7 + it)) }
             assertEquals(first, second, topic.code)

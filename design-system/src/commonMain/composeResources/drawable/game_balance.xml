@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_balance.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M63,24 h2 a3,3 0 0,1 3,3 v74 a3,3 0 0,1 -3,3 h-2 a3,3 0 0,1 -3,-3 v-74 a3,3 0 0,1 3,-3 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M44,102 h40 a4,4 0 0,1 4,4 v2 a4,4 0 0,1 -4,4 h-40 a4,4 0 0,1 -4,-4 v-2 a4,4 0 0,1 4,-4 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M21,30 h86 a3,3 0 0,1 3,3 v1 a3,3 0 0,1 -3,3 h-86 a3,3 0 0,1 -3,-3 v-1 a3,3 0 0,1 3,-3 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M57,26 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 Z"
+        android:fillColor="#FFB020" />
+    <path
+        android:pathData="M24 34 L10 70 M24 34 L38 70 M104 34 L90 70 M104 34 L118 70"
+        android:strokeColor="#C9C2FF"
+        android:strokeWidth="3" />
+    <path
+        android:pathData="M6 70 H42 Q24 88 6 70 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M86 70 H122 Q104 88 86 70 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M10,62 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0 Z"
+        android:fillColor="#F0616D" />
+    <path
+        android:pathData="M23,63 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 Z"
+        android:fillColor="#F0616D" />
+    <path
+        android:pathData="M104 50 C114 54 114 68 104 70 C94 68 94 54 104 50 Z"
+        android:fillColor="#22B573" />
+</vector>

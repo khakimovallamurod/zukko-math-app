@@ -9,16 +9,19 @@ import uz.matharena.engine.generator.addWithin100
 import uz.matharena.engine.generator.addWithin20
 import uz.matharena.engine.generator.area
 import uz.matharena.engine.generator.division
+import uz.matharena.engine.generator.balanceScale
 import uz.matharena.engine.generator.lengthUnits
+import uz.matharena.engine.generator.numberSequence
 import uz.matharena.engine.generator.multiplication
 import uz.matharena.engine.generator.perimeter
 import uz.matharena.engine.generator.subtractWithin100
 import uz.matharena.engine.generator.subtractWithin20
 import uz.matharena.engine.question.Question
 
+/** [grade] `null` — sinfga bog'lanmagan mantiq mavzusi (Ketma-ketlik, Tarozi). */
 class Topic(
     val code: String,
-    val grade: GradeLevel,
+    val grade: GradeLevel?,
     private val generator: QuestionGenerator,
 ) {
     fun generate(difficulty: Difficulty, random: Random): Question = generator.generate(difficulty, random)
@@ -41,9 +44,16 @@ object TopicCatalog {
         Topic(TopicCodes.G4_AREA, GradeLevel(4), area),
     )
 
+    val logic: List<Topic> = listOf(
+        Topic(TopicCodes.LOGIC_SEQUENCE, null, numberSequence),
+        Topic(TopicCodes.LOGIC_BALANCE, null, balanceScale),
+    )
+
     fun forGrade(grade: GradeLevel): List<Topic> = all.filter { it.grade == grade }
 
-    fun byCode(code: String): Topic? = all.firstOrNull { it.code == code }
+    fun byCode(code: String): Topic? = (all + logic).firstOrNull { it.code == code }
+
+    fun isLogic(code: String): Boolean = logic.any { it.code == code }
 
     fun hasContent(grade: GradeLevel): Boolean = all.any { it.grade == grade }
 }

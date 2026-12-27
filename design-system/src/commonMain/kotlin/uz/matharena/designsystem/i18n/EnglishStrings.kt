@@ -102,4 +102,113 @@ internal object EnglishStrings : Strings {
     override val coinsDescription = "Coins"
     override val avatarDescription = "Avatar"
     override val languageName: (AppLanguage) -> String = nativeLanguageName
+
+    override fun gameTitle(gameId: String) = when (gameId) {
+        "quick_math" -> quickMathTitle
+        "bridge" -> "Number Bridge"
+        "sequence" -> "Sequences"
+        "balance" -> "Balance Scale"
+        "boss" -> "Boss Battle"
+        "test" -> "Test"
+        else -> gameId
+    }
+    override fun gameSubtitle(gameId: String) = when (gameId) {
+        "quick_math" -> quickMathSubtitle
+        "bridge" -> "Each correct answer adds a plank to the bridge"
+        "sequence" -> "Find the pattern and the next number"
+        "balance" -> "Keep the scale balanced"
+        "boss" -> "15 questions, 3 lives. Beat the boss!"
+        "test" -> "10, 20 or 30 questions, review at the end"
+        else -> ""
+    }
+    override fun questionProgress(current: Int, total: Int) = "$current / $total"
+    override fun livesLeft(lives: Int) = "Lives: $lives"
+    override val bossHealth = "Boss strength"
+    override val finished = "Finished!"
+    override val bossWon = "Boss defeated!"
+    override val bossLost = "The boss won this time. Try again!"
+    override val testLengthTitle = "Number of questions"
+    override fun testQuestions(count: Int) = "$count questions"
+    override val startTest = "Start"
+    override fun balanceQuestion(leftCount: Int, leftItem: String, rightCount: Int, rightItem: String, weight: Int) =
+        "$leftCount ${enItem(leftItem, leftCount)} ${if (leftCount == 1) "weighs" else "weigh"} the same as $rightCount ${enItem(rightItem, rightCount)}. " +
+            "One ${enItem(rightItem, 1)} weighs $weight g. How many grams does one ${enItem(leftItem, 1)} weigh?"
+    private fun enItem(key: String, count: Int): String {
+        val singular = when (key) {
+            "apple" -> "apple"
+            "pear" -> "pear"
+            "orange" -> "orange"
+            "peach" -> "peach"
+            "lemon" -> "lemon"
+            else -> key
+        }
+        return if (count == 1) singular else if (singular.endsWith("ch")) singular + "es" else singular + "s"
+    }
+    override fun spokenArithmetic(left: Int, operatorSymbol: String, right: Int): String {
+        val op = when (operatorSymbol) {
+            "+" -> "plus"
+            "−" -> "minus"
+            "×" -> "times"
+            else -> "divided by"
+        }
+        return "What is $left $op $right?"
+    }
+    override fun spokenSequence(terms: List<Int>) = terms.joinToString(", ") + ". What comes next?"
+    override val spokenUnknown = "how many"
+    override val readAloud = "Read aloud"
+
+    override val newBadge = "New badge!"
+    override val dailyTaskCompleted = "Daily task done! +50 XP, +20 coins"
+    override fun streakBonus(days: Int) = "$days-day streak! +150 XP, +50 coins"
+    override val dailyTaskTitle = "Daily task"
+    override fun dailyPlayGames(count: Int) = "Play $count games today"
+    override fun dailyCorrectAnswers(count: Int) = "Give $count correct answers today"
+    override fun dailyPlayGame(gameTitle: String) = "Play “$gameTitle” today"
+    override val dailyTaskDoneLabel = "Done!"
+    override fun streakDescription(days: Int) = "Streak: $days days"
+    override val badgesTitle = "Badges"
+    override fun badgeName(code: String) = when (code) {
+        "first_step" -> "First Step"
+        "lightning" -> "Lightning"
+        "patient" -> "Patient"
+        "logic_master" -> "Logic Master"
+        "week_fire" -> "Week on Fire"
+        "bridge_builder" -> "Bridge Builder"
+        "boss_slayer" -> "Boss Slayer"
+        "perfect_test" -> "Flawless"
+        "hundred" -> "Hundred"
+        "thousand" -> "Thousand"
+        "combo_master" -> "Combo Master"
+        "daily_ten" -> "Disciplined"
+        "explorer" -> "Explorer"
+        "hard_worker" -> "Challenge Lover"
+        "scale_master" -> "Scale Master"
+        "sequence_detective" -> "Detective"
+        else -> code
+    }
+    override fun badgeCondition(code: String) = when (code) {
+        "first_step" -> "Finish your first game"
+        "lightning" -> "20 correct answers in 60 seconds in Quick Math"
+        "patient" -> "30-day streak"
+        "logic_master" -> "Solve 100 logic puzzles"
+        "week_fire" -> "7-day streak"
+        "bridge_builder" -> "Build the bridge with 10/10"
+        "boss_slayer" -> "Win a boss battle"
+        "perfect_test" -> "Finish a 20 or 30 question test with no mistakes"
+        "hundred" -> "100 correct answers in total"
+        "thousand" -> "1000 correct answers in total"
+        "combo_master" -> "15 correct answers in a row in one game"
+        "daily_ten" -> "Complete 10 daily tasks"
+        "explorer" -> "Play every topic of your grade"
+        "hard_worker" -> "50 correct answers to hard questions"
+        "scale_master" -> "8/8 in Balance Scale"
+        "sequence_detective" -> "8/8 in Sequences"
+        else -> ""
+    }
+    override val badgeLocked = "Not unlocked yet"
+    override val chooseAvatar = "Choose an avatar"
+    override val voiceSetting = "Read questions aloud"
+    override val voiceUnavailable = "This device has no voice for this language"
+    override val enabled = "On"
+    override val disabled = "Off"
 }

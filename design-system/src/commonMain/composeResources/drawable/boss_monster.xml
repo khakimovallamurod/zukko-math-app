@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- boss_monster.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="256dp"
+    android:height="256dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M48,242 a80,8 0 1,0 160,0 a80,8 0 1,0 -160,0 Z"
+        android:fillColor="#1E1A3D"
+        android:fillAlpha="0.15" />
+    <path
+        android:pathData="M66 86 L50 22 L104 64 Z"
+        android:fillColor="#7B1FA2" />
+    <path
+        android:pathData="M190 86 L206 22 L152 64 Z"
+        android:fillColor="#7B1FA2" />
+    <path
+        android:pathData="M128 50 C64 50 36 100 36 150 C36 206 76 236 128 236 C180 236 220 206 220 150 C220 100 192 50 128 50 Z"
+        android:fillColor="#9C27B0" />
+    <path
+        android:pathData="M128 140 C96 140 80 168 80 192 C80 220 104 232 128 232 C152 232 176 220 176 192 C176 168 160 140 128 140 Z"
+        android:fillColor="#CE93D8" />
+    <path
+        android:pathData="M60 116 C70 102 92 100 110 116 C96 132 74 134 60 116 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M196 116 C186 102 164 100 146 116 C160 132 182 134 196 116 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M81,118 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 Z"
+        android:fillColor="#1E1A3D" />
+    <path
+        android:pathData="M157,118 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 Z"
+        android:fillColor="#1E1A3D" />
+    <path
+        android:pathData="M62 96 L110 108 M194 96 L146 108"
+        android:strokeColor="#4A148C"
+        android:strokeWidth="7"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M88 158 Q128 186 168 158 Q128 172 88 158 Z"
+        android:fillColor="#4A148C" />
+    <path
+        android:pathData="M100 162 L106 176 L112 166 Z M144 166 L150 176 L156 162 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M40 150 C18 140 12 120 20 104 C30 116 38 124 48 128 Z"
+        android:fillColor="#7B1FA2" />
+    <path
+        android:pathData="M216 150 C238 140 244 120 236 104 C226 116 218 124 208 128 Z"
+        android:fillColor="#7B1FA2" />
+</vector>

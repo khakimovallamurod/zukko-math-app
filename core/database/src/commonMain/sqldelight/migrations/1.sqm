@@ -1,0 +1,21 @@
+-- 1 → 2: 2a-bosqich. Ovozli o'qish sozlamasi va o'quvchi rivoji.
+ALTER TABLE LocalProfile ADD COLUMN voice_enabled INTEGER NOT NULL DEFAULT 1;
+
+CREATE TABLE PlayerProgressRow (
+    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),
+    total_correct INTEGER NOT NULL,
+    hard_correct INTEGER NOT NULL,
+    logic_correct INTEGER NOT NULL,
+    games_finished INTEGER NOT NULL,
+    daily_tasks_done INTEGER NOT NULL,
+    streak_days INTEGER NOT NULL,
+    last_played_day INTEGER,
+    freeze_used_week INTEGER,
+    today INTEGER,
+    today_games INTEGER NOT NULL,
+    today_correct INTEGER NOT NULL,
+    today_game_ids TEXT NOT NULL,
+    today_task_done INTEGER NOT NULL,
+    played_topics TEXT NOT NULL,
+    badges TEXT NOT NULL
+);

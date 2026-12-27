@@ -13,4 +13,6 @@ data class Profile(
     val themeMode: ThemeMode,
     val totalXp: Long,
     val coins: Long,
+    /** 1–4-sinf uchun savollarni ovoz chiqarib o'qish. */
+    val voiceEnabled: Boolean = true,
 )

@@ -20,14 +20,14 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import uz.matharena.core.model.Difficulty
 import uz.matharena.core.model.GradeLevel
-import uz.matharena.core.practice.PracticeRecord
 import uz.matharena.core.practice.PracticeRepository
-import uz.matharena.core.practice.TopicProgress
-import uz.matharena.core.time.AppClock
+import uz.matharena.games.common.GameRecorder
+import uz.matharena.games.common.SaveStatus
+import uz.matharena.rewards.Badge
+import uz.matharena.rewards.RecordGameResult
 import uz.matharena.games.quickmath.QuickMathIntent
 import uz.matharena.games.quickmath.QuickMathPhase
 import uz.matharena.games.quickmath.QuickMathViewModel
-import uz.matharena.games.quickmath.SaveStatus
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class QuickMathViewModelTest {
@@ -39,25 +39,12 @@ class QuickMathViewModelTest {
     @AfterTest
     fun tearDown() = Dispatchers.resetMain()
 
-    private class FakePracticeRepository(var failLoad: Boolean = false) : PracticeRepository {
-        val saved = mutableListOf<PracticeRecord>()
-        override suspend fun topicProgress(topicCode: String, dayTashkent: Long): TopicProgress {
-            if (failLoad) error("baza xatosi")
-            return TopicProgress(topicCode, Difficulty.MEDIUM, xpToday = 0)
-        }
-        override suspend fun saveResult(record: PracticeRecord) { saved += record }
-        override suspend fun pendingCount(): Long = saved.size.toLong()
-    }
-
-    private val appClock = object : AppClock {
-        override fun epochMillis() = 1_798_000_000_000L
-    }
-
     private fun TestScope.viewModel(repository: PracticeRepository) = QuickMathViewModel(
         topicCode = "g3.multiply",
         grade = GradeLevel(3),
         practiceRepository = repository,
-        appClock = appClock,
+        recorder = GameRecorder(RecordGameResult(repository), FixedClock, Random(9)),
+        appClock = FixedClock,
         monotonicClock = { testScheduler.currentTime },
         random = Random(3),
     )
@@ -106,6 +93,8 @@ class QuickMathViewModelTest {
         assertEquals(result.xp, record.estimatedXp)
         assertEquals(2, record.totalCount)
         assertEquals(32, record.clientSessionId.length)
+        assertEquals(1, repository.progress.value.gamesFinished)
+        assertTrue(Badge.FIRST_STEP.code in assertNotNull(finished.rewards).newBadges)
 
         vm.onIntent(QuickMathIntent.OpenReview)
         assertTrue(vm.state.value.showingReview)

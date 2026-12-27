@@ -36,4 +36,24 @@ sealed interface QuestionPrompt {
 
     /** Yuza va bir tomon berilgan, ikkinchi tomon so'raladi. */
     data class RectangleSideFromArea(val area: Int, val knownSide: Int) : QuestionPrompt
+
+    /** `2, 6, 12, 20, 30, ?` — keyingi hadni topish. */
+    data class Sequence(val terms: List<Int>) : QuestionPrompt
+
+    /** Tarozi: `leftCount leftItem = rightCount rightItem`, bitta [rightItem] [rightWeight] g; bitta [leftItem] necha gramm? */
+    data class Balance(
+        val leftCount: Int,
+        val leftItem: BalanceItem,
+        val rightCount: Int,
+        val rightItem: BalanceItem,
+        val rightWeight: Int,
+    ) : QuestionPrompt
+}
+
+enum class BalanceItem(val key: String) {
+    APPLE("apple"),
+    PEAR("pear"),
+    ORANGE("orange"),
+    PEACH("peach"),
+    LEMON("lemon"),
 }

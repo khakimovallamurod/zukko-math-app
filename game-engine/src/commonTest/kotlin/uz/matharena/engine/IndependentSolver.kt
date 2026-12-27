@@ -29,5 +29,37 @@ object IndependentSolver {
             check(prompt.area % prompt.knownSide == 0)
             prompt.area / prompt.knownSide
         }
+        is QuestionPrompt.Balance -> {
+            val total = prompt.rightCount * prompt.rightWeight
+            check(total % prompt.leftCount == 0) { "Butun bo'lmagan og'irlik: $prompt" }
+            total / prompt.leftCount
+        }
+        is QuestionPrompt.Sequence -> predictNext(prompt.terms)
+    }
+
+    /**
+     * Ketma-ketlikka mos keladigan barcha qoidalarni sinaydi. Kamida bittasi mos kelishi va
+     * mos kelganlarning hammasi bir xil javob berishi shart (aks holda savol ikki ma'noli).
+     */
+    fun predictNext(terms: List<Int>): Int {
+        val diffs = terms.zipWithNext { a, b -> b - a }
+        val second = diffs.zipWithNext { a, b -> b - a }
+        val predictions = buildList {
+            if (diffs.toSet().size == 1) add(terms.last() + diffs.first())
+            if (second.toSet().size == 1) add(terms.last() + diffs.last() + second.first())
+            if (diffs.size >= 4 && diffs.filterIndexed { i, _ -> i % 2 == 0 }.toSet().size == 1 &&
+                diffs.filterIndexed { i, _ -> i % 2 == 1 }.toSet().size == 1
+            ) {
+                add(terms.last() + diffs[diffs.size - 2])
+            }
+            val first = terms.first()
+            if (first != 0 && terms.all { it % first == 0 }) {
+                val ratio = terms[1] / first
+                if (ratio >= 2 && terms.zipWithNext().all { (a, b) -> b == a * ratio }) add(terms.last() * ratio)
+            }
+        }
+        check(predictions.isNotEmpty()) { "Qoida topilmadi: $terms" }
+        check(predictions.toSet().size == 1) { "Ikki ma'noli ketma-ketlik: $terms -> $predictions" }
+        return predictions.first()
     }
 }

@@ -23,6 +23,17 @@ fun Strings.questionText(prompt: QuestionPrompt): String = when (prompt) {
     is QuestionPrompt.SquareArea -> squareArea(prompt.side)
     is QuestionPrompt.RectangleArea -> rectangleArea(prompt.length, prompt.width)
     is QuestionPrompt.RectangleSideFromArea -> rectangleSideFromArea(prompt.area, prompt.knownSide)
+    is QuestionPrompt.Sequence -> prompt.terms.joinToString(", ") + ", $questionUnknown"
+    is QuestionPrompt.Balance ->
+        balanceQuestion(prompt.leftCount, prompt.leftItem.key, prompt.rightCount, prompt.rightItem.key, prompt.rightWeight)
+}
+
+/** Ovoz chiqarib o'qish uchun matn: belgilar so'z bilan. */
+fun Strings.spokenText(prompt: QuestionPrompt): String = when (prompt) {
+    is QuestionPrompt.Arithmetic -> spokenArithmetic(prompt.left, prompt.operator.symbol, prompt.right)
+    is QuestionPrompt.Sequence -> spokenSequence(prompt.terms)
+    is QuestionPrompt.UnitConversion -> questionText(prompt).replace(questionUnknown, spokenUnknown)
+    else -> questionText(prompt)
 }
 
 /** Qisqa (bir qatorli) misolmi yoki matnli masala. Matnli masala kichikroq shriftda chiqadi. */

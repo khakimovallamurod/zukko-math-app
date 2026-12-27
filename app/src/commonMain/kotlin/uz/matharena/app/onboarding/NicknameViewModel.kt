@@ -11,6 +11,7 @@ import uz.matharena.core.profile.ProfileRepository
 
 data class NicknameState(
     val nickname: String,
+    val avatarId: Int = NicknameViewModel.DEFAULT_AVATAR_ID,
     val isSaving: Boolean = false,
     val saveFailed: Boolean = false,
 ) {
@@ -20,6 +21,7 @@ data class NicknameState(
 sealed interface NicknameIntent {
     data class Change(val value: String) : NicknameIntent
     data object Regenerate : NicknameIntent
+    data class SelectAvatar(val avatarId: Int) : NicknameIntent
     data class Submit(val language: AppLanguage) : NicknameIntent
 }
 
@@ -37,6 +39,7 @@ class NicknameViewModel(
         when (intent) {
             is NicknameIntent.Change -> setState { copy(nickname = intent.value.take(Nickname.MAX_LENGTH), saveFailed = false) }
             NicknameIntent.Regenerate -> setState { copy(nickname = Nickname.generate(random), saveFailed = false) }
+            is NicknameIntent.SelectAvatar -> setState { copy(avatarId = intent.avatarId) }
             is NicknameIntent.Submit -> submit(intent.language)
         }
     }
@@ -47,7 +50,7 @@ class NicknameViewModel(
         setState { copy(isSaving = true, saveFailed = false) }
         viewModelScope.launch {
             try {
-                profileRepository.createProfile(current.nickname, avatarId = DEFAULT_AVATAR_ID, grade = grade, language = language)
+                profileRepository.createProfile(current.nickname, avatarId = current.avatarId, grade = grade, language = language)
                 sendEffect(NicknameEffect.ProfileCreated)
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e

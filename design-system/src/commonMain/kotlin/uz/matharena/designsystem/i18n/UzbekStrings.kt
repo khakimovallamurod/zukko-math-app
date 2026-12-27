@@ -102,4 +102,109 @@ internal object UzbekStrings : Strings {
     override val coinsDescription = "Tangalar"
     override val avatarDescription = "Avatar"
     override val languageName: (AppLanguage) -> String = nativeLanguageName
+
+    override fun gameTitle(gameId: String) = when (gameId) {
+        "quick_math" -> quickMathTitle
+        "bridge" -> "Sonlar ko‘prigi"
+        "sequence" -> "Ketma-ketlik"
+        "balance" -> "Tarozi"
+        "boss" -> "Boss jangi"
+        "test" -> "Test"
+        else -> gameId
+    }
+    override fun gameSubtitle(gameId: String) = when (gameId) {
+        "quick_math" -> quickMathSubtitle
+        "bridge" -> "Har to‘g‘ri javob ko‘prikka taxta qo‘shadi"
+        "sequence" -> "Qonuniyatni top, keyingi sonni ayt"
+        "balance" -> "Tarozini muvozanatda ushla"
+        "boss" -> "15 savol, 3 jon. Bossni yeng!"
+        "test" -> "10, 20 yoki 30 savol, oxirida tahlil"
+        else -> ""
+    }
+    override fun questionProgress(current: Int, total: Int) = "$current / $total"
+    override fun livesLeft(lives: Int) = "Jonlar: $lives"
+    override val bossHealth = "Boss kuchi"
+    override val finished = "Yakunlandi!"
+    override val bossWon = "Boss yengildi!"
+    override val bossLost = "Bu safar boss yutdi. Yana urinib ko‘r!"
+    override val testLengthTitle = "Savollar soni"
+    override fun testQuestions(count: Int) = "$count ta savol"
+    override val startTest = "Boshlash"
+    override fun balanceQuestion(leftCount: Int, leftItem: String, rightCount: Int, rightItem: String, weight: Int) =
+        "$leftCount ta ${uzItem(leftItem)} = $rightCount ta ${uzItem(rightItem)}. Bitta ${uzItem(rightItem)} $weight g. Bitta ${uzItem(leftItem)} necha gramm?"
+    private fun uzItem(key: String) = when (key) {
+        "apple" -> "olma"
+        "pear" -> "nok"
+        "orange" -> "apelsin"
+        "peach" -> "shaftoli"
+        "lemon" -> "limon"
+        else -> key
+    }
+    override fun spokenArithmetic(left: Int, operatorSymbol: String, right: Int): String {
+        val op = when (operatorSymbol) {
+            "+" -> "qo‘shuv"
+            "−" -> "ayiruv"
+            "×" -> "ko‘paytiruv"
+            else -> "bo‘luv"
+        }
+        return "$left $op $right nechaga teng?"
+    }
+    override fun spokenSequence(terms: List<Int>) = terms.joinToString(", ") + ". Keyingi son qaysi?"
+    override val spokenUnknown = "nechchi"
+    override val readAloud = "Ovoz chiqarib o‘qish"
+
+    override val newBadge = "Yangi nishon!"
+    override val dailyTaskCompleted = "Kunlik topshiriq bajarildi! +50 XP, +20 tanga"
+    override fun streakBonus(days: Int) = "$days kunlik streak! +150 XP, +50 tanga"
+    override val dailyTaskTitle = "Kunlik topshiriq"
+    override fun dailyPlayGames(count: Int) = "Bugun $count ta o‘yin o‘yna"
+    override fun dailyCorrectAnswers(count: Int) = "Bugun $count ta to‘g‘ri javob ber"
+    override fun dailyPlayGame(gameTitle: String) = "Bugun «$gameTitle» o‘yinini o‘yna"
+    override val dailyTaskDoneLabel = "Bajarildi!"
+    override fun streakDescription(days: Int) = "Streak: $days kun"
+    override val badgesTitle = "Nishonlar"
+    override fun badgeName(code: String) = when (code) {
+        "first_step" -> "Birinchi qadam"
+        "lightning" -> "Yashin"
+        "patient" -> "Sabrli"
+        "logic_master" -> "Mantiq ustasi"
+        "week_fire" -> "Olovli hafta"
+        "bridge_builder" -> "Ko‘prik quruvchi"
+        "boss_slayer" -> "Boss g‘olibi"
+        "perfect_test" -> "Benuqson"
+        "hundred" -> "Yuzlik"
+        "thousand" -> "Minglik"
+        "combo_master" -> "Kombo ustasi"
+        "daily_ten" -> "Intizomli"
+        "explorer" -> "Kashfiyotchi"
+        "hard_worker" -> "Qiyinchilik sevar"
+        "scale_master" -> "Tarozi ustasi"
+        "sequence_detective" -> "Izquvar"
+        else -> code
+    }
+    override fun badgeCondition(code: String) = when (code) {
+        "first_step" -> "Birinchi o‘yinni tugat"
+        "lightning" -> "Tezkor hisobda 60 soniyada 20 ta to‘g‘ri javob"
+        "patient" -> "30 kunlik streak"
+        "logic_master" -> "100 ta mantiq masalasini yech"
+        "week_fire" -> "7 kunlik streak"
+        "bridge_builder" -> "Ko‘prikni 10/10 bilan qur"
+        "boss_slayer" -> "Boss jangida g‘alaba qozon"
+        "perfect_test" -> "20 yoki 30 savollik testni xatosiz yech"
+        "hundred" -> "Jami 100 ta to‘g‘ri javob"
+        "thousand" -> "Jami 1000 ta to‘g‘ri javob"
+        "combo_master" -> "Bitta o‘yinda 15 ta ketma-ket to‘g‘ri"
+        "daily_ten" -> "10 ta kunlik topshiriqni bajar"
+        "explorer" -> "Sinfingdagi har bir mavzuda o‘yna"
+        "hard_worker" -> "50 ta qiyin savolga to‘g‘ri javob"
+        "scale_master" -> "Tarozida 8/8"
+        "sequence_detective" -> "Ketma-ketlikda 8/8"
+        else -> ""
+    }
+    override val badgeLocked = "Hali ochilmagan"
+    override val chooseAvatar = "Avatar tanla"
+    override val voiceSetting = "Savollarni ovoz chiqarib o‘qish"
+    override val voiceUnavailable = "Bu qurilmada shu til uchun ovoz yo‘q"
+    override val enabled = "Yoqilgan"
+    override val disabled = "O‘chirilgan"
 }

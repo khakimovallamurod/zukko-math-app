@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- avatar_penguin.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="256dp"
+    android:height="256dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M4,128 a124,124 0 1,0 248,0 a124,124 0 1,0 -248,0 Z"
+        android:fillColor="#EDE7F6" />
+    <path
+        android:pathData="M36,140 a92,92 0 1,0 184,0 a92,92 0 1,0 -184,0 Z"
+        android:fillColor="#263238" />
+    <path
+        android:pathData="M56,146 a46,46 0 1,0 92,0 a46,46 0 1,0 -92,0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M108,146 a46,46 0 1,0 92,0 a46,46 0 1,0 -92,0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M66,186 a62,40 0 1,0 124,0 a62,40 0 1,0 -124,0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M89,136 a11,14 0 1,0 22,0 a11,14 0 1,0 -22,0 Z"
+        android:fillColor="#2A1E1E" />
+    <path
+        android:pathData="M145,136 a11,14 0 1,0 22,0 a11,14 0 1,0 -22,0 Z"
+        android:fillColor="#2A1E1E" />
+    <path
+        android:pathData="M99.5,131 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M155.5,131 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M112 160 L144 160 L128 180 Z"
+        android:fillColor="#FF9800" />
+    <path
+        android:pathData="M71,172 a11,6 0 1,0 22,0 a11,6 0 1,0 -22,0 Z"
+        android:fillColor="#FF8FA3"
+        android:fillAlpha="0.6" />
+    <path
+        android:pathData="M163,172 a11,6 0 1,0 22,0 a11,6 0 1,0 -22,0 Z"
+        android:fillColor="#FF8FA3"
+        android:fillAlpha="0.6" />
+</vector>

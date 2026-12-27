@@ -6,7 +6,8 @@ CREATE TABLE LocalProfile (
     language TEXT NOT NULL,
     theme_mode TEXT NOT NULL DEFAULT 'SYSTEM',
     total_xp INTEGER NOT NULL DEFAULT 0,
-    coins INTEGER NOT NULL DEFAULT 0
+    coins INTEGER NOT NULL DEFAULT 0,
+    voice_enabled INTEGER NOT NULL DEFAULT 1
 );
 
 selectProfile:
@@ -24,6 +25,12 @@ UPDATE LocalProfile SET language = ? WHERE id = 1;
 
 updateThemeMode:
 UPDATE LocalProfile SET theme_mode = ? WHERE id = 1;
+
+updateAvatar:
+UPDATE LocalProfile SET avatar_id = ? WHERE id = 1;
+
+updateVoiceEnabled:
+UPDATE LocalProfile SET voice_enabled = ? WHERE id = 1;
 
 addRewards:
 UPDATE LocalProfile SET total_xp = total_xp + :xp, coins = coins + :coins WHERE id = 1;

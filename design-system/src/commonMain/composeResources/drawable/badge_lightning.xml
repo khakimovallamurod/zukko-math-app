@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- badge_lightning.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M40 88 L28 124 L44 116 L52 126 L60 96 Z"
+        android:fillColor="#F0616D" />
+    <path
+        android:pathData="M88 88 L100 124 L84 116 L76 126 L68 96 Z"
+        android:fillColor="#5B4BDB" />
+    <path
+        android:pathData="M16,56 a48,48 0 1,0 96,0 a48,48 0 1,0 -96,0 Z"
+        android:fillColor="#E59400" />
+    <path
+        android:pathData="M24,56 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0 Z"
+        android:fillColor="#FFB020" />
+    <path
+        android:pathData="M70 28 L48 62 H62 L56 86 L80 50 H66 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

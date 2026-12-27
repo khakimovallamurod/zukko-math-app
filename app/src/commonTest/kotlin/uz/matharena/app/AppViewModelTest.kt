@@ -46,6 +46,8 @@ class AppViewModelTest {
         override suspend fun updateGrade(grade: GradeLevel) = profile.update { it?.copy(grade = grade) }
         override suspend fun updateLanguage(language: AppLanguage) = profile.update { it?.copy(language = language) }
         override suspend fun updateThemeMode(mode: ThemeMode) = profile.update { it?.copy(themeMode = mode) }
+        override suspend fun updateAvatar(avatarId: Int) = profile.update { it?.copy(avatarId = avatarId) }
+        override suspend fun updateVoiceEnabled(enabled: Boolean) = profile.update { it?.copy(voiceEnabled = enabled) }
     }
 
     @Test
@@ -59,6 +61,7 @@ class AppViewModelTest {
 
         val nickname = NicknameViewModel(GradeLevel(2), profiles)
         nickname.onIntent(NicknameIntent.Change("Lochin7"))
+        nickname.onIntent(NicknameIntent.SelectAvatar(5))
         val effects = mutableListOf<NicknameEffect>()
         val job = launch { nickname.effects.collect { effects += it } }
         nickname.onIntent(NicknameIntent.Submit(AppLanguage.RUSSIAN))
@@ -67,6 +70,7 @@ class AppViewModelTest {
         assertEquals("Lochin7", ready.profile.nickname)
         assertEquals(AppLanguage.RUSSIAN, ready.profile.language)
         assertEquals(GradeLevel(2), ready.profile.grade)
+        assertEquals(5, ready.profile.avatarId)
         assertEquals(listOf<NicknameEffect>(NicknameEffect.ProfileCreated), effects)
         job.cancel()
     }

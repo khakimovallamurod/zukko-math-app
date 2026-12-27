@@ -39,6 +39,14 @@ class LocalProfileRepository(
         withContext(ioDispatcher) { queries.updateThemeMode(mode.name) }
     }
 
+    override suspend fun updateAvatar(avatarId: Int) {
+        withContext(ioDispatcher) { queries.updateAvatar(avatarId.toLong()) }
+    }
+
+    override suspend fun updateVoiceEnabled(enabled: Boolean) {
+        withContext(ioDispatcher) { queries.updateVoiceEnabled(if (enabled) 1L else 0L) }
+    }
+
     private fun LocalProfile.toProfile() = Profile(
         nickname = nickname,
         avatarId = avatar_id.toInt(),
@@ -47,5 +55,6 @@ class LocalProfileRepository(
         themeMode = ThemeMode.entries.firstOrNull { it.name == theme_mode } ?: ThemeMode.SYSTEM,
         totalXp = total_xp,
         coins = coins,
+        voiceEnabled = voice_enabled != 0L,
     )
 }

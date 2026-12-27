@@ -1,8 +1,13 @@
 package uz.matharena.core.database
 
+import app.cash.sqldelight.coroutines.asFlow
+import app.cash.sqldelight.coroutines.mapToOneOrNull
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import uz.matharena.core.model.Difficulty
+import uz.matharena.core.practice.PlayerProgress
 import uz.matharena.core.practice.PracticeRecord
 import uz.matharena.core.practice.PracticeRepository
 import uz.matharena.core.practice.TopicProgress
@@ -22,11 +27,19 @@ class LocalPracticeRepository(
             )
         }
 
-    override suspend fun saveResult(record: PracticeRecord) {
-        withContext(ioDispatcher) { saveInTransaction(record) }
+    override fun observeProgress(): Flow<PlayerProgress> =
+        database.progressQueries.selectProgress().asFlow().mapToOneOrNull(ioDispatcher)
+            .map { it?.toModel() ?: PlayerProgress() }
+
+    override suspend fun loadProgress(): PlayerProgress = withContext(ioDispatcher) {
+        database.progressQueries.selectProgress().executeAsOneOrNull()?.toModel() ?: PlayerProgress()
     }
 
-    private fun saveInTransaction(record: PracticeRecord) {
+    override suspend fun saveResult(record: PracticeRecord, progress: PlayerProgress, bonusXp: Int, bonusCoins: Int) {
+        withContext(ioDispatcher) { saveInTransaction(record, progress, bonusXp, bonusCoins) }
+    }
+
+    private fun saveInTransaction(record: PracticeRecord, progress: PlayerProgress, bonusXp: Int, bonusCoins: Int) {
         database.transaction {
             database.practiceQueries.insertSession(
                 PendingSession(
@@ -52,7 +65,11 @@ class LocalPracticeRepository(
                 xp_day = record.dayTashkent,
                 xp_today = xpBefore + record.estimatedXp,
             )
-            database.profileQueries.addRewards(xp = record.estimatedXp.toLong(), coins = record.estimatedCoins.toLong())
+            database.progressQueries.upsertProgress(progress.toRow())
+            database.profileQueries.addRewards(
+                xp = (record.estimatedXp + bonusXp).toLong(),
+                coins = (record.estimatedCoins + bonusCoins).toLong(),
+            )
         }
     }
 
@@ -63,3 +80,46 @@ class LocalPracticeRepository(
     private fun parseDifficulty(name: String): Difficulty =
         Difficulty.entries.firstOrNull { it.name == name } ?: Difficulty.EASY
 }
+
+private const val SEPARATOR = ","
+
+private fun Set<String>.encode(): String = sorted().joinToString(SEPARATOR)
+
+private fun String.decodeSet(): Set<String> = if (isEmpty()) emptySet() else split(SEPARATOR).toSet()
+
+internal fun PlayerProgressRow.toModel() = PlayerProgress(
+    totalCorrect = total_correct,
+    hardCorrect = hard_correct,
+    logicCorrect = logic_correct,
+    gamesFinished = games_finished,
+    dailyTasksDone = daily_tasks_done,
+    streakDays = streak_days.toInt(),
+    lastPlayedDay = last_played_day,
+    freezeUsedWeek = freeze_used_week,
+    today = today,
+    todayGames = today_games.toInt(),
+    todayCorrect = today_correct.toInt(),
+    todayGameIds = today_game_ids.decodeSet(),
+    todayTaskDone = today_task_done != 0L,
+    playedTopics = played_topics.decodeSet(),
+    badges = badges.decodeSet(),
+)
+
+internal fun PlayerProgress.toRow() = PlayerProgressRow(
+    id = 1,
+    total_correct = totalCorrect,
+    hard_correct = hardCorrect,
+    logic_correct = logicCorrect,
+    games_finished = gamesFinished,
+    daily_tasks_done = dailyTasksDone,
+    streak_days = streakDays.toLong(),
+    last_played_day = lastPlayedDay,
+    freeze_used_week = freezeUsedWeek,
+    today = today,
+    today_games = todayGames.toLong(),
+    today_correct = todayCorrect.toLong(),
+    today_game_ids = todayGameIds.encode(),
+    today_task_done = if (todayTaskDone) 1L else 0L,
+    played_topics = playedTopics.encode(),
+    badges = badges.encode(),
+)

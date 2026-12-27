@@ -5,6 +5,11 @@ import uz.matharena.engine.question.Question
 
 enum class GameId(val key: String) {
     QUICK_MATH("quick_math"),
+    BRIDGE("bridge"),
+    SEQUENCE("sequence"),
+    BALANCE("balance"),
+    BOSS("boss"),
+    TEST("test"),
 }
 
 /** O'yin qoidalari. `null` — cheklov yo'q. */
@@ -50,6 +55,8 @@ data class GameResult(
     val coins: Int,
     val bestStreak: Int,
     val finalDifficulty: Difficulty,
+    /** Jonli o'yinlarda (Boss jangi) g'alaba; boshqalarida `null`. */
+    val won: Boolean? = null,
 ) {
     val correctCount: Int get() = answers.count { it.isCorrect }
     val mistakes: List<AnsweredQuestion> get() = answers.filterNot { it.isCorrect }

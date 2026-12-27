@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uz.matharena.core.model.AppLanguage
+import uz.matharena.app.common.AvatarPicker
 import uz.matharena.designsystem.components.BackTopBar
 import uz.matharena.designsystem.components.Images
 import uz.matharena.designsystem.components.PrimaryButton
@@ -54,7 +55,9 @@ fun NicknameScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Image(Images.avatar(NicknameViewModel.DEFAULT_AVATAR_ID), contentDescription = strings.avatarDescription, modifier = Modifier.size(128.dp))
+            Image(Images.avatar(state.avatarId), contentDescription = strings.avatarDescription, modifier = Modifier.size(112.dp))
+            Text(strings.chooseAvatar, style = MaterialTheme.typography.titleMedium)
+            AvatarPicker(selected = state.avatarId, onSelect = { viewModel.onIntent(NicknameIntent.SelectAvatar(it)) })
             Text(strings.nicknameSubtitle, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
             OutlinedTextField(
                 value = state.nickname,

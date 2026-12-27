@@ -10,4 +10,6 @@ object TopicCodes {
     const val G3_DIVIDE = "g3.divide"
     const val G4_PERIMETER = "g4.perimeter"
     const val G4_AREA = "g4.area"
+    const val LOGIC_SEQUENCE = "logic.sequence"
+    const val LOGIC_BALANCE = "logic.balance"
 }

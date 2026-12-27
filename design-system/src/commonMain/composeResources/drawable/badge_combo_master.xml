@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- badge_combo_master.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M40 88 L28 124 L44 116 L52 126 L60 96 Z"
+        android:fillColor="#F0616D" />
+    <path
+        android:pathData="M88 88 L100 124 L84 116 L76 126 L68 96 Z"
+        android:fillColor="#5B4BDB" />
+    <path
+        android:pathData="M16,56 a48,48 0 1,0 96,0 a48,48 0 1,0 -96,0 Z"
+        android:fillColor="#AD1457" />
+    <path
+        android:pathData="M24,56 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0 Z"
+        android:fillColor="#EC407A" />
+    <path
+        android:pathData="M42.0,47.0 L44.9,54.0 L52.5,54.6 L46.8,59.5 L48.5,66.9 L42.0,63.0 L35.5,66.9 L37.2,59.5 L31.5,54.6 L39.1,54.0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M64.0,33.0 L67.5,41.1 L76.4,42.0 L69.7,47.9 L71.6,56.5 L64.0,52.0 L56.4,56.5 L58.3,47.9 L51.6,42.0 L60.5,41.1 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M86.0,47.0 L88.9,54.0 L96.5,54.6 L90.8,59.5 L92.5,66.9 L86.0,63.0 L79.5,66.9 L81.2,59.5 L75.5,54.6 L83.1,54.0 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

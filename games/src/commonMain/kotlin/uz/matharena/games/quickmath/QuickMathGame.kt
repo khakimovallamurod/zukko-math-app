@@ -12,10 +12,10 @@ import uz.matharena.engine.game.GameRules
 import uz.matharena.engine.game.GameSession
 import uz.matharena.engine.question.Question
 import uz.matharena.engine.score.AdaptiveDifficulty
-import uz.matharena.engine.score.AnswerReward
 import uz.matharena.engine.score.SessionScore
 import uz.matharena.engine.topic.Topic
-import uz.matharena.engine.topic.TopicCatalog
+import uz.matharena.games.common.AnswerOutcome
+import uz.matharena.games.common.TopicResolver
 
 /** "Tezkor hisob": 60 soniya ichida iloji boricha ko'p misol. */
 object QuickMathGame : Game<QuickMathSession> {
@@ -27,27 +27,11 @@ object QuickMathGame : Game<QuickMathSession> {
     override val id = GameId.QUICK_MATH
     override val rules = GameRules(durationMillis = DURATION_MILLIS)
 
-    fun mixedTopicCode(grade: GradeLevel) = "g${grade.value}.mixed"
+    fun mixedTopicCode(grade: GradeLevel) = TopicResolver.mixedCode(grade)
 
-    override fun newSession(config: GameConfig): QuickMathSession {
-        val topics = topicsFor(config.topicCode)
-        require(topics.isNotEmpty()) { "Mavzu topilmadi: ${config.topicCode}" }
-        return QuickMathSession(topics, config)
-    }
-
-    private fun topicsFor(code: String): List<Topic> {
-        TopicCatalog.byCode(code)?.let { return listOf(it) }
-        val mixed = Regex("""g(\d+)\.mixed""").matchEntire(code) ?: return emptyList()
-        return TopicCatalog.forGrade(GradeLevel(mixed.groupValues[1].toInt()))
-    }
+    override fun newSession(config: GameConfig): QuickMathSession =
+        QuickMathSession(TopicResolver.topicsFor(config.topicCode), config)
 }
-
-data class AnswerOutcome(
-    val question: Question,
-    val chosenIndex: Int,
-    val isCorrect: Boolean,
-    val reward: AnswerReward,
-)
 
 class QuickMathSession internal constructor(
     private val topics: List<Topic>,

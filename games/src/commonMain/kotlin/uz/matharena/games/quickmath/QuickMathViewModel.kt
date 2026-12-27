@@ -7,19 +7,18 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.mvi.MviViewModel
-import uz.matharena.core.practice.PracticeRecord
 import uz.matharena.core.practice.PracticeRepository
 import uz.matharena.core.time.AppClock
 import uz.matharena.core.time.MonotonicClock
 import uz.matharena.engine.game.GameConfig
 import uz.matharena.engine.game.GameResult
 import uz.matharena.engine.question.Question
+import uz.matharena.games.common.GameRecorder
+import uz.matharena.games.common.Reveal
+import uz.matharena.games.common.RewardSummary
+import uz.matharena.games.common.SaveStatus
 
 enum class QuickMathPhase { LOADING, COUNTDOWN, PLAYING, FINISHED, ERROR }
-
-enum class SaveStatus { NONE, SAVED, FAILED }
-
-data class Reveal(val chosenIndex: Int, val correctIndex: Int, val isCorrect: Boolean)
 
 data class QuickMathState(
     val phase: QuickMathPhase = QuickMathPhase.LOADING,
@@ -36,6 +35,7 @@ data class QuickMathState(
     val encouragementIndex: Int? = null,
     val result: GameResult? = null,
     val saveStatus: SaveStatus = SaveStatus.NONE,
+    val rewards: RewardSummary? = null,
     val showingReview: Boolean = false,
 )
 
@@ -50,6 +50,7 @@ class QuickMathViewModel(
     private val topicCode: String,
     private val grade: GradeLevel,
     private val practiceRepository: PracticeRepository,
+    private val recorder: GameRecorder,
     private val appClock: AppClock,
     private val monotonicClock: MonotonicClock,
     private val random: Random = Random.Default,
@@ -152,33 +153,14 @@ class QuickMathViewModel(
             )
         }
         if (result.answers.isEmpty()) return
-        val status = try {
-            practiceRepository.saveResult(result.toRecord())
-            SaveStatus.SAVED
+        try {
+            val rewards = recorder.record(result, grade, startedAtEpochMillis)
+            setState { copy(saveStatus = SaveStatus.SAVED, rewards = rewards) }
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
-            SaveStatus.FAILED
+            setState { copy(saveStatus = SaveStatus.FAILED) }
         }
-        setState { copy(saveStatus = status) }
     }
-
-    private fun GameResult.toRecord() = PracticeRecord(
-        clientSessionId = newSessionId(),
-        gameId = gameId.key,
-        grade = grade,
-        topicCode = topicCode,
-        startedAtMillis = startedAtEpochMillis,
-        durationMillis = durationMillis,
-        correctCount = correctCount,
-        totalCount = answers.size,
-        estimatedXp = xp,
-        estimatedCoins = coins,
-        finalDifficulty = finalDifficulty,
-        dayTashkent = appClock.tashkentEpochDay(),
-    )
-
-    private fun newSessionId(): String =
-        random.nextBytes(16).joinToString("") { (it.toInt() and 0xFF).toString(16).padStart(2, '0') }
 
     companion object {
         const val COUNTDOWN_SECONDS = 3
