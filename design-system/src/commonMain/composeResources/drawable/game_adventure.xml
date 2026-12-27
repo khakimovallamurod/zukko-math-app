@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_adventure.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M14 30 L46 18 L82 30 L114 18 V98 L82 110 L46 98 L14 110 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M46 18 V98 M82 30 V110"
+        android:strokeColor="#C9C2FF"
+        android:strokeWidth="3" />
+    <path
+        android:pathData="M26 88 Q44 60 64 74 T100 44"
+        android:strokeColor="#F0616D"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M94 34 L106 46 M106 34 L94 46"
+        android:strokeColor="#F0616D"
+        android:strokeWidth="5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M20,88 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z"
+        android:fillColor="#22B573" />
+</vector>

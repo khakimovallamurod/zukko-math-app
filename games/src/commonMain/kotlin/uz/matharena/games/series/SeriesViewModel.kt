@@ -6,14 +6,17 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import uz.matharena.core.model.Difficulty
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.mvi.MviViewModel
 import uz.matharena.core.practice.PracticeRepository
+import uz.matharena.core.stage.StageRepository
 import uz.matharena.core.time.AppClock
 import uz.matharena.core.time.MonotonicClock
 import uz.matharena.engine.game.GameConfig
 import uz.matharena.engine.game.GameResult
 import uz.matharena.engine.question.Question
+import uz.matharena.games.common.AnswerOutcome
 import uz.matharena.games.common.GameRecorder
 import uz.matharena.games.common.Reveal
 import uz.matharena.games.common.RewardSummary
@@ -43,6 +46,8 @@ data class SeriesState(
 
 sealed interface SeriesIntent {
     data class Choose(val index: Int) : SeriesIntent
+    /** Variantsiz javob (Kasr pitsasi). */
+    data class SubmitValue(val value: Int) : SeriesIntent
     data object PlayAgain : SeriesIntent
     data object OpenReview : SeriesIntent
     data object CloseReview : SeriesIntent
@@ -55,6 +60,11 @@ class SeriesViewModel(
     private val questionCount: Int,
     private val practiceRepository: PracticeRepository,
     private val recorder: GameRecorder,
+    private val stageRepository: StageRepository,
+    /** Sarguzasht xaritasi tuguni: natija yulduzlari shu id bilan saqlanadi. */
+    private val stageId: String? = null,
+    /** Belgilangan qiyinlik (sarguzasht tuguni); `null` — saqlangan holatdan. */
+    private val fixedDifficulty: Difficulty? = null,
     private val appClock: AppClock,
     private val monotonicClock: MonotonicClock,
     private val random: Random = Random.Default,
@@ -71,7 +81,8 @@ class SeriesViewModel(
 
     override fun onIntent(intent: SeriesIntent) {
         when (intent) {
-            is SeriesIntent.Choose -> choose(intent.index)
+            is SeriesIntent.Choose -> answer { it.answer(intent.index, monotonicClock.nowMillis()) }
+            is SeriesIntent.SubmitValue -> answer { it.answerValue(intent.value, monotonicClock.nowMillis()) }
             SeriesIntent.PlayAgain -> start()
             SeriesIntent.OpenReview -> setState { copy(showingReview = true) }
             SeriesIntent.CloseReview -> setState { copy(showingReview = false) }
@@ -94,7 +105,7 @@ class SeriesViewModel(
             val newSession = SeriesGame(kind, questionCount).newSession(
                 GameConfig(
                     topicCode = topicCode,
-                    startDifficulty = kind.startDifficulty(progress.difficulty),
+                    startDifficulty = fixedDifficulty ?: kind.startDifficulty(progress.difficulty),
                     xpTodayBefore = progress.xpToday,
                     seed = random.nextLong(),
                     startedAtMillis = monotonicClock.nowMillis(),
@@ -105,11 +116,11 @@ class SeriesViewModel(
         }
     }
 
-    private fun choose(index: Int) {
+    private fun answer(submit: (SeriesSession) -> AnswerOutcome?) {
         val current = session ?: return
         val snapshot = state.value
         if (snapshot.phase != SeriesPhase.PLAYING || snapshot.reveal != null) return
-        val outcome = current.answer(index, monotonicClock.nowMillis()) ?: return
+        val outcome = submit(current) ?: return
         val feedback = kind.instantFeedback
         setState {
             copy(
@@ -118,7 +129,7 @@ class SeriesViewModel(
                 livesLeft = current.livesLeft,
                 xp = current.xp,
                 streak = current.streak,
-                reveal = if (feedback) Reveal(index, outcome.question.correctIndex, outcome.isCorrect) else null,
+                reveal = if (feedback) Reveal(outcome.chosenIndex, outcome.question.correctIndex, outcome.isCorrect) else null,
                 starBurstCount = if (feedback && outcome.isCorrect) starBurstCount + 1 else starBurstCount,
                 encouragementIndex = if (feedback && !outcome.isCorrect) random.nextInt(ENCOURAGEMENT_VARIANTS) else null,
                 question = if (feedback || current.isComplete) question else current.current,
@@ -141,6 +152,7 @@ class SeriesViewModel(
         val result = finished.result(monotonicClock.nowMillis())
         setState { copy(phase = SeriesPhase.FINISHED, reveal = null, encouragementIndex = null, result = result) }
         try {
+            stageId?.let { stageRepository.saveStars(it, stageStars(result)) }
             val rewards = recorder.record(result, grade, startedAtEpochMillis)
             setState { copy(saveStatus = SaveStatus.SAVED, rewards = rewards) }
         } catch (e: Exception) {
@@ -148,6 +160,9 @@ class SeriesViewModel(
             setState { copy(saveStatus = SaveStatus.FAILED) }
         }
     }
+
+    /** Boss tugunida mag'lubiyat 0 yulduz; boshqalarida aniqlik bo'yicha. */
+    private fun stageStars(result: GameResult): Int = if (result.won == false) 0 else result.stars
 
     companion object {
         const val REVEAL_CORRECT_MILLIS = 600L

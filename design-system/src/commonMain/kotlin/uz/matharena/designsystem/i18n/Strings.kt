@@ -159,6 +159,27 @@ interface Strings {
     val nicknameLabel: String
     val coinsLabel: String
     val streakLabel: String
+
+    // 2b: Sudoku, Tangram, Kasr pitsasi, sarguzasht xaritasi
+    val chooseSize: String
+    val solved: String
+    val erase: String
+    val generating: String
+    fun elapsed(seconds: Long): String
+    val rotate: String
+    val pieceDoesNotFit: String
+    val tangramHint: String
+    fun tangramLevelName(id: String): String
+    val nextLevel: String
+    val levelsTitle: String
+    fun pizzaOrder(numerator: Int, denominator: Int): String
+    fun pizzaSelected(selected: Int, total: Int): String
+    val ready: String
+    val adventureTitle: String
+    fun worldName(index: Int): String
+    val locked: String
+    val boss: String
+    fun difficultyName(index: Int): String
 }
 
 fun stringsFor(language: AppLanguage): Strings = when (language) {

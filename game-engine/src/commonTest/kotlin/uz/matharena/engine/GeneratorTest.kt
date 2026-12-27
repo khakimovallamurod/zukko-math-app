@@ -67,6 +67,29 @@ class GeneratorTest {
     }
 
     @Test
+    fun fractionPizzaQuestionsAreValid() {
+        val topic = TopicCatalog.byCode(TopicCodes.FRACTION_PIZZA)!!
+        for (difficulty in Difficulty.entries) {
+            val random = Random(77 + difficulty.ordinal)
+            repeat(samplesPerDifficulty) {
+                val q = topic.generate(difficulty, random)
+                val p = q.prompt as QuestionPrompt.FractionPizza
+                val context = "$difficulty: $q"
+                assertEquals(IndependentSolver.solve(p), q.answer, context)
+                assertTrue(p.numerator in 1 until p.denominator, context)
+                assertTrue(p.slices <= 12 && q.answer in 1 until p.slices, context)
+                assertTrue(q.choices.all { it >= 0 }, context)
+                when (difficulty) {
+                    EASY -> assertTrue(p.numerator == 1 && p.slices == p.denominator, context)
+                    MEDIUM -> assertTrue(p.numerator >= 2 && p.slices == p.denominator, context)
+                    HARD -> assertTrue(p.slices > p.denominator, context)
+                }
+            }
+        }
+        assertEquals(6, IndependentSolver.solve(QuestionPrompt.FractionPizza(3, 4, 8)))
+    }
+
+    @Test
     fun logicSamplesFromSpecification() {
         assertEquals(42, IndependentSolver.predictNext(listOf(2, 6, 12, 20, 30)))
         val balance = QuestionPrompt.Balance(3, uz.matharena.engine.question.BalanceItem.APPLE, 2, uz.matharena.engine.question.BalanceItem.PEAR, 150)
@@ -78,7 +101,7 @@ class GeneratorTest {
 
     @Test
     fun generatorIsDeterministicForSameSeed() {
-        for (topic in TopicCatalog.all + TopicCatalog.logic) {
+        for (topic in TopicCatalog.all + TopicCatalog.logic + TopicCatalog.extra) {
             val first = List(50) { topic.generate(MEDIUM, Random(7 + it)) }
             val second = List(50) { topic.generate(MEDIUM, Random(7 + it)) }
             assertEquals(first, second, topic.code)

@@ -35,6 +35,10 @@ object IndependentSolver {
             total / prompt.leftCount
         }
         is QuestionPrompt.Sequence -> predictNext(prompt.terms)
+        is QuestionPrompt.FractionPizza -> {
+            check(prompt.slices % prompt.denominator == 0) { "Bo'laklar maxrajga bo'linmaydi: $prompt" }
+            prompt.slices / prompt.denominator * prompt.numerator
+        }
     }
 
     /**

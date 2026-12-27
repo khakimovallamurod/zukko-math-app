@@ -110,6 +110,10 @@ internal object UzbekStrings : Strings {
         "balance" -> "Tarozi"
         "boss" -> "Boss jangi"
         "test" -> "Test"
+        "pizza" -> "Kasr pitsasi"
+        "sudoku" -> "Mini-sudoku"
+        "tangram" -> "Shakl ustasi"
+        "adventure" -> adventureTitle
         else -> gameId
     }
     override fun gameSubtitle(gameId: String) = when (gameId) {
@@ -119,6 +123,10 @@ internal object UzbekStrings : Strings {
         "balance" -> "Tarozini muvozanatda ushla"
         "boss" -> "15 savol, 3 jon. Bossni yeng!"
         "test" -> "10, 20 yoki 30 savol, oxirida tahlil"
+        "pizza" -> "Buyurtmaga mos bo‘laklarni tanla"
+        "sudoku" -> "4×4, 6×6 yoki 9×9"
+        "tangram" -> "7 bo‘lakdan shakl yig‘"
+        "adventure" -> "Xarita bo‘ylab bosqichma-bosqich"
         else -> ""
     }
     override fun questionProgress(current: Int, total: Int) = "$current / $total"
@@ -227,4 +235,31 @@ internal object UzbekStrings : Strings {
     override val nicknameLabel = "Taxallus"
     override val coinsLabel = "Tangalar"
     override val streakLabel = "Streak"
+
+    override val chooseSize = "O‘lchamni tanla"
+    override val solved = "Yechildi!"
+    override val erase = "O‘chirish"
+    override val generating = "Boshqotirma tayyorlanmoqda…"
+    override fun elapsed(seconds: Long) = "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
+    override val rotate = "Burish"
+    override val pieceDoesNotFit = "Bu yerga sig‘madi. Burib ko‘r yoki boshqa joyni tanla."
+    override val tangramHint = "Pastdan bo‘lakni tanla, kerak bo‘lsa bur, so‘ng shaklga teg. Qo‘yilgan bo‘lakka tegsang, qaytib oladi."
+    override fun tangramLevelName(id: String) = when (id) {
+        "square" -> "Kvadrat"
+        "mountain" -> "Tog‘"
+        "boat" -> "Qayiq"
+        "fish" -> "Baliq"
+        "heart" -> "Yurak"
+        else -> id
+    }
+    override val nextLevel = "Keyingi bosqich"
+    override val levelsTitle = "Bosqichlar"
+    override fun pizzaOrder(numerator: Int, denominator: Int) = "Buyurtma: pitsaning $numerator/$denominator qismi"
+    override fun pizzaSelected(selected: Int, total: Int) = "Tanlandi: $selected / $total bo‘lak"
+    override val ready = "Tayyor"
+    override val adventureTitle = "Sarguzasht"
+    override fun worldName(index: Int) = listOf("Sehrli o‘rmon", "Baland tog‘lar", "Moviy dengiz", "Koinot").getOrElse(index) { "" }
+    override val locked = "Yopiq"
+    override val boss = "Boss"
+    override fun difficultyName(index: Int) = listOf("Oson", "O‘rta", "Qiyin").getOrElse(index) { "" }
 }

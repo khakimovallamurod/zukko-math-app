@@ -88,7 +88,7 @@ internal fun GameResultContent(
 }
 
 @Composable
-private fun RewardsCard(rewards: RewardSummary) {
+internal fun RewardsCard(rewards: RewardSummary) {
     if (rewards.newBadges.isEmpty() && !rewards.dailyTaskCompleted && rewards.streakBonusDays == null) return
     val strings = MathArena.strings
     Card(

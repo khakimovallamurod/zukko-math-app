@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- map_mountain.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+    <path
+        android:pathData="M0,0 h360 v640 h-360 Z"
+        android:fillColor="#E3F2FD" />
+    <path
+        android:pathData="M-20 260 L90 90 L200 260 Z"
+        android:fillColor="#90A4AE" />
+    <path
+        android:pathData="M60 136 L90 90 L120 136 L104 128 L90 140 L76 128 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M140 300 L270 110 L400 300 Z"
+        android:fillColor="#78909C" />
+    <path
+        android:pathData="M232 166 L270 110 L308 166 L288 156 L270 172 L252 156 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M-40 480 L80 330 L200 480 Z"
+        android:fillColor="#B0BEC5" />
+    <path
+        android:pathData="M170 560 L290 400 L410 560 Z"
+        android:fillColor="#90A4AE" />
+    <path
+        android:pathData="M0 640 V560 Q90 520 180 560 T360 550 V640 Z"
+        android:fillColor="#A5D6A7" />
+    <path
+        android:pathData="M180 0 C260 120 100 220 180 330 C260 440 100 520 180 640"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="40"
+        android:strokeAlpha="0.7"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M32,50 a28,28 0 1,0 56,0 a28,28 0 1,0 -56,0 Z"
+        android:fillColor="#FFD54F" />
+</vector>

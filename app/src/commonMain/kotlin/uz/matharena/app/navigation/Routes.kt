@@ -34,7 +34,23 @@ data object TestSetupRoute
 
 /** Savollar soni belgilangan o'yinlar (Ko'prik, Ketma-ketlik, Tarozi, Boss, Test). */
 @Serializable
-data class SeriesRoute(val gameId: String, val topicCode: String? = null, val questionCount: Int)
+data class SeriesRoute(
+    val gameId: String,
+    val topicCode: String? = null,
+    val questionCount: Int,
+    /** Sarguzasht tuguni id va belgilangan qiyinlik (Difficulty nomi). */
+    val stageId: String? = null,
+    val difficulty: String? = null,
+)
 
 @Serializable
 data object ProfileRoute
+
+@Serializable
+data object SudokuRoute
+
+@Serializable
+data object TangramRoute
+
+@Serializable
+data object AdventureRoute

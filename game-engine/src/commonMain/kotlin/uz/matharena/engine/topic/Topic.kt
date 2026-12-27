@@ -9,6 +9,7 @@ import uz.matharena.engine.generator.addWithin100
 import uz.matharena.engine.generator.addWithin20
 import uz.matharena.engine.generator.area
 import uz.matharena.engine.generator.division
+import uz.matharena.engine.generator.fractionPizza
 import uz.matharena.engine.generator.balanceScale
 import uz.matharena.engine.generator.lengthUnits
 import uz.matharena.engine.generator.numberSequence
@@ -51,9 +52,16 @@ object TopicCatalog {
 
     fun forGrade(grade: GradeLevel): List<Topic> = all.filter { it.grade == grade }
 
-    fun byCode(code: String): Topic? = (all + logic).firstOrNull { it.code == code }
+    /** Alohida o'yinlar uchun mavzular (Kasr pitsasi, 3–4-sinf). */
+    val extra: List<Topic> = listOf(
+        Topic(TopicCodes.FRACTION_PIZZA, null, fractionPizza),
+    )
 
-    fun isLogic(code: String): Boolean = logic.any { it.code == code }
+    fun byCode(code: String): Topic? = (all + logic + extra).firstOrNull { it.code == code }
+
+    /** Mantiq masalalari (Mantiq ustasi nishoni uchun): Ketma-ketlik, Tarozi, Sudoku, Tangram. */
+    fun isLogic(code: String): Boolean =
+        logic.any { it.code == code } || code == TopicCodes.SUDOKU || code == TopicCodes.TANGRAM
 
     fun hasContent(grade: GradeLevel): Boolean = all.any { it.grade == grade }
 }

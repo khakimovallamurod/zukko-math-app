@@ -27,7 +27,10 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import uz.matharena.app.badges.BadgesScreen
 import uz.matharena.app.home.HomeScreen
+import uz.matharena.app.navigation.AdventureRoute
 import uz.matharena.app.navigation.BadgesRoute
+import uz.matharena.app.navigation.SudokuRoute
+import uz.matharena.app.navigation.TangramRoute
 import uz.matharena.app.navigation.ProfileRoute
 import uz.matharena.app.profile.ProfileScreen
 import uz.matharena.app.navigation.SeriesRoute
@@ -60,7 +63,11 @@ import uz.matharena.designsystem.components.SpeechSettings
 import uz.matharena.designsystem.theme.MathArena
 import uz.matharena.designsystem.theme.MathArenaTheme
 import uz.matharena.games.quickmath.QuickMathScreen
+import uz.matharena.games.adventure.AdventureNode
+import uz.matharena.games.adventure.AdventureScreen
 import uz.matharena.games.quickmath.QuickMathTopicScreen
+import uz.matharena.games.sudoku.SudokuScreen
+import uz.matharena.games.tangram.TangramScreen
 import uz.matharena.games.series.SeriesKind
 import uz.matharena.games.series.SeriesScreen
 import uz.matharena.games.series.TestSetupScreen
@@ -161,11 +168,39 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                 )
             }
         }
+        composable<SudokuRoute> {
+            WithProfile(appState, retry) { profile ->
+                SudokuScreen(
+                    viewModel = koinViewModel { parametersOf(profile.grade.value) },
+                    onExit = { navController.popBackStack<HomeRoute>(inclusive = false) },
+                )
+            }
+        }
+        composable<TangramRoute> {
+            WithProfile(appState, retry) { profile ->
+                TangramScreen(
+                    viewModel = koinViewModel { parametersOf(profile.grade.value) },
+                    onExit = { navController.popBackStack<HomeRoute>(inclusive = false) },
+                )
+            }
+        }
+        composable<AdventureRoute> {
+            WithProfile(appState, retry) { profile ->
+                AdventureScreen(
+                    grade = profile.grade,
+                    viewModel = koinViewModel(),
+                    onPlay = { node -> navController.navigate(routeForNode(node)) },
+                    onBack = { navController.popBackStack() },
+                )
+            }
+        }
         composable<SeriesRoute> { entry ->
             val route = entry.toRoute<SeriesRoute>()
             WithProfile(appState, retry) { profile ->
                 SeriesScreen(
-                    viewModel = koinViewModel { parametersOf(route.gameId, profile.grade.value, route.topicCode, route.questionCount) },
+                    viewModel = koinViewModel {
+                        parametersOf(route.gameId, profile.grade.value, route.topicCode, route.questionCount, route.stageId, route.difficulty)
+                    },
                     onExit = { navController.popBackStack<HomeRoute>(inclusive = false) },
                 )
             }
@@ -196,9 +231,25 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
     }
 }
 
+private fun routeForNode(node: AdventureNode): SeriesRoute =
+    if (node.isBoss) {
+        SeriesRoute(GameIds.BOSS, questionCount = SeriesKind.BOSS.defaultQuestionCount, stageId = node.id)
+    } else {
+        SeriesRoute(
+            GameIds.ADVENTURE,
+            topicCode = node.topicCode,
+            questionCount = SeriesKind.ADVENTURE.defaultQuestionCount,
+            stageId = node.id,
+            difficulty = node.difficulty.name,
+        )
+    }
+
 private fun routeForGame(gameId: String): Any = when (gameId) {
     GameIds.QUICK_MATH -> QuickMathTopicRoute
     GameIds.TEST -> TestSetupRoute
+    GameIds.SUDOKU -> SudokuRoute
+    GameIds.TANGRAM -> TangramRoute
+    GameIds.ADVENTURE -> AdventureRoute
     else -> {
         val kind = requireNotNull(SeriesKind.fromGameId(gameId)) { "Noma'lum o'yin: $gameId" }
         SeriesRoute(gameId, topicCode = null, questionCount = kind.defaultQuestionCount)

@@ -110,6 +110,10 @@ internal object EnglishStrings : Strings {
         "balance" -> "Balance Scale"
         "boss" -> "Boss Battle"
         "test" -> "Test"
+        "pizza" -> "Fraction Pizza"
+        "sudoku" -> "Mini Sudoku"
+        "tangram" -> "Shape Master"
+        "adventure" -> adventureTitle
         else -> gameId
     }
     override fun gameSubtitle(gameId: String) = when (gameId) {
@@ -119,6 +123,10 @@ internal object EnglishStrings : Strings {
         "balance" -> "Keep the scale balanced"
         "boss" -> "15 questions, 3 lives. Beat the boss!"
         "test" -> "10, 20 or 30 questions, review at the end"
+        "pizza" -> "Pick the slices for the order"
+        "sudoku" -> "4×4, 6×6 or 9×9"
+        "tangram" -> "Build a shape from 7 pieces"
+        "adventure" -> "Step by step across the map"
         else -> ""
     }
     override fun questionProgress(current: Int, total: Int) = "$current / $total"
@@ -231,4 +239,31 @@ internal object EnglishStrings : Strings {
     override val nicknameLabel = "Nickname"
     override val coinsLabel = "Coins"
     override val streakLabel = "Streak"
+
+    override val chooseSize = "Choose a size"
+    override val solved = "Solved!"
+    override val erase = "Erase"
+    override val generating = "Preparing the puzzle…"
+    override fun elapsed(seconds: Long) = "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
+    override val rotate = "Rotate"
+    override val pieceDoesNotFit = "It doesn't fit here. Rotate it or pick another spot."
+    override val tangramHint = "Pick a piece below, rotate it if needed, then tap the shape. Tap a placed piece to take it back."
+    override fun tangramLevelName(id: String) = when (id) {
+        "square" -> "Square"
+        "mountain" -> "Mountain"
+        "boat" -> "Boat"
+        "fish" -> "Fish"
+        "heart" -> "Heart"
+        else -> id
+    }
+    override val nextLevel = "Next level"
+    override val levelsTitle = "Levels"
+    override fun pizzaOrder(numerator: Int, denominator: Int) = "Order: $numerator/$denominator of a pizza"
+    override fun pizzaSelected(selected: Int, total: Int) = "Selected: $selected of $total slices"
+    override val ready = "Done"
+    override val adventureTitle = "Adventure"
+    override fun worldName(index: Int) = listOf("Magic Forest", "High Mountains", "Blue Sea", "Outer Space").getOrElse(index) { "" }
+    override val locked = "Locked"
+    override val boss = "Boss"
+    override fun difficultyName(index: Int) = listOf("Easy", "Medium", "Hard").getOrElse(index) { "" }
 }

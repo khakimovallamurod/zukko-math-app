@@ -40,6 +40,9 @@ sealed interface QuestionPrompt {
     /** `2, 6, 12, 20, 30, ?` — keyingi hadni topish. */
     data class Sequence(val terms: List<Int>) : QuestionPrompt
 
+    /** Kasr pitsasi: pitsa [slices] bo'lakka bo'lingan, buyurtma `numerator/denominator`; nechta bo'lak? */
+    data class FractionPizza(val numerator: Int, val denominator: Int, val slices: Int) : QuestionPrompt
+
     /** Tarozi: `leftCount leftItem = rightCount rightItem`, bitta [rightItem] [rightWeight] g; bitta [leftItem] necha gramm? */
     data class Balance(
         val leftCount: Int,

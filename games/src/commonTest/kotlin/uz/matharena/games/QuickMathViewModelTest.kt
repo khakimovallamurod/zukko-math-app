@@ -43,7 +43,7 @@ class QuickMathViewModelTest {
         topicCode = "g3.multiply",
         grade = GradeLevel(3),
         practiceRepository = repository,
-        recorder = GameRecorder(RecordGameResult(repository), FixedClock, Random(9)),
+        recorder = GameRecorder(RecordGameResult(repository), repository, FixedClock, Random(9)),
         appClock = FixedClock,
         monotonicClock = { testScheduler.currentTime },
         random = Random(3),

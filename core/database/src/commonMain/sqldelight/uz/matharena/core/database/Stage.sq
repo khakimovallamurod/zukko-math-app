@@ -1,0 +1,14 @@
+-- Bosqichlar (sarguzasht xaritasi tugunlari, tangram bosqichlari) bo'yicha eng yaxshi yulduzlar.
+CREATE TABLE StageProgress (
+    stage_id TEXT NOT NULL PRIMARY KEY,
+    stars INTEGER NOT NULL
+);
+
+selectAll:
+SELECT * FROM StageProgress;
+
+selectStars:
+SELECT stars FROM StageProgress WHERE stage_id = ?;
+
+upsertStars:
+INSERT OR REPLACE INTO StageProgress (stage_id, stars) VALUES (?, ?);

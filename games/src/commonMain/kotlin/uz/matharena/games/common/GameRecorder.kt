@@ -4,7 +4,10 @@ import kotlin.random.Random
 import uz.matharena.core.model.Difficulty
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.practice.PracticeRecord
+import uz.matharena.core.practice.PracticeRepository
 import uz.matharena.core.time.AppClock
+import uz.matharena.engine.game.GameId
+import uz.matharena.engine.score.ScoreRules
 import uz.matharena.engine.game.GameResult
 import uz.matharena.engine.topic.TopicCatalog
 import uz.matharena.rewards.GameSummary
@@ -21,11 +24,61 @@ data class RewardSummary(
 enum class SaveStatus { NONE, SAVED, FAILED }
 
 /** O'yin natijasini offline yozuvga va rivoj qoidalariga aylantirib saqlaydi. */
+/** Boshqotirma (Sudoku, Tangram) natijasi. */
+data class PuzzleOutcome(val xp: Int, val coins: Int, val rewards: RewardSummary)
+
 class GameRecorder(
     private val recordGameResult: RecordGameResult,
+    private val practiceRepository: PracticeRepository,
     private val appClock: AppClock,
     private val random: Random = Random.Default,
 ) {
+    /**
+     * Savol-javobsiz boshqotirmani saqlaydi. Yechilganda [baseXp]/[baseCoins] beriladi
+     * (mavzu bo'yicha kunlik limit bilan). Mantiq masalasi sifatida hisoblanadi.
+     */
+    suspend fun recordPuzzle(
+        gameId: GameId,
+        topicCode: String,
+        grade: GradeLevel,
+        solved: Boolean,
+        baseXp: Int,
+        baseCoins: Int,
+        difficulty: Difficulty,
+        durationMillis: Long,
+        startedAtEpochMillis: Long,
+    ): PuzzleOutcome {
+        val day = appClock.tashkentEpochDay()
+        val xpToday = practiceRepository.topicProgress(topicCode, day).xpToday
+        val xp = if (solved) ScoreRules.applyTopicDailyLimit(xpToday, baseXp) else 0
+        val coins = if (solved) baseCoins else 0
+        val record = PracticeRecord(
+            clientSessionId = newSessionId(),
+            gameId = gameId.key,
+            grade = grade,
+            topicCode = topicCode,
+            startedAtMillis = startedAtEpochMillis,
+            durationMillis = durationMillis,
+            correctCount = if (solved) 1 else 0,
+            totalCount = 1,
+            estimatedXp = xp,
+            estimatedCoins = coins,
+            finalDifficulty = difficulty,
+            dayTashkent = day,
+        )
+        val summary = GameSummary(
+            gameId = gameId.key,
+            correct = if (solved) 1 else 0,
+            total = 1,
+            hardCorrect = if (solved && difficulty == Difficulty.HARD) 1 else 0,
+            logicCorrect = if (solved) 1 else 0,
+            bestStreak = 0,
+            topicsPlayed = setOf(topicCode),
+            gradeTopics = TopicCatalog.forGrade(grade).map { it.code }.toSet(),
+        )
+        return PuzzleOutcome(xp, coins, recordGameResult(record, summary).toRewardSummary())
+    }
+
     suspend fun record(result: GameResult, grade: GradeLevel, startedAtEpochMillis: Long): RewardSummary {
         val day = appClock.tashkentEpochDay()
         val record = PracticeRecord(

@@ -1,0 +1,5 @@
+-- 3 → 4: sarguzasht xaritasi va tangram bosqichlari.
+CREATE TABLE StageProgress (
+    stage_id TEXT NOT NULL PRIMARY KEY,
+    stars INTEGER NOT NULL
+);

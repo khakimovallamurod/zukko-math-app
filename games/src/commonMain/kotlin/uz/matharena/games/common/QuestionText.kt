@@ -24,6 +24,7 @@ fun Strings.questionText(prompt: QuestionPrompt): String = when (prompt) {
     is QuestionPrompt.RectangleArea -> rectangleArea(prompt.length, prompt.width)
     is QuestionPrompt.RectangleSideFromArea -> rectangleSideFromArea(prompt.area, prompt.knownSide)
     is QuestionPrompt.Sequence -> prompt.terms.joinToString(", ") + ", $questionUnknown"
+    is QuestionPrompt.FractionPizza -> pizzaOrder(prompt.numerator, prompt.denominator)
     is QuestionPrompt.Balance ->
         balanceQuestion(prompt.leftCount, prompt.leftItem.key, prompt.rightCount, prompt.rightItem.key, prompt.rightWeight)
 }

@@ -27,19 +27,24 @@ enum class SeriesKind(
     val defaultQuestionCount: Int,
     val lives: Int?,
     val instantFeedback: Boolean,
+    /** `false` — qiyinlik o'zgarmaydi (sarguzasht bosqichi belgilangan darajada). */
+    val adaptive: Boolean = true,
 ) {
     BRIDGE(GameId.BRIDGE, 10, null, true),
     SEQUENCE(GameId.SEQUENCE, 8, null, true),
     BALANCE(GameId.BALANCE, 8, null, true),
     BOSS(GameId.BOSS, 15, 3, true),
-    TEST(GameId.TEST, 10, null, false);
+    TEST(GameId.TEST, 10, null, false),
+    PIZZA(GameId.PIZZA, 10, null, true),
+    ADVENTURE(GameId.ADVENTURE, 8, null, true, adaptive = false);
 
     /** Savollar qaysi mavzudan olinadi. Testda o'quvchi tanlaydi. */
     fun topicCode(grade: GradeLevel, testTopic: String?): String = when (this) {
         BRIDGE, BOSS -> TopicResolver.mixedCode(grade)
         SEQUENCE -> TopicCodes.LOGIC_SEQUENCE
         BALANCE -> TopicCodes.LOGIC_BALANCE
-        TEST -> requireNotNull(testTopic) { "Test uchun mavzu kerak" }
+        PIZZA -> TopicCodes.FRACTION_PIZZA
+        TEST, ADVENTURE -> requireNotNull(testTopic) { "$this uchun mavzu kerak" }
     }
 
     /** Boss jangi kamida o'rta qiyinlikdan boshlanadi. */
@@ -101,9 +106,15 @@ class SeriesSession internal constructor(
 
     fun answer(choiceIndex: Int, nowMillis: Long): AnswerOutcome? {
         if (isComplete) return null
+        require(choiceIndex in current.choices.indices)
+        return answerValue(current.choices[choiceIndex], nowMillis)
+    }
+
+    /** Variantsiz javob (Kasr pitsasida tanlangan bo'laklar soni). */
+    fun answerValue(chosen: Int, nowMillis: Long): AnswerOutcome? {
+        if (isComplete) return null
         val question = current
-        require(choiceIndex in question.choices.indices)
-        val chosen = question.choices[choiceIndex]
+        val choiceIndex = question.choices.indexOf(chosen)
         val isCorrect = chosen == question.answer
         val spent = (nowMillis - questionShownAt).coerceAtLeast(0)
         val reward = score.onAnswer(
@@ -112,7 +123,7 @@ class SeriesSession internal constructor(
             timeLeftMillis = SeriesGame.QUESTION_BONUS_WINDOW_MILLIS - spent,
             timeTotalMillis = SeriesGame.QUESTION_BONUS_WINDOW_MILLIS,
         )
-        adaptive.record(isCorrect)
+        if (kind.adaptive) adaptive.record(isCorrect)
         answered += AnsweredQuestion(question, chosen, isCorrect, spent)
         lastAnswerAt = nowMillis
         if (!isCorrect) livesLeft = livesLeft?.minus(1)

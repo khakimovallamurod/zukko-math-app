@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_sudoku.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M24,12 h80 a12,12 0 0,1 12,12 v80 a12,12 0 0,1 -12,12 h-80 a12,12 0 0,1 -12,-12 v-80 a12,12 0 0,1 12,-12 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M64 16 V112 M16 64 H112"
+        android:strokeColor="#2E2580"
+        android:strokeWidth="5" />
+    <path
+        android:pathData="M40 16 V112 M88 16 V112 M16 40 H112 M16 88 H112"
+        android:strokeColor="#C9C2FF"
+        android:strokeWidth="2.5" />
+    <path
+        android:pathData="M24 22 L32 20 V36 M22 36 H34"
+        android:strokeColor="#5B4BDB"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M91,76 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 Z"
+        android:strokeColor="#22B573"
+        android:strokeWidth="4" />
+    <path
+        android:pathData="M70 94 L82 94 L74 110"
+        android:strokeColor="#FFB020"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

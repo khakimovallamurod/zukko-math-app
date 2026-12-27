@@ -23,6 +23,9 @@ import uz.matharena.core.practice.PracticeRepository
 import uz.matharena.core.profile.ProfileRepository
 import uz.matharena.games.quickmath.QuickMathViewModel
 import uz.matharena.games.series.SeriesViewModel
+import uz.matharena.games.adventure.AdventureViewModel
+import uz.matharena.games.sudoku.SudokuViewModel
+import uz.matharena.games.tangram.TangramViewModel
 import uz.matharena.app.home.HomeViewModel
 import uz.matharena.app.profile.ProfileViewModel
 
@@ -50,8 +53,13 @@ class KoinModuleTest {
         assertNotNull(koin.get<QuickMathViewModel> { parametersOf("g1.add20", 1) })
         assertNotNull(koin.get<HomeViewModel>())
         assertNotNull(koin.get<ProfileViewModel>())
-        assertNotNull(koin.get<SeriesViewModel> { parametersOf("bridge", 2, null, 10) })
-        assertNotNull(koin.get<SeriesViewModel> { parametersOf("test", 3, "g3.divide", 20) })
+        assertNotNull(koin.get<SeriesViewModel> { parametersOf("adventure", 1, "g1.add20", 8, "adv.g1.add20.HARD", "HARD") })
+        assertNotNull(koin.get<SeriesViewModel> { parametersOf("pizza", 3, null, 10, null, null) })
+        assertNotNull(koin.get<SudokuViewModel> { parametersOf(2) })
+        assertNotNull(koin.get<TangramViewModel> { parametersOf(2) })
+        assertNotNull(koin.get<AdventureViewModel>())
+        assertNotNull(koin.get<SeriesViewModel> { parametersOf("bridge", 2, null, 10, null, null) })
+        assertNotNull(koin.get<SeriesViewModel> { parametersOf("test", 3, "g3.divide", 20, null, null) })
         koin.close()
     }
 }

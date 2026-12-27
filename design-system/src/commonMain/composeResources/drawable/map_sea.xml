@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- map_sea.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+    <path
+        android:pathData="M0,0 h360 v640 h-360 Z"
+        android:fillColor="#4FC3F7" />
+    <path
+        android:pathData="M0,0 h360 v90 h-360 Z"
+        android:fillColor="#B3E5FC" />
+    <path
+        android:pathData="M274,46 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0 Z"
+        android:fillColor="#FFD54F" />
+    <path
+        android:pathData="M30 200 q15 -10 30 0 t30 0"
+        android:strokeColor="#B3E5FC"
+        android:strokeWidth="5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M250 260 q15 -10 30 0 t30 0"
+        android:strokeColor="#B3E5FC"
+        android:strokeWidth="5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M60 420 q15 -10 30 0 t30 0"
+        android:strokeColor="#B3E5FC"
+        android:strokeWidth="5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M260 500 q15 -10 30 0 t30 0"
+        android:strokeColor="#B3E5FC"
+        android:strokeWidth="5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M120 580 q15 -10 30 0 t30 0"
+        android:strokeColor="#B3E5FC"
+        android:strokeWidth="5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M220 120 q15 -10 30 0 t30 0"
+        android:strokeColor="#B3E5FC"
+        android:strokeWidth="5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M10,320 a60,26 0 1,0 120,0 a60,26 0 1,0 -120,0 Z"
+        android:fillColor="#FFE082" />
+    <path
+        android:pathData="M64,250 h8 v70 h-8 Z"
+        android:fillColor="#8D6E63" />
+    <path
+        android:pathData="M68 254 Q40 246 26 262 M68 254 Q96 242 108 260 M68 254 Q60 230 44 228 M68 254 Q80 230 98 230"
+        android:strokeColor="#43A047"
+        android:strokeWidth="8"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M240,420 a50,20 0 1,0 100,0 a50,20 0 1,0 -100,0 Z"
+        android:fillColor="#FFE082" />
+    <path
+        android:pathData="M180 0 C120 140 260 220 180 340 C100 460 260 540 180 640"
+        android:strokeColor="#E1F5FE"
+        android:strokeWidth="36"
+        android:strokeAlpha="0.8"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M250 560 q10 -18 22 0 q-11 8 -22 0 Z M272 560 l10 -8 v16 Z"
+        android:fillColor="#FF8A65" />
+</vector>

@@ -25,4 +25,8 @@ object GameIds {
     const val BALANCE = "balance"
     const val BOSS = "boss"
     const val TEST = "test"
+    const val PIZZA = "pizza"
+    const val SUDOKU = "sudoku"
+    const val TANGRAM = "tangram"
+    const val ADVENTURE = "adventure"
 }

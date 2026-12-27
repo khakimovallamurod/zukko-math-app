@@ -16,7 +16,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,6 +47,7 @@ import uz.matharena.games.common.GameHeader
 import uz.matharena.games.common.GameResultContent
 import uz.matharena.games.common.MistakeReview
 import uz.matharena.games.common.QuestionCard
+import uz.matharena.games.pizza.PizzaBoard
 
 @Composable
 fun SeriesScreen(viewModel: SeriesViewModel, onExit: () -> Unit) {
@@ -53,7 +56,12 @@ fun SeriesScreen(viewModel: SeriesViewModel, onExit: () -> Unit) {
     when (state.phase) {
         SeriesPhase.LOADING -> LoadingView()
         SeriesPhase.ERROR -> ErrorView(onRetry = { viewModel.onIntent(SeriesIntent.PlayAgain) })
-        SeriesPhase.PLAYING -> Playing(state, onChoose = { viewModel.onIntent(SeriesIntent.Choose(it)) }, onExit = onExit)
+        SeriesPhase.PLAYING -> Playing(
+            state,
+            onChoose = { viewModel.onIntent(SeriesIntent.Choose(it)) },
+            onSubmitValue = { viewModel.onIntent(SeriesIntent.SubmitValue(it)) },
+            onExit = onExit,
+        )
         SeriesPhase.FINISHED -> {
             val result = state.result ?: return
             if (state.showingReview) {
@@ -78,15 +86,19 @@ fun SeriesScreen(viewModel: SeriesViewModel, onExit: () -> Unit) {
 }
 
 @Composable
-private fun Playing(state: SeriesState, onChoose: (Int) -> Unit, onExit: () -> Unit) {
+private fun Playing(state: SeriesState, onChoose: (Int) -> Unit, onSubmitValue: (Int) -> Unit, onExit: () -> Unit) {
     val strings = MathArena.strings
     val question = state.question ?: return
     var confirmExit by remember { mutableStateOf(false) }
     val current = (state.answeredCount + if (state.reveal == null) 1 else 0).coerceAtMost(state.questionCount)
 
+    val scroll = rememberScrollState()
+    val scrollable = state.kind == SeriesKind.PIZZA
     Box(Modifier.fillMaxSize()) {
         Column(
-            Modifier.fillMaxSize().padding(MathArena.dimensions.screenPadding),
+            Modifier.fillMaxSize()
+                .then(if (scrollable) Modifier.verticalScroll(scroll) else Modifier)
+                .padding(MathArena.dimensions.screenPadding),
             verticalArrangement = Arrangement.spacedBy(MathArena.dimensions.gap),
         ) {
             GameHeader(state.xp, onClose = { confirmExit = true }) {
@@ -100,11 +112,19 @@ private fun Playing(state: SeriesState, onChoose: (Int) -> Unit, onExit: () -> U
                 SeriesKind.BOSS -> BossBar(state)
                 else -> Unit
             }
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                QuestionCard(question, autoRead = true)
-                StarBurst(trigger = state.starBurstCount)
+            if (state.kind == SeriesKind.PIZZA) {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    QuestionCard(question, autoRead = true)
+                    StarBurst(trigger = state.starBurstCount)
+                }
+                PizzaBoard(question, state.reveal, onSubmitValue)
+            } else {
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    QuestionCard(question, autoRead = true)
+                    StarBurst(trigger = state.starBurstCount)
+                }
+                AnswerGrid(question, state.reveal, onChoose)
             }
-            AnswerGrid(question, state.reveal, onChoose)
         }
         AnimatedVisibility(
             visible = state.encouragementIndex != null,

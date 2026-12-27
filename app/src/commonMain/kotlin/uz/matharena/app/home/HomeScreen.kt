@@ -38,7 +38,13 @@ import uz.matharena.rewards.Badge
 import uz.matharena.rewards.DailyTask
 import uz.matharena.rewards.GameIds
 
-private val homeGames = listOf(GameIds.QUICK_MATH, GameIds.BRIDGE, GameIds.SEQUENCE, GameIds.BALANCE, GameIds.BOSS, GameIds.TEST)
+private val homeGames = listOf(
+    GameIds.ADVENTURE, GameIds.QUICK_MATH,
+    GameIds.BRIDGE, GameIds.SEQUENCE,
+    GameIds.BALANCE, GameIds.PIZZA,
+    GameIds.SUDOKU, GameIds.TANGRAM,
+    GameIds.BOSS, GameIds.TEST,
+)
 
 @Composable
 fun HomeScreen(

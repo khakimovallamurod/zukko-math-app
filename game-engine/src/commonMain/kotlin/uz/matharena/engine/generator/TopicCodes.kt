@@ -12,4 +12,7 @@ object TopicCodes {
     const val G4_AREA = "g4.area"
     const val LOGIC_SEQUENCE = "logic.sequence"
     const val LOGIC_BALANCE = "logic.balance"
+    const val FRACTION_PIZZA = "frac.pizza"
+    const val SUDOKU = "logic.sudoku"
+    const val TANGRAM = "logic.tangram"
 }

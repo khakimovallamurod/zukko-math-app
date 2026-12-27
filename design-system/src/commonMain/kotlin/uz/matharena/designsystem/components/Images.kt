@@ -54,7 +54,22 @@ object Images {
         "balance" to Res.drawable.game_balance,
         "boss" to Res.drawable.game_boss,
         "test" to Res.drawable.game_test,
+        "pizza" to Res.drawable.game_pizza,
+        "sudoku" to Res.drawable.game_sudoku,
+        "tangram" to Res.drawable.game_tangram,
+        "adventure" to Res.drawable.game_adventure,
     )
+
+    /** Sarguzasht olamlari foni: 0 — o'rmon, 1 — tog', 2 — dengiz, 3 — kosmos. */
+    private val maps: List<DrawableResource> = listOf(
+        Res.drawable.map_forest,
+        Res.drawable.map_mountain,
+        Res.drawable.map_sea,
+        Res.drawable.map_space,
+    )
+
+    @Composable
+    fun map(worldIndex: Int): Painter = painterResource(maps[worldIndex.mod(maps.size)])
 
     @Composable
     fun owl(mood: OwlMood): Painter = painterResource(

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_pizza.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M10,64 a54,54 0 1,0 108,0 a54,54 0 1,0 -108,0 Z"
+        android:fillColor="#E9A94B" />
+    <path
+        android:pathData="M18,64 a46,46 0 1,0 92,0 a46,46 0 1,0 -92,0 Z"
+        android:fillColor="#FFE08A" />
+    <path
+        android:pathData="M64 64 L64 18 A46 46 0 0 1 110 64 Z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.35" />
+    <path
+        android:pathData="M64 18 V110 M18 64 H110 M31 31 L97 97 M97 31 L31 97"
+        android:strokeColor="#E9A94B"
+        android:strokeWidth="3" />
+    <path
+        android:pathData="M74,40 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z"
+        android:fillColor="#F0616D" />
+    <path
+        android:pathData="M86,54 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z"
+        android:fillColor="#F0616D" />
+    <path
+        android:pathData="M38,84 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z"
+        android:fillColor="#F0616D" />
+    <path
+        android:pathData="M35,48 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z"
+        android:fillColor="#43A047" />
+</vector>

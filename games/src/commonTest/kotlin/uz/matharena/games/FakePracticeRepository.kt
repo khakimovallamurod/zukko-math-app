@@ -37,3 +37,12 @@ class FakePracticeRepository(
 object FixedClock : AppClock {
     override fun epochMillis() = 1_798_000_000_000L
 }
+
+class FakeStageRepository : uz.matharena.core.stage.StageRepository {
+    val stars = MutableStateFlow(emptyMap<String, Int>())
+    override fun observeStars(): Flow<Map<String, Int>> = stars
+    override suspend fun saveStars(stageId: String, stars: Int) {
+        val previous = this.stars.value[stageId] ?: -1
+        if (stars > previous) this.stars.value = this.stars.value + (stageId to stars)
+    }
+}

@@ -110,6 +110,10 @@ internal object RussianStrings : Strings {
         "balance" -> "Весы"
         "boss" -> "Битва с боссом"
         "test" -> "Тест"
+        "pizza" -> "Пицца из дробей"
+        "sudoku" -> "Мини-судоку"
+        "tangram" -> "Мастер фигур"
+        "adventure" -> adventureTitle
         else -> gameId
     }
     override fun gameSubtitle(gameId: String) = when (gameId) {
@@ -119,6 +123,10 @@ internal object RussianStrings : Strings {
         "balance" -> "Удержи весы в равновесии"
         "boss" -> "15 вопросов, 3 жизни. Победи босса!"
         "test" -> "10, 20 или 30 вопросов, разбор в конце"
+        "pizza" -> "Выбери куски по заказу"
+        "sudoku" -> "4×4, 6×6 или 9×9"
+        "tangram" -> "Собери фигуру из 7 частей"
+        "adventure" -> "Шаг за шагом по карте"
         else -> ""
     }
     override fun questionProgress(current: Int, total: Int) = "$current / $total"
@@ -248,4 +256,31 @@ internal object RussianStrings : Strings {
     override val nicknameLabel = "Ник"
     override val coinsLabel = "Монеты"
     override val streakLabel = "Серия"
+
+    override val chooseSize = "Выбери размер"
+    override val solved = "Решено!"
+    override val erase = "Стереть"
+    override val generating = "Готовим головоломку…"
+    override fun elapsed(seconds: Long) = "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
+    override val rotate = "Повернуть"
+    override val pieceDoesNotFit = "Сюда не помещается. Поверни или выбери другое место."
+    override val tangramHint = "Выбери часть внизу, при необходимости поверни и нажми на фигуру. Нажми на поставленную часть, чтобы убрать её."
+    override fun tangramLevelName(id: String) = when (id) {
+        "square" -> "Квадрат"
+        "mountain" -> "Гора"
+        "boat" -> "Лодка"
+        "fish" -> "Рыба"
+        "heart" -> "Сердце"
+        else -> id
+    }
+    override val nextLevel = "Следующий уровень"
+    override val levelsTitle = "Уровни"
+    override fun pizzaOrder(numerator: Int, denominator: Int) = "Заказ: $numerator/$denominator пиццы"
+    override fun pizzaSelected(selected: Int, total: Int) = "Выбрано: $selected из $total кусков"
+    override val ready = "Готово"
+    override val adventureTitle = "Приключение"
+    override fun worldName(index: Int) = listOf("Волшебный лес", "Высокие горы", "Синее море", "Космос").getOrElse(index) { "" }
+    override val locked = "Закрыто"
+    override val boss = "Босс"
+    override fun difficultyName(index: Int) = listOf("Легко", "Средне", "Трудно").getOrElse(index) { "" }
 }
