@@ -136,12 +136,13 @@ private fun LevelList(solved: Set<String>, onOpen: (Int) -> Unit) {
 private fun BoardCanvas(board: TangramBoard, onTap: (Int, Int) -> Unit) {
     val level = board.level
     val outline = MaterialTheme.colorScheme.surfaceVariant
+    val description = MathArena.strings.tangramLevelName(level.id)
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val unit = maxWidth / level.width.coerceAtLeast(4)
         Canvas(
             Modifier
                 .size(unit * level.width, unit * level.height)
-                .semantics { contentDescription = MathArena.strings.tangramLevelName(level.id) }
+                .semantics { contentDescription = description }
                 .pointerInput(level.id) {
                     detectTapGestures { offset ->
                         val cell = size.width.toFloat() / level.width
