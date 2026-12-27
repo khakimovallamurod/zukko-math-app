@@ -138,7 +138,8 @@ class SeriesGameTest {
         val rewards = assertNotNull(state.rewards)
         assertTrue(Badge.BRIDGE_BUILDER.code in rewards.newBadges)
         assertEquals("bridge", repository.saved.single().gameId)
-        assertEquals("g1.mixed", repository.saved.single().topicCode)
+        // Mavzu berilgan (yo'l xaritasi bekati): Ko'prik shu mavzuda o'ynaladi.
+        assertEquals("g1.add20", repository.saved.single().topicCode)
     }
 
     @Test
