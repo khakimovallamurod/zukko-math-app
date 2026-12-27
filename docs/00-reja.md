@@ -138,3 +138,9 @@ Promptning 12-bo‘limidagi “ism-familiya yig‘ilmaydi” qoidasi o‘zgartir
 - Profil oynasi: avatar (o‘zgartirish shu yerda), ism, yosh, sinf, daraja, statistika, nishonlar. Reyting o‘rni 3-bosqichda server bilan qo‘shiladi.
 - “Dasturchi haqida” bo‘limi matni berilgach qo‘shiladi; tashqi havolalar ota-ona darvozasi orqali ochiladi.
 - Maxfiylik siyosati (3-bosqich) shunga ko‘ra yoziladi.
+
+## 10. 3-bosqich qarorlari (2026-12-27)
+
+- **Deploy yo‘q**: server kodi yoziladi va CI’da testlanadi (PostgreSQL, Redis — Testcontainers). Ilova server manzili berilmaguncha onlayn qismlarni “server ulanmagan” holatida ko‘rsatadi.
+- **Ota-ona roziligi telefonda**: ota-ona darvozasi (kattalar uchun misol) + rozilik matni. Email orqali tasdiqlash keyin qo‘shiladi.
+- **Maktablar**: admin API orqali qo‘shiladi (CSV import bilan); 14 ta viloyat oldindan kiritiladi.
