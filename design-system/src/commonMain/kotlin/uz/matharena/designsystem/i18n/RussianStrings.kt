@@ -3,7 +3,7 @@ package uz.matharena.designsystem.i18n
 import uz.matharena.core.model.AppLanguage
 
 internal object RussianStrings : Strings {
-    override val appName = "MathArena"
+    override val appName = "Zukko Математика"
     override val continueAction = "Продолжить"
     override val back = "Назад"
     override val retry = "Повторить"

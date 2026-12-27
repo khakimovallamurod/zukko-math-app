@@ -1,4 +1,4 @@
-# MathArena
+# Zukko Matematika
 
 1–11-sinf o‘quvchilari uchun matematik o‘yin ilovasi (Kotlin Multiplatform, Compose Multiplatform, Android).
 

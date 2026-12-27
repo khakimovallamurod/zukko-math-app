@@ -10,7 +10,7 @@ android {
     compileSdkMinor = libs.versions.android.compileSdkMinor.get().toInt()
 
     defaultConfig {
-        applicationId = "uz.matharena.app"
+        applicationId = "uz.zukko.app"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1

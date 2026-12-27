@@ -3,7 +3,7 @@ package uz.matharena.designsystem.i18n
 import uz.matharena.core.model.AppLanguage
 
 internal object UzbekStrings : Strings {
-    override val appName = "MathArena"
+    override val appName = "Zukko Matematika"
     override val continueAction = "Davom etish"
     override val back = "Orqaga"
     override val retry = "Qayta urinish"

@@ -166,3 +166,7 @@ Buyurtmachi qarori:
 ## 13. Asosiy maqsad: aqlni rivojlantirish (2026-12-27)
 
 Buyurtmachi qarori: do‘kon va boyqush do‘st **qilinmaydi**. Ilovaning asosiy maqsadi bolaning aqliy hisobi, xotirasi, diqqati va mantiqini kuchaytirish. 4-bosqich: aqliy hisob (anzan va tez hisoblash usullari), xotira, diqqat, mantiq (IQ masalalari) va kunlik miya mashqi. Reja: [09-bosqich-4-reja.md](09-bosqich-4-reja.md).
+
+## 14. Ilova nomi (2026-12-27)
+
+Buyurtmachi qarori: ilova nomi **Zukko Matematika** (ruscha “Zukko Математика”, inglizcha “Zukko Math”), ilova identifikatori `uz.zukko.app`. Kod ichidagi paket nomlari (`uz.matharena.*`) foydalanuvchiga ko‘rinmaydi, shuning uchun o‘zgartirilmadi.
