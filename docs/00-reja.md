@@ -119,3 +119,12 @@ Joriy barqaror versiyalarni 1-bosqich boshida tekshirib, `gradle/libs.versions.t
 | Rasm uslubi | [design/samples](../design/samples/) tasdiqlandi |
 
 Hali ochiq: maktablar ro‘yxati manbasi (5), admin panel shakli (6), hosting (7) — 3-bosqichgacha hal qilinadi. Kombo, duel tezlik bonusi va haftalik reyting asosi ([02-malumotlar-modeli.md](02-malumotlar-modeli.md#6-noaniq-joylar-tasdiqlang)) — 2-bosqichgacha.
+
+## 8. 2-bosqich qarorlari (2026-12-27)
+
+2-bosqich ikki qismga bo‘linadi, har biridan keyin to‘xtab, tasdiq kutiladi:
+
+- **2a**: Sonlar ko‘prigi, Ketma-ketlik, Tarozi, Boss jangi, test rejimi (10/20/30), nishonlar, streak, kunlik topshiriq, qolgan 11 avatar, ovozli o‘qish (TTS).
+- **2b**: Mini-sudoku, Shakl ustasi (tangram), Kasr pitsasi (3–4-sinf: oddiy ulushlar; kasrlarni qo‘shish 5-bosqichda).
+
+Promptda berilmagan 12 ta nishonni men taklif qildim ([04-nishonlar.md](04-nishonlar.md)); ro‘yxatni istalgan vaqtda tahrirlash mumkin.
