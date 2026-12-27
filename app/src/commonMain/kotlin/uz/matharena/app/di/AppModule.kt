@@ -8,9 +8,11 @@ import uz.matharena.app.root.AppViewModel
 import uz.matharena.app.settings.SettingsViewModel
 import uz.matharena.core.database.LocalPracticeRepository
 import uz.matharena.core.database.LocalProfileRepository
+import uz.matharena.core.database.LocalSkillRepository
 import uz.matharena.core.database.LocalStageRepository
 import uz.matharena.core.database.MathArenaDatabase
 import uz.matharena.core.model.GradeLevel
+import uz.matharena.core.skill.SkillRepository
 import uz.matharena.core.stage.StageRepository
 import uz.matharena.core.practice.PracticeRepository
 import uz.matharena.core.profile.ProfileRepository
@@ -19,6 +21,10 @@ import uz.matharena.core.time.MonotonicClock
 import uz.matharena.core.time.SystemAppClock
 import uz.matharena.core.time.SystemMonotonicClock
 import uz.matharena.engine.puzzle.SudokuSize
+import uz.matharena.games.brain.AnzanViewModel
+import uz.matharena.games.brain.BrainSaver
+import uz.matharena.games.brain.DigitSpanViewModel
+import uz.matharena.games.brain.GridMemoryViewModel
 import uz.matharena.games.roadmap.RoadmapViewModel
 import uz.matharena.games.common.GameRecorder
 import uz.matharena.games.sudoku.SudokuViewModel
@@ -42,6 +48,8 @@ val appModule = module {
     single { RecordGameResult(get()) }
     single<StageRepository> { LocalStageRepository(get(), get(named(IO_DISPATCHER))) }
     factory { GameRecorder(get(), get(), get()) }
+    single<SkillRepository> { LocalSkillRepository(get(), get(named(IO_DISPATCHER))) }
+    factory { BrainSaver(get(), get(), get()) }
 
     viewModel { AppViewModel(get()) }
     viewModel { params -> NicknameViewModel(grade = GradeLevel(params.get<Int>()), profileRepository = get()) }
@@ -104,5 +112,14 @@ val appModule = module {
             appClock = get(),
             monotonicClock = get(),
         )
+    }
+    viewModel { params ->
+        AnzanViewModel(GradeLevel(params.get<Int>(0)), saver = get(), skillRepository = get(), appClock = get(), monotonicClock = get())
+    }
+    viewModel { params ->
+        DigitSpanViewModel(GradeLevel(params.get<Int>(0)), saver = get(), skillRepository = get(), appClock = get(), monotonicClock = get())
+    }
+    viewModel { params ->
+        GridMemoryViewModel(GradeLevel(params.get<Int>(0)), saver = get(), skillRepository = get(), appClock = get(), monotonicClock = get())
     }
 }

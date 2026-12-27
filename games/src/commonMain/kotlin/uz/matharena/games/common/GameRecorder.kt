@@ -23,10 +23,10 @@ data class RewardSummary(
 
 enum class SaveStatus { NONE, SAVED, FAILED }
 
-/** O'yin natijasini offline yozuvga va rivoj qoidalariga aylantirib saqlaydi. */
-/** Boshqotirma (Sudoku, Tangram) natijasi. */
+/** Boshqotirma (Sudoku, Tangram) yoki aql mashqi natijasi. */
 data class PuzzleOutcome(val xp: Int, val coins: Int, val rewards: RewardSummary)
 
+/** O'yin natijasini offline yozuvga va rivoj qoidalariga aylantirib saqlaydi. */
 class GameRecorder(
     private val recordGameResult: RecordGameResult,
     private val practiceRepository: PracticeRepository,
@@ -47,6 +47,8 @@ class GameRecorder(
         difficulty: Difficulty,
         durationMillis: Long,
         startedAtEpochMillis: Long,
+        /** Aql mashqlari (hisob, xotira) mantiq masalasi emas: "Mantiq ustasi" nishoniga hisoblanmaydi. */
+        countsAsLogic: Boolean = true,
     ): PuzzleOutcome {
         val day = appClock.tashkentEpochDay()
         val xpToday = practiceRepository.topicProgress(topicCode, day).xpToday
@@ -71,7 +73,7 @@ class GameRecorder(
             correct = if (solved) 1 else 0,
             total = 1,
             hardCorrect = if (solved && difficulty == Difficulty.HARD) 1 else 0,
-            logicCorrect = if (solved) 1 else 0,
+            logicCorrect = if (solved && countsAsLogic) 1 else 0,
             bestStreak = 0,
             topicsPlayed = setOf(topicCode),
             gradeTopics = TopicCatalog.forGrade(grade).map { it.code }.toSet(),

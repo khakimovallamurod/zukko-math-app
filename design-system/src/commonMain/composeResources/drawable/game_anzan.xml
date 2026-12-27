@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_anzan.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M24,14 h80 a12,12 0 0,1 12,12 v76 a12,12 0 0,1 -12,12 h-80 a12,12 0 0,1 -12,-12 v-76 a12,12 0 0,1 12,-12 Z"
+        android:fillColor="#8D5A2B" />
+    <path
+        android:pathData="M28,24 h72 a6,6 0 0,1 6,6 v68 a6,6 0 0,1 -6,6 h-72 a6,6 0 0,1 -6,-6 v-68 a6,6 0 0,1 6,-6 Z"
+        android:fillColor="#FFF5E6" />
+    <path
+        android:pathData="M22 50 H106"
+        android:strokeColor="#8D5A2B"
+        android:strokeWidth="5" />
+    <path
+        android:pathData="M38 24 V104 M56 24 V104 M74 24 V104 M92 24 V104"
+        android:strokeColor="#C9A27C"
+        android:strokeWidth="3" />
+    <path
+        android:pathData="M29,40 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#5B4BDB" />
+    <path
+        android:pathData="M47,32 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#5B4BDB" />
+    <path
+        android:pathData="M65,40 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#5B4BDB" />
+    <path
+        android:pathData="M83,32 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#5B4BDB" />
+    <path
+        android:pathData="M29,60 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#FFB020" />
+    <path
+        android:pathData="M29,73 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#FFB020" />
+    <path
+        android:pathData="M47,60 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#22B573" />
+    <path
+        android:pathData="M47,96 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#22B573" />
+    <path
+        android:pathData="M65,60 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#FF6B6B" />
+    <path
+        android:pathData="M65,73 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#FF6B6B" />
+    <path
+        android:pathData="M65,86 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#FF6B6B" />
+    <path
+        android:pathData="M83,83 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#FFB020" />
+    <path
+        android:pathData="M83,96 a9,6 0 1,0 18,0 a9,6 0 1,0 -18,0 Z"
+        android:fillColor="#FFB020" />
+</vector>

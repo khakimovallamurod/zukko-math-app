@@ -43,6 +43,7 @@ import uz.matharena.designsystem.theme.MathArena
 import uz.matharena.games.common.AnswerGrid
 import uz.matharena.games.common.Encouragement
 import uz.matharena.games.common.ExitGameDialog
+import uz.matharena.games.common.GameBackHandler
 import uz.matharena.games.common.GameHeader
 import uz.matharena.games.common.GameResultContent
 import uz.matharena.games.common.MistakeReview
@@ -90,6 +91,7 @@ private fun Playing(state: SeriesState, onChoose: (Int) -> Unit, onSubmitValue: 
     val strings = MathArena.strings
     val question = state.question ?: return
     var confirmExit by remember { mutableStateOf(false) }
+    GameBackHandler(enabled = !confirmExit) { confirmExit = true }
     val current = (state.answeredCount + if (state.reveal == null) 1 else 0).coerceAtMost(state.questionCount)
 
     val scroll = rememberScrollState()

@@ -57,6 +57,7 @@ fun RoadmapScreen(
     header: @Composable () -> Unit,
     onStation: (Station) -> Unit,
     onFreePlay: () -> Unit,
+    onBrain: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val strings = MathArena.strings
@@ -77,6 +78,7 @@ fun RoadmapScreen(
         ) {
             header()
             TodayCard(state.today, onOpen = open)
+            BrainCard(onBrain)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Roadmap.worlds.forEach { w ->
                     val isOpen = Roadmap.isWorldOpen(w, grade, state.stars)
@@ -230,4 +232,27 @@ fun Strings.stationTitle(station: Station): String = when (station) {
     }
     is Station.Chest -> chest
     is Station.Boss -> boss
+}
+
+/** Aql mashqlari bo'limiga kirish (hisob, xotira). */
+@Composable
+private fun BrainCard(onClick: () -> Unit) {
+    val strings = MathArena.strings
+    androidx.compose.material3.Card(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.large,
+        colors = androidx.compose.material3.CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+        ),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Image(Images.game(uz.matharena.rewards.GameIds.BRAIN), contentDescription = null, modifier = Modifier.size(56.dp))
+            Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                Text(strings.brainTitle, style = MaterialTheme.typography.titleLarge)
+                Text(strings.brainSubtitle, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
 }

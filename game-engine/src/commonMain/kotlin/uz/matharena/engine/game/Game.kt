@@ -14,6 +14,9 @@ enum class GameId(val key: String) {
     SUDOKU("sudoku"),
     TANGRAM("tangram"),
     PRACTICE("practice"),
+    ANZAN("anzan"),
+    DIGIT_SPAN("digit_span"),
+    GRID_MEMORY("grid_memory"),
 }
 
 /** O'yin qoidalari. `null` — cheklov yo'q. */

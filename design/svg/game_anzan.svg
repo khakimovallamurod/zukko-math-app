@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Abakus (cho'tlar): aqliy hisob -->
+  <rect x="12" y="14" width="104" height="100" rx="12" fill="#8D5A2B"/>
+  <rect x="22" y="24" width="84" height="80" rx="6" fill="#FFF5E6"/>
+  <path d="M22 50 H106" fill="none" stroke="#8D5A2B" stroke-width="5"/>
+  <path d="M38 24 V104 M56 24 V104 M74 24 V104 M92 24 V104" fill="none" stroke="#C9A27C" stroke-width="3"/>
+  <ellipse cx="38" cy="40" rx="9" ry="6" fill="#5B4BDB"/>
+  <ellipse cx="56" cy="32" rx="9" ry="6" fill="#5B4BDB"/>
+  <ellipse cx="74" cy="40" rx="9" ry="6" fill="#5B4BDB"/>
+  <ellipse cx="92" cy="32" rx="9" ry="6" fill="#5B4BDB"/>
+  <ellipse cx="38" cy="60" rx="9" ry="6" fill="#FFB020"/>
+  <ellipse cx="38" cy="73" rx="9" ry="6" fill="#FFB020"/>
+  <ellipse cx="56" cy="60" rx="9" ry="6" fill="#22B573"/>
+  <ellipse cx="56" cy="96" rx="9" ry="6" fill="#22B573"/>
+  <ellipse cx="74" cy="60" rx="9" ry="6" fill="#FF6B6B"/>
+  <ellipse cx="74" cy="73" rx="9" ry="6" fill="#FF6B6B"/>
+  <ellipse cx="74" cy="86" rx="9" ry="6" fill="#FF6B6B"/>
+  <ellipse cx="92" cy="83" rx="9" ry="6" fill="#FFB020"/>
+  <ellipse cx="92" cy="96" rx="9" ry="6" fill="#FFB020"/>
+</svg>

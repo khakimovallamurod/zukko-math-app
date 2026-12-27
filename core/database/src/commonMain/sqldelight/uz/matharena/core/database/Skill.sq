@@ -1,0 +1,20 @@
+-- Aql mashqlari: har mashq va kun uchun eng yaxshi natija (daraja yoki uzunlik).
+CREATE TABLE SkillScore (
+    skill TEXT NOT NULL,
+    day INTEGER NOT NULL,
+    score INTEGER NOT NULL,
+    PRIMARY KEY (skill, day)
+);
+
+selectScore:
+SELECT score FROM SkillScore WHERE skill = ? AND day = ?;
+
+-- Android 8 (SQLite 3.18) UPSERT'ni bilmaydi, shuning uchun tanlash tranzaksiya ichida qilinadi.
+replaceScore:
+INSERT OR REPLACE INTO SkillScore (skill, day, score) VALUES (?, ?, ?);
+
+selectBest:
+SELECT skill, MAX(score) AS best FROM SkillScore GROUP BY skill;
+
+selectHistory:
+SELECT day, score FROM SkillScore WHERE skill = ? AND day >= ? ORDER BY day;

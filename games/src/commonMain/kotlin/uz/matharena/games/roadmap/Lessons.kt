@@ -5,7 +5,7 @@ import uz.matharena.core.model.AppLanguage
 /** Tushuntirish kartochkasi. [example] qatorlari tilga bog'liq emas ({m}/{dm}/{cm} UI'da tarjima qilinadi). */
 data class LessonCard(val title: String, val body: String, val example: List<String>)
 
-/** 1–4-sinf mavzulari bo'yicha qisqa darslar (metodist tekshirishi kerak). */
+/** 1–4-sinf mavzulari va tez hisoblash usullari bo'yicha qisqa darslar (metodist tekshirishi kerak). */
 object Lessons {
     fun forTopic(topicCode: String, language: AppLanguage): List<LessonCard> =
         (cards[topicCode] ?: emptyList()).map { it.of(language) }
@@ -24,6 +24,36 @@ object Lessons {
     }
 
     private val cards: Map<String, List<Card>> = mapOf(
+        "trick.make10" to listOf(
+            Card("Do‘st sonlar" to "Yig‘indisi 10 bo‘ladigan juftlar: 1 va 9, 2 va 8, 3 va 7, 4 va 6, 5 va 5. Ularni yod bil.", "Числа-друзья" to "Пары, которые дают 10: 1 и 9, 2 и 8, 3 и 7, 4 и 6, 5 и 5. Запомни их.", "Number friends" to "Pairs that make 10: 1 and 9, 2 and 8, 3 and 7, 4 and 6, 5 and 5. Learn them by heart.", listOf("3 + 7 = 10", "6 + 4 = 10")),
+            Card("Avval 10 ga yet" to "Ikkinchi sondan birinchisiga 10 gacha yetmaganini ol. Qolganini keyin qo‘sh.", "Сначала дойди до 10" to "Возьми из второго числа столько, сколько не хватает до 10. Остаток прибавь потом.", "Reach 10 first" to "Take from the second number what the first one needs to reach 10. Add the rest after.", listOf("8 + 5 = 8 + 2 + 3", "= 10 + 3 = 13")),
+            Card("Katta sonlarda ham" to "Xuddi shu yo‘l bilan keyingi o‘nlikka yet.", "И с большими числами" to "Так же дойди до следующего десятка.", "Bigger numbers too" to "Do the same to reach the next ten.", listOf("47 + 6 = 47 + 3 + 3", "= 50 + 3 = 53")),
+        ),
+        "trick.round" to listOf(
+            Card("Yaxlit son qulay" to "9 yoki 8 bilan tugagan sonni yaxlit o‘nlikka aylantirish oson: 49 → 50.", "Круглое число удобнее" to "Число, оканчивающееся на 9 или 8, легко округлить до десятка: 49 → 50.", "Round numbers are easy" to "A number ending in 9 or 8 is easy to round to a ten: 49 → 50.", listOf("49 = 50 − 1", "38 = 40 − 2")),
+            Card("Qo‘shishda" to "Yaxlit sonni qo‘sh, keyin ortiqcha qo‘shganingni ayir.", "При сложении" to "Прибавь круглое число, потом вычти лишнее.", "When adding" to "Add the round number, then take away the extra.", listOf("49 + 27 = 50 + 27 − 1", "= 77 − 1 = 76")),
+            Card("Ayirishda" to "Yaxlit sonni ayir, keyin ortiqcha ayirganingni qaytarib qo‘sh.", "При вычитании" to "Вычти круглое число, потом верни лишнее.", "When subtracting" to "Subtract the round number, then add back the extra.", listOf("73 − 29 = 73 − 30 + 1", "= 43 + 1 = 44")),
+        ),
+        "trick.x5" to listOf(
+            Card("5 — bu 10 ning yarmi" to "5 ga ko‘paytirish o‘rniga 10 ga ko‘paytirib, 2 ga bo‘l.", "5 — это половина 10" to "Вместо умножения на 5 умножь на 10 и раздели на 2.", "5 is half of 10" to "Instead of times 5, multiply by 10 and halve it.", listOf("a × 5 = a × 10 ÷ 2")),
+            Card("Juft son bilan" to "Avval sonning yarmini ol, keyin oxiriga 0 qo‘y.", "С чётным числом" to "Сначала возьми половину числа, потом допиши 0.", "With an even number" to "Halve the number first, then put a 0 at the end.", listOf("46 × 5", "46 ÷ 2 = 23 → 230")),
+            Card("Toq son bilan" to "Oxiriga 0 qo‘y, keyin yarmini ol.", "С нечётным числом" to "Допиши 0, потом возьми половину.", "With an odd number" to "Put a 0 at the end, then halve it.", listOf("37 × 5 = 370 ÷ 2", "= 185")),
+        ),
+        "trick.x9" to listOf(
+            Card("9 — bu 10 dan bitta kam" to "Sonni 10 ga ko‘paytir, keyin sonning o‘zini ayir.", "9 — это на один меньше 10" to "Умножь число на 10, потом вычти само число.", "9 is one less than 10" to "Multiply by 10, then subtract the number itself.", listOf("a × 9 = a × 10 − a")),
+            Card("Misol" to "34 ni 10 ga ko‘paytirsak 340. Undan 34 ni ayiramiz.", "Пример" to "34 умножить на 10 — это 340. Вычитаем 34.", "Example" to "34 times 10 is 340. Now subtract 34.", listOf("34 × 9 = 340 − 34", "= 306")),
+            Card("Barmoq bilan tekshir" to "9 jadvalida javob raqamlari yig‘indisi 9 ga teng: 9 × 7 = 63, 6 + 3 = 9.", "Проверь по цифрам" to "В таблице на 9 сумма цифр ответа равна 9: 9 × 7 = 63, 6 + 3 = 9.", "Check the digits" to "In the 9 times table the digits of the answer add up to 9: 9 × 7 = 63, 6 + 3 = 9.", listOf("9 × 7 = 63", "6 + 3 = 9 ✓")),
+        ),
+        "trick.x11" to listOf(
+            Card("Raqamlarni ajrat" to "Ikki xonali sonni 11 ga ko‘paytirganda raqamlari chetga suriladi, o‘rtasiga ularning yig‘indisi yoziladi.", "Раздвинь цифры" to "При умножении двузначного числа на 11 цифры раздвигаются, а в середину пишется их сумма.", "Spread the digits" to "When you multiply a two-digit number by 11, spread its digits and write their sum in the middle.", listOf("36 × 11 = 3 | 3+6 | 6", "= 396")),
+            Card("Yig‘indi 10 dan oshsa" to "O‘rtadagi yig‘indining birligini yoz, 1 ni chapdagi raqamga qo‘sh.", "Если сумма больше 9" to "Запиши единицы суммы в середину, а 1 прибавь к левой цифре.", "If the sum is 10 or more" to "Write the ones of the sum in the middle and add 1 to the left digit.", listOf("78 × 11 = 7 | 15 | 8", "= 858")),
+            Card("Uch xonali son" to "Chetdagi raqamlar o‘z joyida, o‘rtaga qo‘shni raqamlar yig‘indisi yoziladi.", "Трёхзначное число" to "Крайние цифры остаются, в середину пишутся суммы соседних цифр.", "Three-digit numbers" to "The end digits stay, and the sums of neighbouring digits go in between.", listOf("123 × 11 = 1 | 1+2 | 2+3 | 3", "= 1353")),
+        ),
+        "trick.sq5" to listOf(
+            Card("Oxiri doim 25" to "5 bilan tugagan sonning kvadrati doim 25 bilan tugaydi.", "В конце всегда 25" to "Квадрат числа, оканчивающегося на 5, всегда оканчивается на 25.", "Always ends in 25" to "The square of a number ending in 5 always ends in 25.", listOf("15 × 15 = 225", "25 × 25 = 625")),
+            Card("Boshi: n × (n + 1)" to "5 dan oldingi sonni o‘zidan bitta kattasiga ko‘paytir va oxiriga 25 yoz.", "Начало: n × (n + 1)" to "Число перед 5 умножь на следующее за ним и допиши 25.", "Front: n × (n + 1)" to "Multiply the number before the 5 by the next number up, then write 25.", listOf("35 × 35: 3 × 4 = 12", "12 | 25 = 1225")),
+            Card("Katta sonlar" to "Xuddi shunday: 105 uchun 10 × 11 = 110, javob 11025.", "Большие числа" to "Так же: для 105 будет 10 × 11 = 110, ответ 11025.", "Bigger numbers" to "The same way: for 105, 10 × 11 = 110, so the answer is 11025.", listOf("105 × 105: 10 × 11 = 110", "110 | 25 = 11025")),
+        ),
         "g1.add20" to listOf(
             Card("Qo‘shish nima?" to "Qo‘shish — ikki to‘plamni birlashtirish. 3 ta olma va yana 2 ta olma — jami 5 ta.", "Что такое сложение?" to "Сложение — это объединение. 3 яблока и ещё 2 яблока — всего 5.", "What is adding?" to "Adding puts groups together. 3 apples and 2 more apples make 5.", listOf("3 + 2 = 5")),
             Card("10 gacha to‘ldir" to "Yig‘indi 10 dan oshsa, avval 10 gacha to‘ldir, keyin qolganini qo‘sh.", "Дополни до 10" to "Если сумма больше 10, сначала дополни до 10, потом прибавь остаток.", "Make a ten" to "If the sum is more than 10, first make 10, then add the rest.", listOf("7 + 5 = 7 + 3 + 2", "= 10 + 2 = 12")),

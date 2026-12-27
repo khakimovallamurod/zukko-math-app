@@ -29,6 +29,13 @@ object GameIds {
     const val SUDOKU = "sudoku"
     const val TANGRAM = "tangram"
     const val PRACTICE = "practice"
+    const val ANZAN = "anzan"
+    const val DIGIT_SPAN = "digit_span"
+    const val GRID_MEMORY = "grid_memory"
+    /** Tez hisoblash usullari ro'yxati (bo'lim; mashqi PRACTICE orqali o'ynaladi). */
+    const val TRICKS = "tricks"
+    /** Aql mashqlari bo'limi. */
+    const val BRAIN = "brain"
     /** Bosh ekrandagi yo'l xaritasi (o'yin emas, bo'lim). */
     const val ROADMAP = "roadmap"
 }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Zanjir halqalari ichida raqamlar -->
+  <path d="M30 64 H98" fill="none" stroke="#C9C2FF" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="24" cy="64" r="18" fill="#5B4BDB"/>
+  <circle cx="64" cy="64" r="18" fill="#22B573"/>
+  <circle cx="104" cy="64" r="18" fill="#FFB020"/>
+  <path d="M20 56 L26 52 V76" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M57 56 Q64 48 71 56 Q72 62 57 76 H72" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M97 54 H111 L102 64 Q112 64 111 71 Q108 78 97 75" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 100 Q64 116 88 100" fill="none" stroke="#2E2580" stroke-width="5" stroke-linecap="round"/>
+  <path d="M82 94 L90 99 L84 107" fill="none" stroke="#2E2580" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

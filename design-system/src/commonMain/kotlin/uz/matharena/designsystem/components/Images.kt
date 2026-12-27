@@ -58,6 +58,11 @@ object Images {
         "sudoku" to Res.drawable.game_sudoku,
         "tangram" to Res.drawable.game_tangram,
         "practice" to Res.drawable.game_adventure,
+        "anzan" to Res.drawable.game_anzan,
+        "digit_span" to Res.drawable.game_digit_span,
+        "grid_memory" to Res.drawable.game_grid_memory,
+        "tricks" to Res.drawable.game_tricks,
+        "brain" to Res.drawable.game_brain,
     )
 
     /** Sarguzasht olamlari foni: 0 — o'rmon, 1 — tog', 2 — dengiz, 3 — kosmos. */

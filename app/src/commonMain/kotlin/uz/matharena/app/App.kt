@@ -29,7 +29,13 @@ import uz.matharena.app.badges.BadgesScreen
 import uz.matharena.app.home.FreePlayScreen
 import uz.matharena.app.home.HomeHeader
 import uz.matharena.app.home.HomeViewModel
+import uz.matharena.app.navigation.AnzanRoute
+import uz.matharena.app.navigation.BrainRoute
+import uz.matharena.app.navigation.DigitSpanRoute
 import uz.matharena.app.navigation.FreePlayRoute
+import uz.matharena.app.navigation.GridMemoryRoute
+import uz.matharena.app.navigation.TrickLessonRoute
+import uz.matharena.app.navigation.TricksRoute
 import uz.matharena.app.navigation.LessonRoute
 import uz.matharena.app.navigation.StationRoute
 import uz.matharena.app.navigation.BadgesRoute
@@ -58,6 +64,7 @@ import uz.matharena.core.model.AppLanguage
 import uz.matharena.core.model.ThemeMode
 import uz.matharena.core.practice.PracticeRepository
 import uz.matharena.core.profile.Profile
+import uz.matharena.core.skill.SkillRepository
 import uz.matharena.core.speech.Speaker
 import uz.matharena.designsystem.components.ErrorView
 import uz.matharena.designsystem.components.Images
@@ -66,6 +73,11 @@ import uz.matharena.designsystem.components.LocalSpeech
 import uz.matharena.designsystem.components.SpeechSettings
 import uz.matharena.designsystem.theme.MathArena
 import uz.matharena.designsystem.theme.MathArenaTheme
+import uz.matharena.games.brain.AnzanScreen
+import uz.matharena.games.brain.BrainScreen
+import uz.matharena.games.brain.DigitSpanScreen
+import uz.matharena.games.brain.GridMemoryScreen
+import uz.matharena.games.brain.TricksScreen
 import uz.matharena.games.quickmath.QuickMathScreen
 import uz.matharena.games.roadmap.LessonScreen
 import uz.matharena.games.roadmap.LogicGame
@@ -159,12 +171,61 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                     },
                     onStation = { station -> navController.navigate(routeForStation(station)) },
                     onFreePlay = { navController.navigate(FreePlayRoute) },
+                    onBrain = { navController.navigate(BrainRoute) },
                 )
             }
         }
         composable<FreePlayRoute> {
             FreePlayScreen(
                 onGame = { gameId -> navController.navigate(routeForGame(gameId)) },
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable<BrainRoute> {
+            val repository = koinInject<SkillRepository>()
+            val records = remember(repository) { repository.observeBest() }
+            BrainScreen(
+                records = records,
+                onOpen = { gameId -> navController.navigate(routeForGame(gameId)) },
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable<AnzanRoute> {
+            WithProfile(appState, retry) { profile ->
+                AnzanScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.popBackStack() })
+            }
+        }
+        composable<DigitSpanRoute> {
+            WithProfile(appState, retry) { profile ->
+                DigitSpanScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.popBackStack() })
+            }
+        }
+        composable<GridMemoryRoute> {
+            WithProfile(appState, retry) { profile ->
+                GridMemoryScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.popBackStack() })
+            }
+        }
+        composable<TricksRoute> {
+            WithProfile(appState, retry) { profile ->
+                TricksScreen(
+                    grade = profile.grade,
+                    onLearn = { code -> navController.navigate(TrickLessonRoute(code)) },
+                    onPractice = { code ->
+                        navController.navigate(SeriesRoute(GameIds.PRACTICE, code, SeriesKind.PRACTICE.defaultQuestionCount))
+                    },
+                    onBack = { navController.popBackStack() },
+                )
+            }
+        }
+        composable<TrickLessonRoute> { entry ->
+            val route = entry.toRoute<TrickLessonRoute>()
+            LessonScreen(
+                topicCode = route.topicCode,
+                onDone = {
+                    navController.navigate(SeriesRoute(GameIds.PRACTICE, route.topicCode, SeriesKind.PRACTICE.defaultQuestionCount)) {
+                        popUpTo<TrickLessonRoute> { inclusive = true }
+                    }
+                },
                 onBack = { navController.popBackStack() },
             )
         }
@@ -311,6 +372,11 @@ private fun routeForGame(gameId: String): Any = when (gameId) {
     GameIds.TEST -> TestSetupRoute
     GameIds.SUDOKU -> SudokuRoute()
     GameIds.TANGRAM -> TangramRoute()
+    GameIds.ANZAN -> AnzanRoute
+    GameIds.DIGIT_SPAN -> DigitSpanRoute
+    GameIds.GRID_MEMORY -> GridMemoryRoute
+    GameIds.TRICKS -> TricksRoute
+    GameIds.BRAIN -> BrainRoute
     else -> {
         val kind = requireNotNull(SeriesKind.fromGameId(gameId)) { "Noma'lum o'yin: $gameId" }
         SeriesRoute(gameId, topicCode = null, questionCount = kind.defaultQuestionCount)

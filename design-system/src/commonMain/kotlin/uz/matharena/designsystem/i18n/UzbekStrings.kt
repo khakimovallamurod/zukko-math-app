@@ -42,6 +42,12 @@ internal object UzbekStrings : Strings {
         "g3.divide" -> "Bo‘lish"
         "g4.perimeter" -> "Perimetr"
         "g4.area" -> "Yuza"
+        "trick.make10" -> "10 gacha to‘ldirish"
+        "trick.round" -> "Yaxlitlab hisoblash"
+        "trick.x5" -> "5 ga ko‘paytirish"
+        "trick.x9" -> "9 ga ko‘paytirish"
+        "trick.x11" -> "11 ga ko‘paytirish"
+        "trick.sq5" -> "5 bilan tugagan son kvadrati"
         else -> mixedTopic
     }
 
@@ -114,6 +120,11 @@ internal object UzbekStrings : Strings {
         "sudoku" -> "Mini-sudoku"
         "tangram" -> "Shakl ustasi"
         "practice" -> stepPractice
+        "anzan" -> "Aqliy hisob"
+        "digit_span" -> "Sonlar zanjiri"
+        "grid_memory" -> "Yonib o‘chgan kataklar"
+        "tricks" -> "Tez hisoblash usullari"
+        "brain" -> "Aql mashqlari"
         else -> gameId
     }
     override fun gameSubtitle(gameId: String) = when (gameId) {
@@ -127,6 +138,11 @@ internal object UzbekStrings : Strings {
         "sudoku" -> "4×4, 6×6 yoki 9×9"
         "tangram" -> "7 bo‘lakdan shakl yig‘"
         "practice" -> "Xarita bo‘ylab bosqichma-bosqich"
+        "anzan" -> "Sonlarni xayolda qo‘shib bor"
+        "digit_span" -> "Raqamlarni eslab qol va ter"
+        "grid_memory" -> "Yongan kataklarni eslab qol"
+        "tricks" -> "Hisoblashning oson yo‘llari"
+        "brain" -> "Hisob, xotira va diqqat"
         else -> ""
     }
     override fun questionProgress(current: Int, total: Int) = "$current / $total"
@@ -280,4 +296,31 @@ internal object UzbekStrings : Strings {
     override val freePlay = "Erkin o‘yinlar"
     override val nameRequired = "Ismingni yoz"
     override val allDoneToday = "Barcha bekatlar bajarilgan. Zo‘r!"
+    override val brainTitle = "Aql mashqlari"
+    override val brainSubtitle = "Hisob, xotira va diqqatni kuchaytir"
+    override val brainStart = "Boshlash"
+    override fun brainLevel(level: Int) = "$level-daraja"
+    override fun brainRecord(value: String) = "Rekord: $value"
+    override val brainNoRecord = "Hali rekord yo‘q"
+    override val brainWatch = "Diqqat bilan qara!"
+    override val brainYourAnswer = "Javobing"
+    override val brainCheck = "Tekshirish"
+    override val brainNext = "Keyingisi"
+    override val brainWrong = "Bu safar chiqmadi. Keyingisida albatta chiqadi!"
+    override val brainSolution = "Yechim"
+    override val brainNewRecord = "Yangi rekord!"
+    override fun brainResultLevel(level: Int) = "Natijang: $level-daraja"
+    override fun brainResultDigits(count: Int) = "Natijang: $count ta raqam"
+    override val brainNoResult = "Bu safar daraja o‘tilmadi. Yana urinib ko‘r!"
+    override val anzanIntro = "Sonlar birma-bir chiqadi. Ularni xayolda qo‘shib bor. Minusli sonni ayir. Oxirida natijani yoz."
+    override val spanIntro = "Raqamlar birma-bir chiqadi. Ularni eslab qol va terib chiq. Har safar zanjir uzayadi."
+    override val spanForward = "Xuddi shu tartibda"
+    override val spanBackward = "Teskari tartibda"
+    override val spanBackwardHint = "Oxirgisidan boshlab ter"
+    override fun spanDigits(count: Int) = "$count ta raqam"
+    override fun spanTypeDigits(count: Int) = "$count ta raqamni ter"
+    override val gridIntro = "Ba’zi kataklar bir zum yonadi. Ularni eslab qol va bos."
+    override fun gridTapCells(count: Int) = "$count ta katakni bos"
+    override fun gridCell(row: Int, column: Int, lit: Boolean) = "$row-qator, $column-ustun" + if (lit) ", yongan" else ""
+    override val tricksIntro = "Har usulni avval bilib ol, keyin mashq qil."
 }

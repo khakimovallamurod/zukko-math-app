@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_grid_memory.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M24,10 h80 a14,14 0 0,1 14,14 v80 a14,14 0 0,1 -14,14 h-80 a14,14 0 0,1 -14,-14 v-80 a14,14 0 0,1 14,-14 Z"
+        android:fillColor="#2E2580" />
+    <path
+        android:pathData="M26,20 h14 a6,6 0 0,1 6,6 v14 a6,6 0 0,1 -6,6 h-14 a6,6 0 0,1 -6,-6 v-14 a6,6 0 0,1 6,-6 Z"
+        android:fillColor="#FFB020" />
+    <path
+        android:pathData="M57,20 h14 a6,6 0 0,1 6,6 v14 a6,6 0 0,1 -6,6 h-14 a6,6 0 0,1 -6,-6 v-14 a6,6 0 0,1 6,-6 Z"
+        android:fillColor="#EDEAFF" />
+    <path
+        android:pathData="M88,20 h14 a6,6 0 0,1 6,6 v14 a6,6 0 0,1 -6,6 h-14 a6,6 0 0,1 -6,-6 v-14 a6,6 0 0,1 6,-6 Z"
+        android:fillColor="#EDEAFF" />
+    <path
+        android:pathData="M26,51 h14 a6,6 0 0,1 6,6 v14 a6,6 0 0,1 -6,6 h-14 a6,6 0 0,1 -6,-6 v-14 a6,6 0 0,1 6,-6 Z"
+        android:fillColor="#EDEAFF" />
+    <path
+        android:pathData="M57,51 h14 a6,6 0 0,1 6,6 v14 a6,6 0 0,1 -6,6 h-14 a6,6 0 0,1 -6,-6 v-14 a6,6 0 0,1 6,-6 Z"
+        android:fillColor="#FFB020" />
+    <path
+        android:pathData="M88,51 h14 a6,6 0 0,1 6,6 v14 a6,6 0 0,1 -6,6 h-14 a6,6 0 0,1 -6,-6 v-14 a6,6 0 0,1 6,-6 Z"
+        android:fillColor="#EDEAFF" />
+    <path
+        android:pathData="M26,82 h14 a6,6 0 0,1 6,6 v14 a6,6 0 0,1 -6,6 h-14 a6,6 0 0,1 -6,-6 v-14 a6,6 0 0,1 6,-6 Z"
+        android:fillColor="#EDEAFF" />
+    <path
+        android:pathData="M57,82 h14 a6,6 0 0,1 6,6 v14 a6,6 0 0,1 -6,6 h-14 a6,6 0 0,1 -6,-6 v-14 a6,6 0 0,1 6,-6 Z"
+        android:fillColor="#EDEAFF" />
+    <path
+        android:pathData="M88,82 h14 a6,6 0 0,1 6,6 v14 a6,6 0 0,1 -6,6 h-14 a6,6 0 0,1 -6,-6 v-14 a6,6 0 0,1 6,-6 Z"
+        android:fillColor="#FFB020" />
+    <path
+        android:pathData="M33 14 V8 M95 98 L101 104 M64 45 V41"
+        android:strokeColor="#FFE08A"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+</vector>

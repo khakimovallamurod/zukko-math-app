@@ -15,4 +15,13 @@ object TopicCodes {
     const val FRACTION_PIZZA = "frac.pizza"
     const val SUDOKU = "logic.sudoku"
     const val TANGRAM = "logic.tangram"
+    const val TRICK_MAKE_TEN = "trick.make10"
+    const val TRICK_ROUNDING = "trick.round"
+    const val TRICK_TIMES_FIVE = "trick.x5"
+    const val TRICK_TIMES_NINE = "trick.x9"
+    const val TRICK_TIMES_ELEVEN = "trick.x11"
+    const val TRICK_SQUARE_FIVE = "trick.sq5"
+    const val BRAIN_ANZAN = "brain.anzan"
+    const val BRAIN_SPAN = "brain.span"
+    const val BRAIN_GRID = "brain.grid"
 }

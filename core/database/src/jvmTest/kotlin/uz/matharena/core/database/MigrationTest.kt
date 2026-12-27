@@ -53,10 +53,13 @@ class MigrationTest {
         assertEquals(31, profile.coins)
         assertEquals(true, profile.voiceEnabled)
         assertEquals(PlayerProgress(), LocalPracticeRepository(database, Dispatchers.Unconfined).loadProgress())
-        assertEquals(4L, MathArenaDatabase.Schema.version)
+        assertEquals(5L, MathArenaDatabase.Schema.version)
         assertEquals(PersonalInfo(), profile.personal)
         val stages = LocalStageRepository(database, Dispatchers.Unconfined)
         stages.saveStars("adv.g1.add20.EASY", 2)
         assertEquals(mapOf("adv.g1.add20.EASY" to 2), stages.observeStars().first())
+        val skills = LocalSkillRepository(database, Dispatchers.Unconfined)
+        skills.saveScore("anzan", 20_000, 3)
+        assertEquals(mapOf("anzan" to 3), skills.observeBest().first())
     }
 }

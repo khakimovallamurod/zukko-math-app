@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_tricks.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M26,18 h76 a16,16 0 0,1 16,16 v60 a16,16 0 0,1 -16,16 h-76 a16,16 0 0,1 -16,-16 v-60 a16,16 0 0,1 16,-16 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M30 18 L22 60 H40 L32 104 L62 52 H44 L54 18 Z"
+        android:fillColor="#FFB020" />
+    <path
+        android:pathData="M70 46 L88 70 M88 46 L70 70"
+        android:strokeColor="#5B4BDB"
+        android:strokeWidth="6"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M94 50 L100 46 V72 M106 50 L112 46 V72"
+        android:strokeColor="#5B4BDB"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M70 88 H112"
+        android:strokeColor="#22B573"
+        android:strokeWidth="6"
+        android:strokeLineCap="round" />
+</vector>

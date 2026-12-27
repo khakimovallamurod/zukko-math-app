@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- 3x3 jadval, ba'zi kataklar yongan -->
+  <rect x="10" y="10" width="108" height="108" rx="14" fill="#2E2580"/>
+  <rect x="20" y="20" width="26" height="26" rx="6" fill="#FFB020"/>
+  <rect x="51" y="20" width="26" height="26" rx="6" fill="#EDEAFF"/>
+  <rect x="82" y="20" width="26" height="26" rx="6" fill="#EDEAFF"/>
+  <rect x="20" y="51" width="26" height="26" rx="6" fill="#EDEAFF"/>
+  <rect x="51" y="51" width="26" height="26" rx="6" fill="#FFB020"/>
+  <rect x="82" y="51" width="26" height="26" rx="6" fill="#EDEAFF"/>
+  <rect x="20" y="82" width="26" height="26" rx="6" fill="#EDEAFF"/>
+  <rect x="51" y="82" width="26" height="26" rx="6" fill="#EDEAFF"/>
+  <rect x="82" y="82" width="26" height="26" rx="6" fill="#FFB020"/>
+  <path d="M33 14 V8 M95 98 L101 104 M64 45 V41" fill="none" stroke="#FFE08A" stroke-width="3" stroke-linecap="round"/>
+</svg>

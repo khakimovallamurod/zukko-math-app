@@ -154,3 +154,15 @@ Buyurtmachi qarori:
 - **Asosiy maqsad — qiziqarli “yo‘l xaritasi” (road map).** Bola o‘yin o‘ynab o‘tirmasdan emas, xarita bo‘ylab yurib bilim oladi: har bekatda qisqa tushuntirish, mashq va o‘yin; aql va zehn rivojlanadi.
 
 Yangi bosqichlar rejasi [07-yol-xaritasi-reja.md](07-yol-xaritasi-reja.md) da (tasdiq kutilmoqda).
+
+## 12. Ota-ona nazorati yo‘q (2026-12-27)
+
+Buyurtmachi qarori:
+
+- Ilova **hamma uchun**: asosan yoshlar, lekin kattalar ham foydalanishi mumkin.
+- Bola ilovani **o‘z xohishi bilan** ishlatadi, ota-ona majburlashi orqali emas. Shu sababli ota-ona bo‘limi, vaqt limiti, ota-ona darvozasi va ota-onaga haftalik hisobot **qilinmaydi**.
+- Reklama, pulli xaridlar va qurilma identifikatorlari baribir yo‘q: Play Market’da maqsadli auditoriyaga bolalar kiradi, shuning uchun Families talablari amal qiladi.
+
+## 13. Asosiy maqsad: aqlni rivojlantirish (2026-12-27)
+
+Buyurtmachi qarori: do‘kon va boyqush do‘st **qilinmaydi**. Ilovaning asosiy maqsadi bolaning aqliy hisobi, xotirasi, diqqati va mantiqini kuchaytirish. 4-bosqich: aqliy hisob (anzan va tez hisoblash usullari), xotira, diqqat, mantiq (IQ masalalari) va kunlik miya mashqi. Reja: [09-bosqich-4-reja.md](09-bosqich-4-reja.md).

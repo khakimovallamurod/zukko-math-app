@@ -42,6 +42,12 @@ internal object EnglishStrings : Strings {
         "g3.divide" -> "Division"
         "g4.perimeter" -> "Perimeter"
         "g4.area" -> "Area"
+        "trick.make10" -> "Make a ten"
+        "trick.round" -> "Rounding"
+        "trick.x5" -> "Times 5"
+        "trick.x9" -> "Times 9"
+        "trick.x11" -> "Times 11"
+        "trick.sq5" -> "Squaring numbers ending in 5"
         else -> mixedTopic
     }
 
@@ -114,6 +120,11 @@ internal object EnglishStrings : Strings {
         "sudoku" -> "Mini Sudoku"
         "tangram" -> "Shape Master"
         "practice" -> stepPractice
+        "anzan" -> "Mental math"
+        "digit_span" -> "Digit chain"
+        "grid_memory" -> "Flash grid"
+        "tricks" -> "Speed math tricks"
+        "brain" -> "Brain training"
         else -> gameId
     }
     override fun gameSubtitle(gameId: String) = when (gameId) {
@@ -127,6 +138,11 @@ internal object EnglishStrings : Strings {
         "sudoku" -> "4×4, 6×6 or 9×9"
         "tangram" -> "Build a shape from 7 pieces"
         "practice" -> "Step by step across the map"
+        "anzan" -> "Add numbers in your head"
+        "digit_span" -> "Remember the digits and type them"
+        "grid_memory" -> "Remember the cells that light up"
+        "tricks" -> "Easy ways to calculate"
+        "brain" -> "Math, memory and focus"
         else -> ""
     }
     override fun questionProgress(current: Int, total: Int) = "$current / $total"
@@ -284,4 +300,31 @@ internal object EnglishStrings : Strings {
     override val freePlay = "Free play"
     override val nameRequired = "Write your name"
     override val allDoneToday = "All stations done. Great!"
+    override val brainTitle = "Brain training"
+    override val brainSubtitle = "Build your math, memory and focus"
+    override val brainStart = "Start"
+    override fun brainLevel(level: Int) = "Level $level"
+    override fun brainRecord(value: String) = "Record: $value"
+    override val brainNoRecord = "No record yet"
+    override val brainWatch = "Watch closely!"
+    override val brainYourAnswer = "Your answer"
+    override val brainCheck = "Check"
+    override val brainNext = "Next"
+    override val brainWrong = "Not this time. You'll get the next one!"
+    override val brainSolution = "Solution"
+    override val brainNewRecord = "New record!"
+    override fun brainResultLevel(level: Int) = "Your result: level $level"
+    override fun brainResultDigits(count: Int) = "Your result: $count digits"
+    override val brainNoResult = "No level passed this time. Try again!"
+    override val anzanIntro = "Numbers appear one by one. Add them up in your head. Subtract a number with a minus. Type the result at the end."
+    override val spanIntro = "Digits appear one by one. Remember them and type them in. The chain gets longer each time."
+    override val spanForward = "Same order"
+    override val spanBackward = "Reverse order"
+    override val spanBackwardHint = "Start from the last one"
+    override fun spanDigits(count: Int) = "$count digits"
+    override fun spanTypeDigits(count: Int) = "Type $count digits"
+    override val gridIntro = "Some cells light up for a moment. Remember them and tap them."
+    override fun gridTapCells(count: Int) = "Tap $count cells"
+    override fun gridCell(row: Int, column: Int, lit: Boolean) = "Row $row, column $column" + if (lit) ", lit" else ""
+    override val tricksIntro = "Learn each trick first, then practise it."
 }

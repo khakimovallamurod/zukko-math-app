@@ -1,4 +1,4 @@
-# 3-bosqich hisoboti: Yo‘l xaritasi
+# 3-bosqich hisoboti: Yo‘l xaritasi (tasdiqlangan)
 
 ## Nima o‘zgardi
 

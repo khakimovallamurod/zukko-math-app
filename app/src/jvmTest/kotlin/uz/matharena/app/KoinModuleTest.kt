@@ -28,6 +28,10 @@ import uz.matharena.games.sudoku.SudokuViewModel
 import uz.matharena.games.tangram.TangramViewModel
 import uz.matharena.app.home.HomeViewModel
 import uz.matharena.app.profile.ProfileViewModel
+import uz.matharena.core.skill.SkillRepository
+import uz.matharena.games.brain.AnzanViewModel
+import uz.matharena.games.brain.DigitSpanViewModel
+import uz.matharena.games.brain.GridMemoryViewModel
 
 /** Koin grafidagi barcha bog'liqliklar haqiqatda yaratila olishini tekshiradi. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -62,6 +66,11 @@ class KoinModuleTest {
         assertNotNull(koin.get<QuickMathViewModel> { parametersOf("g1.add20", 1, "r.g1.t1.game") })
         assertNotNull(koin.get<SeriesViewModel> { parametersOf("bridge", 2, "g2.add100", 10, "r.g2.t0.game") })
         assertNotNull(koin.get<SeriesViewModel> { parametersOf("test", 3, "g3.divide", 20, null) })
+        assertNotNull(koin.get<SkillRepository>())
+        assertNotNull(koin.get<AnzanViewModel> { parametersOf(3) })
+        assertNotNull(koin.get<DigitSpanViewModel> { parametersOf(3) })
+        assertNotNull(koin.get<GridMemoryViewModel> { parametersOf(3) })
+        assertNotNull(koin.get<SeriesViewModel> { parametersOf("practice", 3, "trick.x11", 8, null) })
         koin.close()
     }
 }

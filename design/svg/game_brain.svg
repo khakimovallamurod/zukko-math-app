@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Miya: aql mashqlari -->
+  <path d="M62 20 C46 12 28 20 26 36 C14 40 10 56 18 66 C10 76 16 94 30 96 C34 110 52 114 62 104 Z" fill="#FF8FB1"/>
+  <path d="M66 20 C82 12 100 20 102 36 C114 40 118 56 110 66 C118 76 112 94 98 96 C94 110 76 114 66 104 Z" fill="#FF8FB1"/>
+  <path d="M64 22 V104" fill="none" stroke="#D94F7F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M30 44 Q40 40 44 50 M24 68 Q36 62 44 72 M36 88 Q46 82 54 90 M48 30 Q56 34 54 44" fill="none" stroke="#D94F7F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M98 44 Q88 40 84 50 M104 68 Q92 62 84 72 M92 88 Q82 82 74 90 M80 30 Q72 34 74 44" fill="none" stroke="#D94F7F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M106 8 l3 7 7 1 -5.5 5 1.5 7 -6-3.5 -6 3.5 1.5-7 -5.5-5 7-1 Z" fill="#FFB020"/>
+</svg>

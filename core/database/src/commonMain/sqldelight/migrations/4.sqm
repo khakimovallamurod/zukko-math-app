@@ -1,0 +1,7 @@
+-- 4 → 5: aql mashqlari natijalari (kun bo'yicha eng yaxshi natija).
+CREATE TABLE SkillScore (
+    skill TEXT NOT NULL,
+    day INTEGER NOT NULL,
+    score INTEGER NOT NULL,
+    PRIMARY KEY (skill, day)
+);

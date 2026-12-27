@@ -60,3 +60,22 @@ data class StationRoute(val stationId: String)
 
 @Serializable
 data class LessonRoute(val stationId: String)
+
+@Serializable
+data object BrainRoute
+
+@Serializable
+data object AnzanRoute
+
+@Serializable
+data object DigitSpanRoute
+
+@Serializable
+data object GridMemoryRoute
+
+@Serializable
+data object TricksRoute
+
+/** Tez hisoblash usuli darsi (yo'l xaritasidan tashqari). */
+@Serializable
+data class TrickLessonRoute(val topicCode: String)

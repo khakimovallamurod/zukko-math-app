@@ -17,6 +17,12 @@ import uz.matharena.engine.generator.multiplication
 import uz.matharena.engine.generator.perimeter
 import uz.matharena.engine.generator.subtractWithin100
 import uz.matharena.engine.generator.subtractWithin20
+import uz.matharena.engine.generator.trickMakeTen
+import uz.matharena.engine.generator.trickRounding
+import uz.matharena.engine.generator.trickSquareFive
+import uz.matharena.engine.generator.trickTimesEleven
+import uz.matharena.engine.generator.trickTimesFive
+import uz.matharena.engine.generator.trickTimesNine
 import uz.matharena.engine.question.Question
 
 /** [grade] `null` — sinfga bog'lanmagan mantiq mavzusi (Ketma-ketlik, Tarozi). */
@@ -57,7 +63,22 @@ object TopicCatalog {
         Topic(TopicCodes.FRACTION_PIZZA, null, fractionPizza),
     )
 
-    fun byCode(code: String): Topic? = (all + logic + extra).firstOrNull { it.code == code }
+    /**
+     * Tez hisoblash usullari. [Topic.grade] — usul ochiladigan eng kichik sinf; undan yuqori sinflarga ham ochiq.
+     * Sinf mavzulariga ([forGrade]) kirmaydi, shuning uchun aralash o'yinlarga va "Kashfiyotchi" nishoniga ta'sir qilmaydi.
+     */
+    val tricks: List<Topic> = listOf(
+        Topic(TopicCodes.TRICK_MAKE_TEN, GradeLevel(1), trickMakeTen),
+        Topic(TopicCodes.TRICK_ROUNDING, GradeLevel(2), trickRounding),
+        Topic(TopicCodes.TRICK_TIMES_FIVE, GradeLevel(3), trickTimesFive),
+        Topic(TopicCodes.TRICK_TIMES_NINE, GradeLevel(3), trickTimesNine),
+        Topic(TopicCodes.TRICK_TIMES_ELEVEN, GradeLevel(3), trickTimesEleven),
+        Topic(TopicCodes.TRICK_SQUARE_FIVE, GradeLevel(4), trickSquareFive),
+    )
+
+    fun tricksFor(grade: GradeLevel): List<Topic> = tricks.filter { (it.grade?.value ?: 0) <= grade.value }
+
+    fun byCode(code: String): Topic? = (all + logic + extra + tricks).firstOrNull { it.code == code }
 
     /** Mantiq masalalari (Mantiq ustasi nishoni uchun): Ketma-ketlik, Tarozi, Sudoku, Tangram. */
     fun isLogic(code: String): Boolean =

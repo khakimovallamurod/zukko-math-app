@@ -199,6 +199,33 @@ interface Strings {
     val freePlay: String
     val nameRequired: String
     val allDoneToday: String
+    val brainTitle: String
+    val brainSubtitle: String
+    val brainStart: String
+    fun brainLevel(level: Int): String
+    fun brainRecord(value: String): String
+    val brainNoRecord: String
+    val brainWatch: String
+    val brainYourAnswer: String
+    val brainCheck: String
+    val brainNext: String
+    val brainWrong: String
+    val brainSolution: String
+    val brainNewRecord: String
+    fun brainResultLevel(level: Int): String
+    fun brainResultDigits(count: Int): String
+    val brainNoResult: String
+    val anzanIntro: String
+    val spanIntro: String
+    val spanForward: String
+    val spanBackward: String
+    val spanBackwardHint: String
+    fun spanDigits(count: Int): String
+    fun spanTypeDigits(count: Int): String
+    val gridIntro: String
+    fun gridTapCells(count: Int): String
+    fun gridCell(row: Int, column: Int, lit: Boolean): String
+    val tricksIntro: String
 }
 
 fun stringsFor(language: AppLanguage): Strings = when (language) {

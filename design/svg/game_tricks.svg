@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Chaqmoq va "x11": tez hisoblash -->
+  <rect x="10" y="18" width="108" height="92" rx="16" fill="#FFFFFF"/>
+  <path d="M30 18 L22 60 H40 L32 104 L62 52 H44 L54 18 Z" fill="#FFB020"/>
+  <path d="M70 46 L88 70 M88 46 L70 70" fill="none" stroke="#5B4BDB" stroke-width="6" stroke-linecap="round"/>
+  <path d="M94 50 L100 46 V72 M106 50 L112 46 V72" fill="none" stroke="#5B4BDB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 88 H112" fill="none" stroke="#22B573" stroke-width="6" stroke-linecap="round"/>
+</svg>

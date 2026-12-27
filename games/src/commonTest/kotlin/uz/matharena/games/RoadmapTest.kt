@@ -54,7 +54,7 @@ class RoadmapTest {
 
     @Test
     fun everyTopicHasLessonsInAllLanguages() {
-        for (topic in TopicCatalog.all) {
+        for (topic in TopicCatalog.all + TopicCatalog.tricks) {
             for (language in AppLanguage.entries) {
                 val cards = Lessons.forTopic(topic.code, language)
                 assertTrue(cards.size >= 3, "${topic.code}/$language")

@@ -37,6 +37,7 @@ import uz.matharena.designsystem.theme.MathArena
 import uz.matharena.games.common.AnswerGrid
 import uz.matharena.games.common.Encouragement
 import uz.matharena.games.common.ExitGameDialog
+import uz.matharena.games.common.GameBackHandler
 import uz.matharena.games.common.GameHeader
 import uz.matharena.games.common.GameResultContent
 import uz.matharena.games.common.MistakeReview
@@ -92,6 +93,7 @@ private fun PlayingContent(state: QuickMathState, onChoose: (Int) -> Unit, onExi
     val strings = MathArena.strings
     val question = state.question ?: return
     var confirmExit by remember { mutableStateOf(false) }
+    GameBackHandler(enabled = !confirmExit) { confirmExit = true }
 
     Box(Modifier.fillMaxSize()) {
         Column(
