@@ -60,13 +60,6 @@ fun SettingsScreen(profile: Profile, viewModel: SettingsViewModel, onBack: () ->
                 Option(strings.enabled, profile.reduceMotion) { viewModel.onIntent(SettingsIntent.ChangeReduceMotion(true)) }
                 Option(strings.disabled, !profile.reduceMotion) { viewModel.onIntent(SettingsIntent.ChangeReduceMotion(false)) }
             }
-            Section(strings.grade) {
-                GradeLevel.all.filter(TopicCatalog::hasContent).forEach { grade ->
-                    Option(strings.gradeLabel(grade.value), profile.grade == grade) {
-                        viewModel.onIntent(SettingsIntent.ChangeGrade(grade))
-                    }
-                }
-            }
         }
     }
 }

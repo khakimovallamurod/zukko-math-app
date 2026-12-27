@@ -9,10 +9,7 @@ data object SplashRoute
 data object LanguageRoute
 
 @Serializable
-data object OnboardingGradeRoute
-
-@Serializable
-data class NicknameRoute(val grade: Int)
+data object NicknameRoute
 
 @Serializable
 data object HomeRoute
@@ -52,8 +49,9 @@ data class SudokuRoute(val size: String? = null, val stageId: String? = null)
 @Serializable
 data class TangramRoute(val level: Int? = null, val stageId: String? = null)
 
+/** Yo'l xaritasi (alohida ekran). */
 @Serializable
-data object FreePlayRoute
+data object RoadmapRoute
 
 @Serializable
 data class StationRoute(val stationId: String)

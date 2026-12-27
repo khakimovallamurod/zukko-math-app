@@ -31,13 +31,12 @@ import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import uz.matharena.app.badges.BadgesScreen
-import uz.matharena.app.home.FreePlayScreen
-import uz.matharena.app.home.HomeHeader
+import uz.matharena.app.home.HomeScreen
 import uz.matharena.app.home.HomeViewModel
 import uz.matharena.app.navigation.AnzanRoute
 import uz.matharena.app.navigation.BrainRoute
 import uz.matharena.app.navigation.DigitSpanRoute
-import uz.matharena.app.navigation.FreePlayRoute
+import uz.matharena.app.navigation.RoadmapRoute
 import uz.matharena.app.navigation.GridMemoryRoute
 import uz.matharena.app.navigation.GrowthRoute
 import uz.matharena.app.navigation.IqRoute
@@ -58,12 +57,10 @@ import uz.matharena.app.navigation.TestSetupRoute
 import uz.matharena.app.navigation.HomeRoute
 import uz.matharena.app.navigation.LanguageRoute
 import uz.matharena.app.navigation.NicknameRoute
-import uz.matharena.app.navigation.OnboardingGradeRoute
 import uz.matharena.app.navigation.QuickMathRoute
 import uz.matharena.app.navigation.QuickMathTopicRoute
 import uz.matharena.app.navigation.SettingsRoute
 import uz.matharena.app.navigation.SplashRoute
-import uz.matharena.app.onboarding.GradeScreen
 import uz.matharena.app.onboarding.LanguageScreen
 import uz.matharena.app.onboarding.NicknameScreen
 import uz.matharena.app.root.AppIntent
@@ -99,6 +96,7 @@ import uz.matharena.games.roadmap.LessonScreen
 import uz.matharena.games.roadmap.LogicGame
 import uz.matharena.games.roadmap.Roadmap
 import uz.matharena.games.roadmap.RoadmapIntent
+import uz.matharena.games.roadmap.RoadmapHomeSection
 import uz.matharena.games.roadmap.RoadmapScreen
 import uz.matharena.games.roadmap.RoadmapViewModel
 import uz.matharena.games.roadmap.Station
@@ -167,73 +165,69 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
         composable<LanguageRoute> {
             LanguageScreen(onLanguageSelected = {
                 onIntent(AppIntent.OnboardingLanguageChosen(it))
-                navController.navigate(OnboardingGradeRoute)
+                navController.navigate(NicknameRoute)
             })
         }
-        composable<OnboardingGradeRoute> {
-            GradeScreen(
-                selected = null,
-                onGradeSelected = { navController.navigate(NicknameRoute(it.value)) },
-                onBack = { navController.popBackStack() },
-            )
-        }
-        composable<NicknameRoute> { entry ->
-            val route = entry.toRoute<NicknameRoute>()
+        composable<NicknameRoute> {
             NicknameScreen(
-                viewModel = koinViewModel { parametersOf(route.grade) },
+                viewModel = koinViewModel(),
                 language = language,
                 onProfileCreated = {
                     navController.navigate(HomeRoute) { popUpTo<LanguageRoute> { inclusive = true } }
                 },
-                onBack = { navController.popBackStack() },
+                onBack = { navController.back() },
             )
         }
         composable<HomeRoute> {
             WithProfile(appState, retry) { profile ->
-                val homeViewModel = koinViewModel<HomeViewModel>()
-                RoadmapScreen(
-                    grade = profile.grade,
-                    viewModel = koinViewModel { parametersOf(profile.grade.value) },
-                    header = {
-                        HomeHeader(
-                            profile = profile,
-                            viewModel = homeViewModel,
-                            onProfile = { navController.navigate(ProfileRoute) },
-                            onSettings = { navController.navigate(SettingsRoute) },
-                        )
-                    },
-                    onStation = { station -> navController.navigate(routeForStation(station)) },
-                    onFreePlay = { navController.navigate(FreePlayRoute) },
-                    brainSection = {
+                HomeScreen(
+                    profile = profile,
+                    viewModel = koinViewModel(),
+                    onProfile = { navController.navigate(ProfileRoute) },
+                    onSettings = { navController.navigate(SettingsRoute) },
+                    onGame = { gameId -> navController.navigate(routeForGame(gameId)) },
+                    brain = {
                         BrainHomeSection(
                             viewModel = koinViewModel(),
                             onOpen = { gameId -> navController.navigate(routeForGame(gameId)) },
                         )
                     },
+                    roadmap = {
+                        RoadmapHomeSection(
+                            grade = profile.grade,
+                            viewModel = koinViewModel { parametersOf(profile.grade.value) },
+                            onStation = { station -> navController.navigate(routeForStation(station)) },
+                            onOpenMap = { navController.navigate(RoadmapRoute) },
+                        )
+                    },
                 )
             }
         }
-        composable<FreePlayRoute> {
-            FreePlayScreen(
-                onGame = { gameId -> navController.navigate(routeForGame(gameId)) },
-                onBack = { navController.popBackStack() },
-            )
+        composable<RoadmapRoute> {
+            WithProfile(appState, retry) { profile ->
+                RoadmapScreen(
+                    grade = profile.grade,
+                    viewModel = koinViewModel { parametersOf(profile.grade.value) },
+                    onStation = { station -> navController.navigate(routeForStation(station)) },
+                    onBack = { navController.back() },
+                )
+            }
         }
         composable<BrainRoute> {
             BrainScreen(
                 viewModel = koinViewModel(),
                 onOpen = { gameId -> navController.navigate(routeForGame(gameId)) },
-                onBack = { navController.popBackStack() },
+                onBack = { navController.back() },
             )
         }
         composable<AnzanRoute> {
             WithProfile(appState, retry) { profile ->
-                AnzanScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.popBackStack() })
+                AnzanScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.back() })
             }
         }
         composable<DigitSpanRoute> {
             WithProfile(appState, retry) { profile ->
-                DigitSpanScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.popBackStack() })
+                DigitSpanScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.back() })
             }
         }
         composable<GridMemoryRoute> { entry ->
@@ -241,18 +235,18 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
             WithProfile(appState, retry) { profile ->
                 GridMemoryScreen(
                     viewModel = koinViewModel { parametersOf(profile.grade.value, route.stageId) },
-                    onExit = { navController.popBackStack() },
+                    onExit = { navController.back() },
                 )
             }
         }
         composable<SchulteRoute> {
             WithProfile(appState, retry) { profile ->
-                SchulteScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.popBackStack() })
+                SchulteScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.back() })
             }
         }
         composable<StroopRoute> {
             WithProfile(appState, retry) { profile ->
-                StroopScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.popBackStack() })
+                StroopScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.back() })
             }
         }
         composable<IqRoute> { entry ->
@@ -260,16 +254,17 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
             WithProfile(appState, retry) { profile ->
                 IqScreen(
                     viewModel = koinViewModel { parametersOf(profile.grade.value, route.count, route.stageId) },
-                    onExit = { navController.popBackStack() },
+                    onExit = { navController.back() },
                 )
             }
         }
         composable<GrowthRoute> {
-            GrowthScreen(viewModel = koinViewModel(), onBack = { navController.popBackStack() })
+            GrowthScreen(viewModel = koinViewModel(), onBack = { navController.back() })
         }
         composable<WorkoutRoute> { entry ->
             val route = entry.toRoute<WorkoutRoute>()
-            val toHub: () -> Unit = { navController.popBackStack<BrainRoute>(inclusive = false) }
+            // Mashq bosh ekrandan ham, "Aql mashqlari"dan ham ochiladi: qayerdan kelgan bo'lsa, o'sha yerga qaytadi.
+            val toHub: () -> Unit = { navController.popBackStack<WorkoutRoute>(inclusive = true) }
             val next: () -> Unit = {
                 navController.navigate(WorkoutRoute(route.step + 1)) { popUpTo<WorkoutRoute> { inclusive = true } }
             }
@@ -297,7 +292,7 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                     onPractice = { code ->
                         navController.navigate(SeriesRoute(GameIds.PRACTICE, code, SeriesKind.PRACTICE.defaultQuestionCount))
                     },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.back() },
                 )
             }
         }
@@ -310,7 +305,7 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                         popUpTo<TrickLessonRoute> { inclusive = true }
                     }
                 },
-                onBack = { navController.popBackStack() },
+                onBack = { navController.back() },
             )
         }
         composable<StationRoute> { entry ->
@@ -318,7 +313,7 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
             val station = Roadmap.station(route.stationId) as? Station.Topic
             WithProfile(appState, retry) { profile ->
                 if (station == null) {
-                    ErrorView(onRetry = { navController.popBackStack() })
+                    ErrorView(onRetry = { navController.back() })
                 } else {
                     StationScreen(
                         station = station,
@@ -338,7 +333,7 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                                 },
                             )
                         },
-                        onBack = { navController.popBackStack() },
+                        onBack = { navController.back() },
                     )
                 }
             }
@@ -352,9 +347,9 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                     topicCode = station?.topicCode.orEmpty(),
                     onDone = {
                         roadmapViewModel.onIntent(RoadmapIntent.CompleteLesson(route.stationId))
-                        navController.popBackStack()
+                        navController.back()
                     },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.back() },
                 )
             }
         }
@@ -364,21 +359,21 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                     profile = profile,
                     viewModel = koinViewModel(),
                     onBadges = { navController.navigate(BadgesRoute) },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.back() },
                 )
             }
         }
         composable<BadgesRoute> {
             val repository = koinInject<PracticeRepository>()
             val progress = remember(repository) { repository.observeProgress() }
-            BadgesScreen(progress, onBack = { navController.popBackStack() })
+            BadgesScreen(progress, onBack = { navController.back() })
         }
         composable<TestSetupRoute> {
             WithProfile(appState, retry) { profile ->
                 TestSetupScreen(
                     grade = profile.grade,
                     onStart = { topic, count -> navController.navigate(SeriesRoute(GameIds.TEST, topic, count)) },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.back() },
                 )
             }
         }
@@ -387,7 +382,7 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
             WithProfile(appState, retry) { profile ->
                 SudokuScreen(
                     viewModel = koinViewModel { parametersOf(profile.grade.value, route.size, route.stageId) },
-                    onExit = { navController.popBackStack() },
+                    onExit = { navController.back() },
                 )
             }
         }
@@ -396,7 +391,7 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
             WithProfile(appState, retry) { profile ->
                 TangramScreen(
                     viewModel = koinViewModel { parametersOf(profile.grade.value, route.level, route.stageId) },
-                    onExit = { navController.popBackStack() },
+                    onExit = { navController.back() },
                 )
             }
         }
@@ -407,7 +402,7 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                     viewModel = koinViewModel {
                         parametersOf(route.gameId, profile.grade.value, route.topicCode, route.questionCount, route.stageId)
                     },
-                    onExit = { navController.popBackStack() },
+                    onExit = { navController.back() },
                 )
             }
         }
@@ -416,7 +411,7 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                 QuickMathTopicScreen(
                     grade = profile.grade,
                     onTopicSelected = { navController.navigate(QuickMathRoute(it)) },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.back() },
                 )
             }
         }
@@ -425,13 +420,13 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
             WithProfile(appState, retry) { profile ->
                 QuickMathScreen(
                     viewModel = koinViewModel { parametersOf(route.topicCode, profile.grade.value, route.stageId) },
-                    onExit = { navController.popBackStack() },
+                    onExit = { navController.back() },
                 )
             }
         }
         composable<SettingsRoute> {
             WithProfile(appState, retry) { profile ->
-                SettingsScreen(profile, viewModel = koinViewModel(), onBack = { navController.popBackStack() })
+                SettingsScreen(profile, viewModel = koinViewModel(), onBack = { navController.back() })
             }
         }
     }
@@ -499,4 +494,12 @@ private fun WithProfile(appState: AppState, onRetry: () -> Unit, content: @Compo
         AppState.LoadFailed -> ErrorView(onRetry)
         else -> LoadingView()
     }
+}
+
+/**
+ * Orqaga qaytish. Ekranlar o'tishi paytida tugma ikki marta bosilsa bosh sahifa ham yopilib, oq ekran qolmasligi uchun
+ * oldingi sahifa bo'lmasa hech narsa qilinmaydi.
+ */
+private fun NavHostController.back() {
+    if (previousBackStackEntry != null) popBackStack()
 }

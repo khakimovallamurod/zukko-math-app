@@ -385,4 +385,8 @@ internal object RussianStrings : Strings {
     override val growthLast30 = "Последние 30 дней"
     override val growthLowerBetter = "Меньше время — лучше"
     override fun growthLatest(value: String) = "Последний: $value"
+    override fun stationsDone(done: Int, total: Int) = "Станции: $done / $total"
+    override val openMap = "Открыть карту"
+    override val seeAll = "Все →"
+    override val gamesTitle = "Игры"
 }

@@ -58,7 +58,7 @@ val appModule = module {
     factory { BrainSaver(get(), get(), get()) }
 
     viewModel { AppViewModel(get()) }
-    viewModel { params -> NicknameViewModel(grade = GradeLevel(params.get<Int>()), profileRepository = get()) }
+    viewModel { NicknameViewModel(profileRepository = get()) }
     viewModel { SettingsViewModel(get()) }
     viewModel { params ->
         QuickMathViewModel(

@@ -1,5 +1,7 @@
 package uz.matharena.core.profile
 
+import uz.matharena.core.model.GradeLevel
+
 /**
  * Bolaning ismi, familiyasi va yoshi. **Faqat shu telefonda saqlanadi**, serverga yuborilmaydi,
  * reyting va boshqa o'quvchilarga ko'rsatilmaydi (2026-12-27 qarori, docs/00-reja.md 9-bo'lim).
@@ -10,6 +12,25 @@ data class PersonalInfo(
     val lastName: String = "",
     val age: Int? = null,
 ) {
+    /**
+     * Sinf so'ralmaydi (2026-12-27 qarori). Savollar qiyinligi va yo'l xaritasining boshlang'ich olami yoshdan
+     * taxminan olinadi: yosh berilmagan yoki 7 yoshgacha — 1, 8 — 2, 9 — 3, 10 va undan katta — 4 (savollari bor eng yuqori sinf).
+     */
+    fun levelGrade(): GradeLevel {
+        val years = age ?: return GradeLevel(1)
+        return GradeLevel(
+            when {
+                years <= 7 -> 1
+                years == 8 -> 2
+                years == 9 -> 3
+                else -> 4
+            },
+        )
+    }
+
+    /** Saqlashga tayyor ko'rinish: ism va familiya chetdagi bo'shliqlarsiz. */
+    fun normalized(): PersonalInfo = copy(firstName = cleanName(firstName), lastName = cleanName(lastName))
+
     val fullName: String get() = listOf(firstName, lastName).filter { it.isNotBlank() }.joinToString(" ")
 
     companion object {
@@ -21,8 +42,17 @@ data class PersonalInfo(
         /** Lotin, kirill harflari, o'zbekcha tutuq belgilari, defis va bo'shliq. */
         private val namePattern = Regex("^[\\p{L}‘’ʻʼ'\\- ]*$")
 
-        fun isValidName(name: String): Boolean =
-            name.length <= MAX_NAME_LENGTH && namePattern.matches(name) && name.trim().length == name.length
+        /**
+         * Telefon klaviaturasi so'zdan keyin o'zi bo'shliq qo'yadi, shuning uchun chetdagi bo'shliqlar xato hisoblanmaydi
+         * (saqlashda [normalized] ularni olib tashlaydi).
+         */
+        fun isValidName(name: String): Boolean {
+            val clean = cleanName(name)
+            return clean.length <= MAX_NAME_LENGTH && namePattern.matches(clean)
+        }
+
+        /** Chetdagi bo'shliqlarni olib tashlaydi, ichidagi bir nechta bo'shliqni bittaga qisqartiradi. */
+        fun cleanName(name: String): String = name.trim().replace(Regex("\\s+"), " ")
 
         fun isValidAge(age: Int?): Boolean = age != null && age in ages
     }

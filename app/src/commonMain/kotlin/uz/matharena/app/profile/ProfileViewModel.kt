@@ -74,7 +74,8 @@ class ProfileViewModel(
         if (!personal.isValid) return
         viewModelScope.launch {
             try {
-                profileRepository.updatePersonalInfo(personal)
+                profileRepository.updatePersonalInfo(personal.normalized())
+                profileRepository.updateGrade(personal.levelGrade())
                 setState { copy(editing = null) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e

@@ -69,7 +69,7 @@ class AppViewModelTest {
         app.onIntent(AppIntent.OnboardingLanguageChosen(AppLanguage.RUSSIAN))
         assertEquals(AppState.NeedsOnboarding(AppLanguage.RUSSIAN), app.state.value)
 
-        val nickname = NicknameViewModel(GradeLevel(2), profiles)
+        val nickname = NicknameViewModel(profiles)
         nickname.onIntent(NicknameIntent.Change("Lochin7"))
         nickname.onIntent(NicknameIntent.SelectAvatar(5))
         nickname.onIntent(NicknameIntent.Submit(AppLanguage.RUSSIAN))
@@ -83,7 +83,7 @@ class AppViewModelTest {
         val ready = assertIs<AppState.Ready>(app.state.value)
         assertEquals("Lochin7", ready.profile.nickname)
         assertEquals(AppLanguage.RUSSIAN, ready.profile.language)
-        assertEquals(GradeLevel(2), ready.profile.grade)
+        assertEquals(GradeLevel(2), ready.profile.grade, "8 yosh — 2-sinf savollari")
         assertEquals(5, ready.profile.avatarId)
         assertEquals(PersonalInfo("Ali", "Valiyev", 8), ready.profile.personal)
         assertEquals(listOf<NicknameEffect>(NicknameEffect.ProfileCreated), effects)
@@ -93,7 +93,7 @@ class AppViewModelTest {
     @Test
     fun invalidNicknameIsNotSubmitted() = runTest(dispatcher) {
         val profiles = FakeProfiles()
-        val nickname = NicknameViewModel(GradeLevel(1), profiles)
+        val nickname = NicknameViewModel(profiles)
         nickname.onIntent(NicknameIntent.Change("Ali Valiyev"))
         nickname.onIntent(NicknameIntent.ChangePersonal(PersonalInfo(age = 7)))
         assertEquals(false, nickname.state.value.isValid)

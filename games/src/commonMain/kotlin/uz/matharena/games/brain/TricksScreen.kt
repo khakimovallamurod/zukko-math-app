@@ -25,7 +25,7 @@ import uz.matharena.engine.generator.TopicCodes
 import uz.matharena.engine.topic.TopicCatalog
 import uz.matharena.rewards.GameIds
 
-/** Tez hisoblash usullari: sinfga ochiq usullar, har birida "Bilib ol" va "Mashq". */
+/** Tez hisoblash usullari: barchasi ochiq (sinf so'ralmaydi), har birida "Bilib ol" va "Mashq". */
 @Composable
 fun TricksScreen(grade: GradeLevel, onLearn: (topicCode: String) -> Unit, onPractice: (topicCode: String) -> Unit, onBack: () -> Unit) {
     val strings = MathArena.strings
@@ -36,7 +36,7 @@ fun TricksScreen(grade: GradeLevel, onLearn: (topicCode: String) -> Unit, onPrac
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(strings.tricksIntro, style = MaterialTheme.typography.titleMedium)
-            TopicCatalog.tricksFor(grade).forEach { topic ->
+            TopicCatalog.tricks.forEach { topic ->
                 Card(
                     shape = MaterialTheme.shapes.large,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),

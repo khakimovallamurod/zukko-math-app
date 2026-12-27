@@ -364,4 +364,8 @@ internal object UzbekStrings : Strings {
     override val growthLast30 = "Oxirgi 30 kun"
     override val growthLowerBetter = "Kamroq vaqt — yaxshiroq"
     override fun growthLatest(value: String) = "Oxirgisi: $value"
+    override fun stationsDone(done: Int, total: Int) = "Bekatlar: $done / $total"
+    override val openMap = "Xaritani ochish"
+    override val seeAll = "Hammasi →"
+    override val gamesTitle = "O‘yinlar"
 }

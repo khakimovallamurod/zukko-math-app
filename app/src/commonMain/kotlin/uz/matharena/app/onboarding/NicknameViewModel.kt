@@ -4,7 +4,6 @@ import androidx.lifecycle.viewModelScope
 import kotlin.random.Random
 import kotlinx.coroutines.launch
 import uz.matharena.core.model.AppLanguage
-import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.mvi.MviViewModel
 import uz.matharena.core.profile.Nickname
 import uz.matharena.core.profile.PersonalInfo
@@ -36,7 +35,6 @@ sealed interface NicknameEffect {
 }
 
 class NicknameViewModel(
-    private val grade: GradeLevel,
     private val profileRepository: ProfileRepository,
     private val random: Random = Random.Default,
 ) : MviViewModel<NicknameState, NicknameIntent, NicknameEffect>(NicknameState(Nickname.generate(random))) {
@@ -61,9 +59,9 @@ class NicknameViewModel(
                 profileRepository.createProfile(
                     current.nickname,
                     avatarId = current.avatarId,
-                    grade = grade,
+                    grade = current.personal.levelGrade(),
                     language = language,
-                    personal = current.personal,
+                    personal = current.personal.normalized(),
                 )
                 sendEffect(NicknameEffect.ProfileCreated)
             } catch (e: Exception) {

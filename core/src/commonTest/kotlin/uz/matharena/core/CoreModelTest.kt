@@ -65,7 +65,16 @@ class PersonalInfoTest {
         kotlin.test.assertTrue(uz.matharena.core.profile.PersonalInfo("Ali", "", null).isValid, "yosh ixtiyoriy")
         kotlin.test.assertFalse(uz.matharena.core.profile.PersonalInfo("Ali", "", 4).isValid)
         kotlin.test.assertFalse(uz.matharena.core.profile.PersonalInfo("Ali7", "", 9).isValid)
-        kotlin.test.assertFalse(uz.matharena.core.profile.PersonalInfo(" Ali", "", 9).isValid)
+        kotlin.test.assertTrue(uz.matharena.core.profile.PersonalInfo("Xakimov ", "Allamurod ", 12).isValid, "klaviatura qo'ygan bo'shliq")
+        kotlin.test.assertEquals(
+            uz.matharena.core.profile.PersonalInfo("Ali", "Valiyev", 9),
+            uz.matharena.core.profile.PersonalInfo(" Ali ", "Valiyev  ", 9).normalized(),
+        )
+        kotlin.test.assertFalse(uz.matharena.core.profile.PersonalInfo("   ", "", 9).isValid, "faqat bo'shliq — ism yo'q")
+        kotlin.test.assertEquals(1, uz.matharena.core.profile.PersonalInfo("Ali").levelGrade().value)
+        kotlin.test.assertEquals(1, uz.matharena.core.profile.PersonalInfo("Ali", age = 6).levelGrade().value)
+        kotlin.test.assertEquals(2, uz.matharena.core.profile.PersonalInfo("Ali", age = 8).levelGrade().value)
+        kotlin.test.assertEquals(4, uz.matharena.core.profile.PersonalInfo("Ali", age = 15).levelGrade().value)
         kotlin.test.assertFalse(uz.matharena.core.profile.PersonalInfo("a".repeat(31), "", 9).isValid)
         kotlin.test.assertEquals("Ali Valiyev", uz.matharena.core.profile.PersonalInfo("Ali", "Valiyev", 9).fullName)
         kotlin.test.assertEquals("", uz.matharena.core.profile.PersonalInfo().fullName)

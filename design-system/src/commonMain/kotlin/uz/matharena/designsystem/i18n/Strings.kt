@@ -253,6 +253,10 @@ interface Strings {
     val growthLast30: String
     val growthLowerBetter: String
     fun growthLatest(value: String): String
+    fun stationsDone(done: Int, total: Int): String
+    val openMap: String
+    val seeAll: String
+    val gamesTitle: String
 }
 
 fun stringsFor(language: AppLanguage): Strings = when (language) {

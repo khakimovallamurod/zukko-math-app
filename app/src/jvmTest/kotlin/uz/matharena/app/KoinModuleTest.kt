@@ -59,7 +59,7 @@ class KoinModuleTest {
         assertNotNull(koin.get<PracticeRepository>())
         assertNotNull(koin.get<AppViewModel>())
         assertNotNull(koin.get<SettingsViewModel>())
-        assertNotNull(koin.get<NicknameViewModel> { parametersOf(1) })
+        assertNotNull(koin.get<NicknameViewModel>())
         assertNotNull(koin.get<QuickMathViewModel> { parametersOf("g1.add20", 1, null) })
         assertNotNull(koin.get<HomeViewModel>())
         assertNotNull(koin.get<ProfileViewModel>())

@@ -3,7 +3,6 @@ package uz.matharena.app.settings
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 import uz.matharena.core.model.AppLanguage
-import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.model.ThemeMode
 import uz.matharena.core.mvi.MviViewModel
 import uz.matharena.core.profile.ProfileRepository
@@ -11,7 +10,6 @@ import uz.matharena.core.profile.ProfileRepository
 sealed interface SettingsIntent {
     data class ChangeLanguage(val language: AppLanguage) : SettingsIntent
     data class ChangeTheme(val mode: ThemeMode) : SettingsIntent
-    data class ChangeGrade(val grade: GradeLevel) : SettingsIntent
     data class ChangeVoice(val enabled: Boolean) : SettingsIntent
     data class ChangeReduceMotion(val enabled: Boolean) : SettingsIntent
 }
@@ -25,7 +23,6 @@ class SettingsViewModel(private val profileRepository: ProfileRepository) :
             when (intent) {
                 is SettingsIntent.ChangeLanguage -> profileRepository.updateLanguage(intent.language)
                 is SettingsIntent.ChangeTheme -> profileRepository.updateThemeMode(intent.mode)
-                is SettingsIntent.ChangeGrade -> profileRepository.updateGrade(intent.grade)
                 is SettingsIntent.ChangeVoice -> profileRepository.updateVoiceEnabled(intent.enabled)
                 is SettingsIntent.ChangeReduceMotion -> profileRepository.updateReduceMotion(intent.enabled)
             }

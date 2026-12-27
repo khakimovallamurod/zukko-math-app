@@ -368,4 +368,8 @@ internal object EnglishStrings : Strings {
     override val growthLast30 = "Last 30 days"
     override val growthLowerBetter = "Less time is better"
     override fun growthLatest(value: String) = "Latest: $value"
+    override fun stationsDone(done: Int, total: Int) = "Stations: $done / $total"
+    override val openMap = "Open the map"
+    override val seeAll = "See all →"
+    override val gamesTitle = "Games"
 }
