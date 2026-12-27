@@ -83,6 +83,7 @@ import uz.matharena.designsystem.components.SpeechSettings
 import uz.matharena.designsystem.theme.MathArena
 import uz.matharena.designsystem.theme.MathArenaTheme
 import uz.matharena.games.brain.AnzanScreen
+import uz.matharena.games.brain.BrainHomeSection
 import uz.matharena.games.brain.BrainScreen
 import uz.matharena.games.brain.DigitSpanScreen
 import uz.matharena.games.brain.GridMemoryScreen
@@ -203,7 +204,12 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                     },
                     onStation = { station -> navController.navigate(routeForStation(station)) },
                     onFreePlay = { navController.navigate(FreePlayRoute) },
-                    onBrain = { navController.navigate(BrainRoute) },
+                    brainSection = {
+                        BrainHomeSection(
+                            viewModel = koinViewModel(),
+                            onOpen = { gameId -> navController.navigate(routeForGame(gameId)) },
+                        )
+                    },
                 )
             }
         }

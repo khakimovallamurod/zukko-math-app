@@ -1,4 +1,4 @@
-# 4-bosqich rejasi: Aql mashqlari (tasdiq kutilmoqda)
+# 4-bosqich rejasi: Aql mashqlari (bajarildi)
 
 Buyurtmachi qarori (2026-12-27): do‘kon va boyqush do‘st **qilinmaydi**. Ilovaning maqsadi bolaning aqliy hisobi, xotirasi, diqqati va mantiqini kuchaytirish.
 

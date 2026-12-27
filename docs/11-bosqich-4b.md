@@ -1,6 +1,6 @@
 # 4b-bosqich hisoboti: Diqqat, mantiq, kunlik miya mashqi
 
-Holat: **tasdiq kutilmoqda**. CI: 103 test (hammasi o‘tdi), debug APK yig‘ildi (run 52145460565).
+Holat: **tasdiqlandi**. CI: 103 test (hammasi o‘tdi), debug APK yig‘ildi (run 52145460565).
 
 ## Nima qo‘shildi
 

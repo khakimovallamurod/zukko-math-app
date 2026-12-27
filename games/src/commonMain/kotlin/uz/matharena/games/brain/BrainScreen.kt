@@ -57,7 +57,7 @@ fun BrainScreen(viewModel: BrainHubViewModel, onOpen: (gameId: String) -> Unit, 
 }
 
 @Composable
-private fun WorkoutCard(state: BrainHubState, onClick: () -> Unit) {
+internal fun WorkoutCard(state: BrainHubState, onClick: () -> Unit) {
     val strings = MathArena.strings
     Card(
         onClick = onClick,
@@ -83,7 +83,7 @@ private fun WorkoutCard(state: BrainHubState, onClick: () -> Unit) {
     }
 }
 
-private fun recordText(strings: Strings, gameId: String, best: Map<String, Int>): String {
+internal fun recordText(strings: Strings, gameId: String, best: Map<String, Int>): String {
     val value = when (gameId) {
         GameIds.ANZAN -> best[Skills.ANZAN]?.let(strings::brainLevel)
         GameIds.GRID_MEMORY -> best[Skills.GRID]?.let(strings::brainLevel)
