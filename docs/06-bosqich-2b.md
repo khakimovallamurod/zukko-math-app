@@ -1,5 +1,7 @@
 # 2b-bosqich hisoboti
 
+Holat: **tasdiqlandi** (2026-12-27). CI: 73 test, debug APK.
+
 | Qism | Tafsilot |
 | --- | --- |
 | Mini-sudoku | 4×4, 6×6, 9×9; har boshqotirmaning yechimi yagona (generator tekshiradi); ziddiyat qizil rang **va** tagiga chiziq bilan; taymer |

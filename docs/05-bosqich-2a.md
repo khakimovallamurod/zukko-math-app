@@ -1,5 +1,7 @@
 # 2a-bosqich hisoboti
 
+Holat: **tasdiqlandi** (2026-12-27).
+
 CI: 54 test o‘tdi, debug APK yig‘ildi.
 
 ## Nima qilindi
