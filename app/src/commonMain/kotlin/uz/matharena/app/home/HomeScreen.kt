@@ -44,7 +44,10 @@ private val freePlayGames = listOf(
     GameIds.SEQUENCE, GameIds.BALANCE,
     GameIds.PIZZA, GameIds.SUDOKU,
     GameIds.TANGRAM, GameIds.BOSS,
-    GameIds.TEST,
+    GameIds.TEST, GameIds.ANZAN,
+    GameIds.DIGIT_SPAN, GameIds.GRID_MEMORY,
+    GameIds.SCHULTE, GameIds.STROOP,
+    GameIds.IQ,
 )
 
 /** Yo'l xaritasi tepasi: avatar va ism (profilga), streak, tangalar, sozlamalar, daraja, kunlik topshiriq. */

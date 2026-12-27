@@ -71,7 +71,24 @@ data object AnzanRoute
 data object DigitSpanRoute
 
 @Serializable
-data object GridMemoryRoute
+data class GridMemoryRoute(val stageId: String? = null)
+
+@Serializable
+data object SchulteRoute
+
+@Serializable
+data object StroopRoute
+
+/** [count] — masalalar soni; yo'l xaritasidan ochilsa [stageId] bilan. */
+@Serializable
+data class IqRoute(val count: Int = 8, val stageId: String? = null)
+
+@Serializable
+data object GrowthRoute
+
+/** Kunlik miya mashqi: 1–4 — mashqlar, 5 — yakun. */
+@Serializable
+data class WorkoutRoute(val step: Int = 1)
 
 @Serializable
 data object TricksRoute

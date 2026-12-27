@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_workout.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M24,22 h80 a14,14 0 0,1 14,14 v68 a14,14 0 0,1 -14,14 h-80 a14,14 0 0,1 -14,-14 v-68 a14,14 0 0,1 14,-14 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M22,22 h84 a12,12 0 0,1 12,12 v0 a12,12 0 0,1 -12,12 h-84 a12,12 0 0,1 -12,-12 v0 a12,12 0 0,1 12,-12 Z"
+        android:fillColor="#FF6B6B" />
+    <path
+        android:pathData="M10,34 h108 v12 h-108 Z"
+        android:fillColor="#FF6B6B" />
+    <path
+        android:pathData="M35,12 h0 a5,5 0 0,1 5,5 v12 a5,5 0 0,1 -5,5 h0 a5,5 0 0,1 -5,-5 v-12 a5,5 0 0,1 5,-5 Z"
+        android:fillColor="#2E2580" />
+    <path
+        android:pathData="M93,12 h0 a5,5 0 0,1 5,5 v12 a5,5 0 0,1 -5,5 h0 a5,5 0 0,1 -5,-5 v-12 a5,5 0 0,1 5,-5 Z"
+        android:fillColor="#2E2580" />
+    <path
+        android:pathData="M62 56 C52 50 40 56 40 66 C32 70 32 82 40 86 C40 98 52 104 62 98 Z"
+        android:fillColor="#FF8FB1" />
+    <path
+        android:pathData="M66 56 C76 50 88 56 88 66 C96 70 96 82 88 86 C88 98 76 104 66 98 Z"
+        android:fillColor="#FF8FB1" />
+    <path
+        android:pathData="M64 58 V98"
+        android:strokeColor="#D94F7F"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M46 72 Q52 68 56 74 M80 72 Q76 68 72 74"
+        android:strokeColor="#D94F7F"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+</vector>

@@ -80,9 +80,9 @@ object TopicCatalog {
 
     fun byCode(code: String): Topic? = (all + logic + extra + tricks).firstOrNull { it.code == code }
 
-    /** Mantiq masalalari (Mantiq ustasi nishoni uchun): Ketma-ketlik, Tarozi, Sudoku, Tangram. */
+    /** Mantiq masalalari (Mantiq ustasi nishoni uchun): Ketma-ketlik, Tarozi, Sudoku, Tangram, IQ masalalari. */
     fun isLogic(code: String): Boolean =
-        logic.any { it.code == code } || code == TopicCodes.SUDOKU || code == TopicCodes.TANGRAM
+        logic.any { it.code == code } || code == TopicCodes.SUDOKU || code == TopicCodes.TANGRAM || code == TopicCodes.LOGIC_IQ
 
     fun hasContent(grade: GradeLevel): Boolean = all.any { it.grade == grade }
 }

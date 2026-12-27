@@ -57,6 +57,7 @@ class AppViewModelTest {
         override suspend fun updateThemeMode(mode: ThemeMode) = profile.update { it?.copy(themeMode = mode) }
         override suspend fun updateAvatar(avatarId: Int) = profile.update { it?.copy(avatarId = avatarId) }
         override suspend fun updateVoiceEnabled(enabled: Boolean) = profile.update { it?.copy(voiceEnabled = enabled) }
+        override suspend fun updateReduceMotion(enabled: Boolean) = profile.update { it?.copy(reduceMotion = enabled) }
     }
 
     @Test

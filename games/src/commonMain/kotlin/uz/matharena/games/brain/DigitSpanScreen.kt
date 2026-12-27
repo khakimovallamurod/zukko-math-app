@@ -22,13 +22,13 @@ import uz.matharena.designsystem.theme.MathArena
 import uz.matharena.engine.game.GameId
 
 @Composable
-fun DigitSpanScreen(viewModel: DigitSpanViewModel, onExit: () -> Unit) {
+fun DigitSpanScreen(viewModel: DigitSpanViewModel, onExit: () -> Unit, workout: WorkoutStep? = null) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val strings = MathArena.strings
     val playing = state.phase in setOf(BrainPhase.SHOWING, BrainPhase.INPUT, BrainPhase.FEEDBACK)
     val requestExit = rememberExitGuard(playing, onExit)
     Column(Modifier.fillMaxSize()) {
-        BackTopBar(strings.gameTitle(GameId.DIGIT_SPAN.key), onBack = requestExit)
+        BackTopBar(brainTitle(GameId.DIGIT_SPAN.key, workout), onBack = requestExit)
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(MathArena.dimensions.screenPadding),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -85,6 +85,7 @@ fun DigitSpanScreen(viewModel: DigitSpanViewModel, onExit: () -> Unit) {
                     saveStatus = state.saveStatus,
                     onAgain = { viewModel.onIntent(DigitSpanIntent.Again) },
                     onHome = onExit,
+                    workout = workout,
                 )
             }
         }

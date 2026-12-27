@@ -22,6 +22,12 @@ import uz.matharena.core.time.SystemAppClock
 import uz.matharena.core.time.SystemMonotonicClock
 import uz.matharena.engine.puzzle.SudokuSize
 import uz.matharena.games.brain.AnzanViewModel
+import uz.matharena.games.brain.BrainHubViewModel
+import uz.matharena.games.brain.GrowthViewModel
+import uz.matharena.games.brain.IqViewModel
+import uz.matharena.games.brain.SchulteViewModel
+import uz.matharena.games.brain.StroopViewModel
+import uz.matharena.games.brain.WorkoutDoneViewModel
 import uz.matharena.games.brain.BrainSaver
 import uz.matharena.games.brain.DigitSpanViewModel
 import uz.matharena.games.brain.GridMemoryViewModel
@@ -114,12 +120,48 @@ val appModule = module {
         )
     }
     viewModel { params ->
-        AnzanViewModel(GradeLevel(params.get<Int>(0)), saver = get(), skillRepository = get(), appClock = get(), monotonicClock = get())
+        AnzanViewModel(
+            GradeLevel(params.get<Int>(0)),
+            saver = get(),
+            skillRepository = get(),
+            appClock = get(),
+            monotonicClock = get(),
+            rounds = params.values.getOrNull(1) as Int? ?: AnzanViewModel.ROUNDS,
+        )
     }
     viewModel { params ->
         DigitSpanViewModel(GradeLevel(params.get<Int>(0)), saver = get(), skillRepository = get(), appClock = get(), monotonicClock = get())
     }
     viewModel { params ->
-        GridMemoryViewModel(GradeLevel(params.get<Int>(0)), saver = get(), skillRepository = get(), appClock = get(), monotonicClock = get())
+        GridMemoryViewModel(
+            GradeLevel(params.get<Int>(0)),
+            saver = get(),
+            skillRepository = get(),
+            appClock = get(),
+            monotonicClock = get(),
+            stageRepository = get(),
+            stageId = params.values.getOrNull(1) as String?,
+        )
     }
+    viewModel { params ->
+        SchulteViewModel(GradeLevel(params.get<Int>(0)), saver = get(), skillRepository = get(), appClock = get(), monotonicClock = get())
+    }
+    viewModel { params ->
+        StroopViewModel(GradeLevel(params.get<Int>(0)), saver = get(), skillRepository = get(), appClock = get(), monotonicClock = get())
+    }
+    viewModel { params ->
+        IqViewModel(
+            GradeLevel(params.get<Int>(0)),
+            saver = get(),
+            skillRepository = get(),
+            appClock = get(),
+            monotonicClock = get(),
+            count = params.values.getOrNull(1) as Int? ?: IqViewModel.DEFAULT_COUNT,
+            stageRepository = get(),
+            stageId = params.values.getOrNull(2) as String?,
+        )
+    }
+    viewModel { BrainHubViewModel(get(), get()) }
+    viewModel { GrowthViewModel(get(), get()) }
+    viewModel { WorkoutDoneViewModel(get(), get()) }
 }

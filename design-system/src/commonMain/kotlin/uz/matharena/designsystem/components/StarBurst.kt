@@ -23,6 +23,7 @@ import kotlin.math.sin
  */
 @Composable
 fun StarBurst(trigger: Int, modifier: Modifier = Modifier, starCount: Int = 8, distance: Float = 140f) {
+    if (uz.matharena.designsystem.theme.LocalReduceMotion.current) return
     val progress = remember { Animatable(1f) }
     LaunchedEffect(trigger) {
         if (trigger == 0) return@LaunchedEffect

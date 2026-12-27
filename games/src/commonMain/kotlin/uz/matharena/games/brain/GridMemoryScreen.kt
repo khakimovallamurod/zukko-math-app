@@ -30,13 +30,13 @@ import uz.matharena.designsystem.theme.MathArena
 import uz.matharena.engine.game.GameId
 
 @Composable
-fun GridMemoryScreen(viewModel: GridMemoryViewModel, onExit: () -> Unit) {
+fun GridMemoryScreen(viewModel: GridMemoryViewModel, onExit: () -> Unit, workout: WorkoutStep? = null) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val strings = MathArena.strings
     val playing = state.phase in setOf(BrainPhase.SHOWING, BrainPhase.INPUT, BrainPhase.FEEDBACK)
     val requestExit = rememberExitGuard(playing, onExit)
     Column(Modifier.fillMaxSize()) {
-        BackTopBar(strings.gameTitle(GameId.GRID_MEMORY.key), onBack = requestExit)
+        BackTopBar(brainTitle(GameId.GRID_MEMORY.key, workout), onBack = requestExit)
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(MathArena.dimensions.screenPadding),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -70,6 +70,7 @@ fun GridMemoryScreen(viewModel: GridMemoryViewModel, onExit: () -> Unit) {
                     saveStatus = state.saveStatus,
                     onAgain = { viewModel.onIntent(GridMemoryIntent.Again) },
                     onHome = onExit,
+                    workout = workout,
                 )
             }
         }

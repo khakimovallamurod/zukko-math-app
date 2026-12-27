@@ -221,6 +221,8 @@ fun logicGameId(game: LogicGame): String = when (game) {
     LogicGame.Pizza -> "pizza"
     is LogicGame.Sudoku -> "sudoku"
     is LogicGame.Tangram -> "tangram"
+    LogicGame.Memory -> "grid_memory"
+    LogicGame.Iq -> "iq"
 }
 
 fun Strings.stationTitle(station: Station): String = when (station) {

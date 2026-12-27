@@ -226,6 +226,33 @@ interface Strings {
     fun gridTapCells(count: Int): String
     fun gridCell(row: Int, column: Int, lit: Boolean): String
     val tricksIntro: String
+    val reduceMotionSetting: String
+    fun brainSeconds(tenths: Int): String
+    fun brainResultScore(score: Int): String
+    fun brainResultTime(time: String): String
+    val schulteIntro: String
+    fun schulteFind(number: Int): String
+    fun schulteCell(number: Int): String
+    val stroopIntro: String
+    fun stroopScore(score: Int): String
+    /** Rang nomi: 0 — qizil, 1 — ko'k, 2 — yashil, 3 — sariq. */
+    fun inkName(index: Int): String
+    val iqIntro: String
+    /** 0 — naqsh, 1 — ortiqchasi, 2 — aylantirish, 3 — o'xshatish. */
+    fun iqPrompt(kind: Int): String
+    /** Shakl: 0 — doira, 1 — kvadrat, 2 — uchburchak, 3 — romb, 4 — yulduz; rang: 0–4. */
+    fun figureDescription(shape: Int, color: Int, count: Int): String
+    fun iqOption(number: Int): String
+    val workoutIntro: String
+    fun workoutStep(step: Int, total: Int): String
+    val workoutNextExercise: String
+    val workoutDone: String
+    val workoutDoneToday: String
+    fun workoutDays(days: Int): String
+    val growthEmpty: String
+    val growthLast30: String
+    val growthLowerBetter: String
+    fun growthLatest(value: String): String
 }
 
 fun stringsFor(language: AppLanguage): Strings = when (language) {

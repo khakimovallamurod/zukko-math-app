@@ -26,4 +26,14 @@ class SkillRepositoryTest {
         )
         assertEquals(listOf(SkillPoint(100, 4)), skills.history(Skills.ANZAN, 0).take(1))
     }
+
+    @Test
+    fun schulteKeepsFastestTime() = runTest {
+        val skill = Skills.schulte(4)
+        skills.saveScore(skill, 200, 312)
+        skills.saveScore(skill, 200, 405)
+        skills.saveScore(skill, 201, 280)
+        assertEquals(280, skills.observeBest().first()[skill])
+        assertEquals(listOf(SkillPoint(200, 312), SkillPoint(201, 280)), skills.history(skill, 0))
+    }
 }

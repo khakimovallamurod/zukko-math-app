@@ -36,9 +36,8 @@ data class AnzanState(
     val lastCorrect: Boolean? = null,
     val outcome: BrainOutcome? = null,
     val saveStatus: SaveStatus = SaveStatus.NONE,
-) {
-    val totalRounds: Int get() = AnzanViewModel.ROUNDS
-}
+    val totalRounds: Int = AnzanViewModel.ROUNDS,
+)
 
 sealed interface AnzanIntent {
     data object Start : AnzanIntent
@@ -60,7 +59,9 @@ class AnzanViewModel(
     private val appClock: AppClock,
     private val monotonicClock: MonotonicClock,
     private val random: Random = Random.Default,
-) : MviViewModel<AnzanState, AnzanIntent, Nothing>(AnzanState()) {
+    /** Kunlik miya mashqida qisqaroq. */
+    private val rounds: Int = ROUNDS,
+) : MviViewModel<AnzanState, AnzanIntent, Nothing>(AnzanState(totalRounds = rounds)) {
 
     private var ladder = Ladder(1, Anzan.levelRange, downOnFail = true)
     private var flashJob: Job? = null
@@ -86,7 +87,7 @@ class AnzanViewModel(
             AnzanIntent.Again -> {
                 flashJob?.cancel()
                 val record = maxOf(state.value.record, state.value.outcome?.best ?: 0)
-                setState { AnzanState(record = record, level = startLevel(record)) }
+                setState { AnzanState(record = record, level = startLevel(record), totalRounds = rounds) }
             }
         }
     }
@@ -128,7 +129,7 @@ class AnzanViewModel(
     private fun next() {
         val snapshot = state.value
         if (snapshot.phase != BrainPhase.FEEDBACK) return
-        if (snapshot.round >= ROUNDS) finish() else playRound(snapshot.round + 1)
+        if (snapshot.round >= rounds) finish() else playRound(snapshot.round + 1)
     }
 
     private fun finish() {

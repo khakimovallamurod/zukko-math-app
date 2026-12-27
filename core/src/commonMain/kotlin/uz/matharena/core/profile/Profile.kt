@@ -19,6 +19,8 @@ data class Profile(
     /** 1–4-sinf uchun savollarni ovoz chiqarib o'qish. */
     val voiceEnabled: Boolean = true,
     val personal: PersonalInfo = PersonalInfo(),
+    /** Animatsiyalarni o'chirish. */
+    val reduceMotion: Boolean = false,
 ) {
     /** Ekranda ko'rsatiladigan ism: bola yozgan ism, bo'lmasa taxallus (1-bosqich profillari). */
     val displayName: String get() = personal.fullName.ifEmpty { nickname }

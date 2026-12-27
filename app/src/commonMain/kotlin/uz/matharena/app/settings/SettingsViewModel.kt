@@ -13,6 +13,7 @@ sealed interface SettingsIntent {
     data class ChangeTheme(val mode: ThemeMode) : SettingsIntent
     data class ChangeGrade(val grade: GradeLevel) : SettingsIntent
     data class ChangeVoice(val enabled: Boolean) : SettingsIntent
+    data class ChangeReduceMotion(val enabled: Boolean) : SettingsIntent
 }
 
 /** Sozlamalar profilda saqlanadi; ekran profilni ilova holatidan oladi, shuning uchun bu yerda holat yo'q. */
@@ -26,6 +27,7 @@ class SettingsViewModel(private val profileRepository: ProfileRepository) :
                 is SettingsIntent.ChangeTheme -> profileRepository.updateThemeMode(intent.mode)
                 is SettingsIntent.ChangeGrade -> profileRepository.updateGrade(intent.grade)
                 is SettingsIntent.ChangeVoice -> profileRepository.updateVoiceEnabled(intent.enabled)
+                is SettingsIntent.ChangeReduceMotion -> profileRepository.updateReduceMotion(intent.enabled)
             }
         }
     }

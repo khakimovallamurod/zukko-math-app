@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_growth.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M24,10 h80 a14,14 0 0,1 14,14 v80 a14,14 0 0,1 -14,14 h-80 a14,14 0 0,1 -14,-14 v-80 a14,14 0 0,1 14,-14 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M24 24 V104 H108"
+        android:strokeColor="#2E2580"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M30 90 L50 78 L66 84 L84 58 L102 36"
+        android:strokeColor="#22B573"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M45,78 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z"
+        android:fillColor="#22B573" />
+    <path
+        android:pathData="M79,58 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z"
+        android:fillColor="#22B573" />
+    <path
+        android:pathData="M102 22 l3 7 7 1 -5.5 5 1.5 7 -6-3.5 -6 3.5 1.5-7 -5.5-5 7-1 Z"
+        android:fillColor="#FFB020" />
+</vector>

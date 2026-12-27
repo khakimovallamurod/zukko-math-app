@@ -11,6 +11,12 @@ sealed interface LogicGame {
     data object Pizza : LogicGame
     data class Sudoku(val size: SudokuSize) : LogicGame
     data class Tangram(val levelIndex: Int) : LogicGame
+
+    /** Yonib o'chgan kataklar (xotira). */
+    data object Memory : LogicGame
+
+    /** Mantiq (IQ) masalalari. */
+    data object Iq : LogicGame
 }
 
 /** Mavzu bekatidagi o'yin qadami. */
@@ -54,6 +60,9 @@ object Roadmap {
                 add(Station.Logic("r.g$grade.l$i", logic[i % logic.size]))
                 add(Station.Chest("r.g$grade.c$i", coins = 20 + 10 * grade))
             }
+            // Olam oxirida, bossdan oldin: xotira va IQ bekatlari.
+            add(Station.Logic("r.g$grade.memory", LogicGame.Memory))
+            add(Station.Logic("r.g$grade.iq", LogicGame.Iq))
             add(Station.Boss("r.g$grade.boss"))
         }
         World(index = grade - 1, grade = g, stations = stations)

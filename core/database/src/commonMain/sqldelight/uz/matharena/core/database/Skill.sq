@@ -13,8 +13,8 @@ SELECT score FROM SkillScore WHERE skill = ? AND day = ?;
 replaceScore:
 INSERT OR REPLACE INTO SkillScore (skill, day, score) VALUES (?, ?, ?);
 
-selectBest:
-SELECT skill, MAX(score) AS best FROM SkillScore GROUP BY skill;
+selectAll:
+SELECT skill, score FROM SkillScore;
 
 selectHistory:
 SELECT day, score FROM SkillScore WHERE skill = ? AND day >= ? ORDER BY day;

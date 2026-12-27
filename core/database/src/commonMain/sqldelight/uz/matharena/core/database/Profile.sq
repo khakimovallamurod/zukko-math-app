@@ -11,7 +11,9 @@ CREATE TABLE LocalProfile (
     -- Faqat telefonda saqlanadi, serverga yuborilmaydi.
     first_name TEXT NOT NULL DEFAULT '',
     last_name TEXT NOT NULL DEFAULT '',
-    age INTEGER
+    age INTEGER,
+    -- Animatsiyalarni o'chirish (yulduz portlashi, ekran o'tishlari).
+    reduce_motion INTEGER NOT NULL DEFAULT 0
 );
 
 selectProfile:
@@ -35,6 +37,9 @@ UPDATE LocalProfile SET theme_mode = ? WHERE id = 1;
 
 updateAvatar:
 UPDATE LocalProfile SET avatar_id = ? WHERE id = 1;
+
+updateReduceMotion:
+UPDATE LocalProfile SET reduce_motion = ? WHERE id = 1;
 
 updateVoiceEnabled:
 UPDATE LocalProfile SET voice_enabled = ? WHERE id = 1;

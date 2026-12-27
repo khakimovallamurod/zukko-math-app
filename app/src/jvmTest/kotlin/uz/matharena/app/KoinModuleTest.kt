@@ -31,7 +31,13 @@ import uz.matharena.app.profile.ProfileViewModel
 import uz.matharena.core.skill.SkillRepository
 import uz.matharena.games.brain.AnzanViewModel
 import uz.matharena.games.brain.DigitSpanViewModel
+import uz.matharena.games.brain.BrainHubViewModel
 import uz.matharena.games.brain.GridMemoryViewModel
+import uz.matharena.games.brain.GrowthViewModel
+import uz.matharena.games.brain.IqViewModel
+import uz.matharena.games.brain.SchulteViewModel
+import uz.matharena.games.brain.StroopViewModel
+import uz.matharena.games.brain.WorkoutDoneViewModel
 
 /** Koin grafidagi barcha bog'liqliklar haqiqatda yaratila olishini tekshiradi. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -70,6 +76,16 @@ class KoinModuleTest {
         assertNotNull(koin.get<AnzanViewModel> { parametersOf(3) })
         assertNotNull(koin.get<DigitSpanViewModel> { parametersOf(3) })
         assertNotNull(koin.get<GridMemoryViewModel> { parametersOf(3) })
+        assertNotNull(koin.get<GridMemoryViewModel> { parametersOf(3, "r.g3.memory") })
+        assertNotNull(koin.get<AnzanViewModel> { parametersOf(3, 4) })
+        assertNotNull(koin.get<SchulteViewModel> { parametersOf(3) })
+        assertNotNull(koin.get<StroopViewModel> { parametersOf(3) })
+        assertNotNull(koin.get<IqViewModel> { parametersOf(3) })
+        assertNotNull(koin.get<IqViewModel> { parametersOf(3, 4, null) })
+        assertNotNull(koin.get<IqViewModel> { parametersOf(3, 6, "r.g3.iq") })
+        assertNotNull(koin.get<BrainHubViewModel>())
+        assertNotNull(koin.get<GrowthViewModel>())
+        assertNotNull(koin.get<WorkoutDoneViewModel>())
         assertNotNull(koin.get<SeriesViewModel> { parametersOf("practice", 3, "trick.x11", 8, null) })
         koin.close()
     }

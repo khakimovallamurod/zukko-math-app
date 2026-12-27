@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_iq.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M24,10 h80 a14,14 0 0,1 14,14 v80 a14,14 0 0,1 -14,14 h-80 a14,14 0 0,1 -14,-14 v-80 a14,14 0 0,1 14,-14 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M20,38 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0 Z"
+        android:fillColor="#E53935" />
+    <path
+        android:pathData="M76,20 h28 a4,4 0 0,1 4,4 v28 a4,4 0 0,1 -4,4 h-28 a4,4 0 0,1 -4,-4 v-28 a4,4 0 0,1 4,-4 Z"
+        android:fillColor="#1E88E5" />
+    <path
+        android:pathData="M38 72 L58 108 H18 Z"
+        android:fillColor="#43A047" />
+    <path
+        android:pathData="M78,70 h24 a8,8 0 0,1 8,8 v24 a8,8 0 0,1 -8,8 h-24 a8,8 0 0,1 -8,-8 v-24 a8,8 0 0,1 8,-8 Z"
+        android:fillColor="#EDEAFF" />
+    <path
+        android:pathData="M82 84 Q82 76 90 76 Q98 76 98 84 Q98 90 90 92 V97"
+        android:strokeColor="#5B4BDB"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M86.5,104 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0 Z"
+        android:fillColor="#5B4BDB" />
+</vector>

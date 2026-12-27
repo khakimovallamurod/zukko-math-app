@@ -10,6 +10,7 @@ import kotlinx.coroutines.launch
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.mvi.MviViewModel
 import uz.matharena.core.skill.SkillRepository
+import uz.matharena.core.stage.StageRepository
 import uz.matharena.core.skill.Skills
 import uz.matharena.core.time.AppClock
 import uz.matharena.core.time.MonotonicClock
@@ -51,6 +52,9 @@ class GridMemoryViewModel(
     private val appClock: AppClock,
     private val monotonicClock: MonotonicClock,
     private val random: Random = Random.Default,
+    private val stageRepository: StageRepository? = null,
+    /** Yo'l xaritasi bekati: natija yulduzga aylantiriladi ([starsFor]). */
+    private val stageId: String? = null,
 ) : MviViewModel<GridMemoryState, GridMemoryIntent, Nothing>(GridMemoryState()) {
 
     private var ladder = newLadder()
@@ -140,6 +144,7 @@ class GridMemoryViewModel(
                     durationMillis = monotonicClock.nowMillis() - startedAt,
                     startedAtEpochMillis = startedAtEpochMillis,
                 )
+                if (stageId != null && stageRepository != null) stageRepository.saveStars(stageId, starsFor(best))
                 setState { copy(outcome = outcome, saveStatus = SaveStatus.SAVED) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
@@ -152,5 +157,12 @@ class GridMemoryViewModel(
 
     companion object {
         const val READY_MILLIS = 600L
+
+        fun starsFor(best: Int): Int = when {
+            best >= 4 -> 3
+            best >= 2 -> 2
+            best >= 1 -> 1
+            else -> 0
+        }
     }
 }

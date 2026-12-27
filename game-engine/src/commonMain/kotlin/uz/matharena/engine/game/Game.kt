@@ -17,6 +17,9 @@ enum class GameId(val key: String) {
     ANZAN("anzan"),
     DIGIT_SPAN("digit_span"),
     GRID_MEMORY("grid_memory"),
+    SCHULTE("schulte"),
+    STROOP("stroop"),
+    IQ("iq"),
 }
 
 /** O'yin qoidalari. `null` — cheklov yo'q. */

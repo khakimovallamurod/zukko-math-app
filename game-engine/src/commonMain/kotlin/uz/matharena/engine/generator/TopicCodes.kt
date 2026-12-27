@@ -24,4 +24,7 @@ object TopicCodes {
     const val BRAIN_ANZAN = "brain.anzan"
     const val BRAIN_SPAN = "brain.span"
     const val BRAIN_GRID = "brain.grid"
+    const val BRAIN_SCHULTE = "brain.schulte"
+    const val BRAIN_STROOP = "brain.stroop"
+    const val LOGIC_IQ = "logic.iq"
 }

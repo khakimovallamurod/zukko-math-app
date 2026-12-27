@@ -125,6 +125,11 @@ internal object RussianStrings : Strings {
         "grid_memory" -> "Вспыхнувшие клетки"
         "tricks" -> "Приёмы быстрого счёта"
         "brain" -> "Тренировка ума"
+        "schulte" -> "Таблица Шульте"
+        "stroop" -> "Цвет и слово"
+        "iq" -> "Логические задачи"
+        "workout" -> "Тренировка ума на сегодня"
+        "growth" -> "Мой рост"
         else -> gameId
     }
     override fun gameSubtitle(gameId: String) = when (gameId) {
@@ -143,6 +148,11 @@ internal object RussianStrings : Strings {
         "grid_memory" -> "Запомни вспыхнувшие клетки"
         "tricks" -> "Лёгкие способы считать"
         "brain" -> "Счёт, память и внимание"
+        "schulte" -> "Быстро находи числа по порядку"
+        "stroop" -> "Выбери цвет слова"
+        "iq" -> "Найди закономерность"
+        "workout" -> "4 части, 5–7 минут"
+        "growth" -> "Рекорды и график за 30 дней"
         else -> ""
     }
     override fun questionProgress(current: Int, total: Int) = "$current / $total"
@@ -344,4 +354,35 @@ internal object RussianStrings : Strings {
     override fun gridTapCells(count: Int) = "Нажми клетки ($count)"
     override fun gridCell(row: Int, column: Int, lit: Boolean) = "Ряд $row, столбец $column" + if (lit) ", вспыхнула" else ""
     override val tricksIntro = "Сначала изучи приём, потом потренируйся."
+    override val reduceMotionSetting = "Уменьшить движение"
+    override fun brainSeconds(tenths: Int) = "${tenths / 10},${tenths % 10} с"
+    override fun brainResultScore(score: Int) = "Твой результат: $score очков"
+    override fun brainResultTime(time: String) = "Твой результат: $time"
+    override val schulteIntro = "Нажимай числа по порядку, начиная с 1. Чем быстрее, тем лучше."
+    override fun schulteFind(number: Int) = "Найди: $number"
+    override fun schulteCell(number: Int) = "Число $number"
+    override val stroopIntro = "Выбери, каким цветом написано слово. Не слово, а цвет! 45 секунд."
+    override fun stroopScore(score: Int) = "Очки: $score"
+    override fun inkName(index: Int) = listOf("КРАСНЫЙ", "СИНИЙ", "ЗЕЛЁНЫЙ", "ЖЁЛТЫЙ")[index]
+    override val iqIntro = "В каждой задаче найди правило и выбери верный ответ."
+    override fun iqPrompt(kind: Int) = listOf(
+        "Какая картинка подходит в пустую клетку?",
+        "Что здесь лишнее?",
+        "Какая фигура — это повёрнутая исходная? Не зеркальная!",
+        "Как A изменилась в B, так же меняется C. Что вместо «?»",
+    )[kind]
+    override fun figureDescription(shape: Int, color: Int, count: Int) =
+        "$count × " + listOf("красный", "синий", "зелёный", "оранжевый", "фиолетовый")[color] + " " +
+            listOf("круг", "квадрат", "треугольник", "ромб", "звезда")[shape]
+    override fun iqOption(number: Int) = "Вариант $number"
+    override val workoutIntro = "Каждый день 4 коротких упражнения: счёт, память, внимание и логика."
+    override fun workoutStep(step: Int, total: Int) = "Упражнение $step / $total"
+    override val workoutNextExercise = "Следующее упражнение"
+    override val workoutDone = "Тренировка на сегодня выполнена! Молодец!"
+    override val workoutDoneToday = "Сегодня выполнено ✓"
+    override fun workoutDays(days: Int) = "Дней тренировок: $days"
+    override val growthEmpty = "Пока нет результатов. Потренируйся, и здесь появится график."
+    override val growthLast30 = "Последние 30 дней"
+    override val growthLowerBetter = "Меньше время — лучше"
+    override fun growthLatest(value: String) = "Последний: $value"
 }

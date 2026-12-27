@@ -27,6 +27,8 @@ interface ProfileRepository {
 
     suspend fun updateVoiceEnabled(enabled: Boolean)
 
+    suspend fun updateReduceMotion(enabled: Boolean)
+
     suspend fun updatePersonalInfo(personal: PersonalInfo)
 
     /** O'yindan tashqari mukofot (masalan, xazina sandig'i). */

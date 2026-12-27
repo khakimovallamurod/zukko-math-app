@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_schulte.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M22,10 h84 a12,12 0 0,1 12,12 v84 a12,12 0 0,1 -12,12 h-84 a12,12 0 0,1 -12,-12 v-84 a12,12 0 0,1 12,-12 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M20,14 h20 a6,6 0 0,1 6,6 v20 a6,6 0 0,1 -6,6 h-20 a6,6 0 0,1 -6,-6 v-20 a6,6 0 0,1 6,-6 Z"
+        android:fillColor="#C8F2DC" />
+    <path
+        android:pathData="M46 10 V118 M82 10 V118 M10 46 H118 M10 82 H118"
+        android:strokeColor="#2E2580"
+        android:strokeWidth="4" />
+    <path
+        android:pathData="M26 22 L31 19 V40"
+        android:strokeColor="#22B573"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M58 58 Q64 50 71 57 Q72 63 58 74 H72"
+        android:strokeColor="#5B4BDB"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M94 20 H107 L99 29 Q108 29 107 36 Q104 42 94 39"
+        android:strokeColor="#5B4BDB"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M100 92 L92 106 H108 M104 98 V112"
+        android:strokeColor="#5B4BDB"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M30 92 L22 106 H36 M33 98 V112"
+        android:strokeColor="#5B4BDB"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

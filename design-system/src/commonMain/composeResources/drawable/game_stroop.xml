@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- game_stroop.svg dan tools/svg2vector.py bilan yaratilgan. Qo'lda tahrirlamang. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path
+        android:pathData="M24,16 h80 a14,14 0 0,1 14,14 v36 a14,14 0 0,1 -14,14 h-80 a14,14 0 0,1 -14,-14 v-36 a14,14 0 0,1 14,-14 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M26 38 H56 M26 58 H48"
+        android:strokeColor="#1E88E5"
+        android:strokeWidth="10"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M68 38 H102 M68 58 H92"
+        android:strokeColor="#E53935"
+        android:strokeWidth="10"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M14,104 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0 Z"
+        android:fillColor="#E53935" />
+    <path
+        android:pathData="M40,104 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0 Z"
+        android:fillColor="#1E88E5" />
+    <path
+        android:pathData="M66,104 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0 Z"
+        android:fillColor="#2E7D32" />
+    <path
+        android:pathData="M92,104 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0 Z"
+        android:fillColor="#F9A825" />
+</vector>

@@ -121,6 +121,9 @@ internal fun BrainFeedback(correct: Boolean, onNext: () -> Unit, details: @Compo
     PrimaryButton(strings.brainNext, onNext)
 }
 
+/** Kunlik miya mashqidagi qadam: sarlavhada "Mashq 2 / 4", yakunda "Keyingi mashq". */
+data class WorkoutStep(val step: Int, val total: Int, val onNext: () -> Unit)
+
 /** Mashq yakuni: natija, rekord, XP va tangalar. */
 @Composable
 internal fun BrainFinished(
@@ -129,6 +132,7 @@ internal fun BrainFinished(
     saveStatus: SaveStatus,
     onAgain: () -> Unit,
     onHome: () -> Unit,
+    workout: WorkoutStep? = null,
 ) {
     val strings = MathArena.strings
     Column(
@@ -153,9 +157,19 @@ internal fun BrainFinished(
             SaveStatus.FAILED -> Text(strings.saveFailed, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             SaveStatus.NONE -> Unit
         }
-        PrimaryButton(strings.playAgain, onAgain)
+        if (workout != null) {
+            PrimaryButton(strings.workoutNextExercise, workout.onNext)
+        } else {
+            PrimaryButton(strings.playAgain, onAgain)
+        }
         SecondaryButton(strings.toHome, onHome)
     }
+}
+
+@Composable
+internal fun brainTitle(gameId: String, workout: WorkoutStep?): String {
+    val strings = MathArena.strings
+    return if (workout == null) strings.gameTitle(gameId) else strings.gameTitle("workout") + " · " + strings.workoutStep(workout.step, workout.total)
 }
 
 /**

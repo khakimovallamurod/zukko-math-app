@@ -56,6 +56,10 @@ fun SettingsScreen(profile: Profile, viewModel: SettingsViewModel, onBack: () ->
             if (!rememberSpeechAvailable()) {
                 Text(strings.voiceUnavailable, style = MaterialTheme.typography.bodyMedium, color = MathArena.extraColors.muted)
             }
+            Section(strings.reduceMotionSetting) {
+                Option(strings.enabled, profile.reduceMotion) { viewModel.onIntent(SettingsIntent.ChangeReduceMotion(true)) }
+                Option(strings.disabled, !profile.reduceMotion) { viewModel.onIntent(SettingsIntent.ChangeReduceMotion(false)) }
+            }
             Section(strings.grade) {
                 GradeLevel.all.filter(TopicCatalog::hasContent).forEach { grade ->
                     Option(strings.gradeLabel(grade.value), profile.grade == grade) {

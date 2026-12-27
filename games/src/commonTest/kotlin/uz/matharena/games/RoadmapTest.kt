@@ -111,6 +111,7 @@ class RoadmapTest {
         override suspend fun updateThemeMode(mode: ThemeMode) = Unit
         override suspend fun updateAvatar(avatarId: Int) = Unit
         override suspend fun updateVoiceEnabled(enabled: Boolean) = Unit
+        override suspend fun updateReduceMotion(enabled: Boolean) = Unit
         override suspend fun updatePersonalInfo(personal: PersonalInfo) = Unit
         override suspend fun addRewards(xp: Int, coins: Int) = profile.update { it?.copy(coins = it.coins + coins) }
     }

@@ -1,5 +1,10 @@
 package uz.matharena.app
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,6 +39,11 @@ import uz.matharena.app.navigation.BrainRoute
 import uz.matharena.app.navigation.DigitSpanRoute
 import uz.matharena.app.navigation.FreePlayRoute
 import uz.matharena.app.navigation.GridMemoryRoute
+import uz.matharena.app.navigation.GrowthRoute
+import uz.matharena.app.navigation.IqRoute
+import uz.matharena.app.navigation.SchulteRoute
+import uz.matharena.app.navigation.StroopRoute
+import uz.matharena.app.navigation.WorkoutRoute
 import uz.matharena.app.navigation.TrickLessonRoute
 import uz.matharena.app.navigation.TricksRoute
 import uz.matharena.app.navigation.LessonRoute
@@ -64,7 +74,6 @@ import uz.matharena.core.model.AppLanguage
 import uz.matharena.core.model.ThemeMode
 import uz.matharena.core.practice.PracticeRepository
 import uz.matharena.core.profile.Profile
-import uz.matharena.core.skill.SkillRepository
 import uz.matharena.core.speech.Speaker
 import uz.matharena.designsystem.components.ErrorView
 import uz.matharena.designsystem.components.Images
@@ -77,6 +86,12 @@ import uz.matharena.games.brain.AnzanScreen
 import uz.matharena.games.brain.BrainScreen
 import uz.matharena.games.brain.DigitSpanScreen
 import uz.matharena.games.brain.GridMemoryScreen
+import uz.matharena.games.brain.GrowthScreen
+import uz.matharena.games.brain.IqScreen
+import uz.matharena.games.brain.SchulteScreen
+import uz.matharena.games.brain.StroopScreen
+import uz.matharena.games.brain.WorkoutDoneScreen
+import uz.matharena.games.brain.WorkoutStep
 import uz.matharena.games.brain.TricksScreen
 import uz.matharena.games.quickmath.QuickMathScreen
 import uz.matharena.games.roadmap.LessonScreen
@@ -96,6 +111,14 @@ import uz.matharena.games.series.SeriesScreen
 import uz.matharena.games.series.TestSetupScreen
 import uz.matharena.rewards.GameIds
 
+private const val TRANSITION_MILLIS = 300
+
+/** Kunlik miya mashqi: Anzan → Sonlar zanjiri → Schulte → Mantiq. */
+private const val WORKOUT_STEPS = 4
+private const val WORKOUT_ANZAN_ROUNDS = 4
+private const val WORKOUT_IQ_COUNT = 4
+private const val ROADMAP_IQ_COUNT = 6
+
 @Composable
 fun App() {
     val appViewModel = koinViewModel<AppViewModel>()
@@ -107,6 +130,7 @@ fun App() {
         themeMode = profile?.themeMode ?: ThemeMode.SYSTEM,
         language = language,
         largeMode = profile?.grade?.isPrimary ?: true,
+        reduceMotion = profile?.reduceMotion ?: false,
     ) {
         val speech = SpeechSettings(
             speaker = getKoin().getOrNull<Speaker>(),
@@ -127,7 +151,15 @@ fun App() {
 private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (AppIntent) -> Unit) {
     val navController = rememberNavController()
     val retry = { onIntent(AppIntent.Retry) }
-    NavHost(navController, startDestination = SplashRoute) {
+    val reduceMotion = (appState as? AppState.Ready)?.profile?.reduceMotion == true
+    NavHost(
+        navController,
+        startDestination = SplashRoute,
+        enterTransition = { if (reduceMotion) EnterTransition.None else fadeIn(tween(TRANSITION_MILLIS)) },
+        exitTransition = { if (reduceMotion) ExitTransition.None else fadeOut(tween(TRANSITION_MILLIS)) },
+        popEnterTransition = { if (reduceMotion) EnterTransition.None else fadeIn(tween(TRANSITION_MILLIS)) },
+        popExitTransition = { if (reduceMotion) ExitTransition.None else fadeOut(tween(TRANSITION_MILLIS)) },
+    ) {
         composable<SplashRoute> {
             SplashContent(appState, navController, onRetry = retry)
         }
@@ -182,10 +214,8 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
             )
         }
         composable<BrainRoute> {
-            val repository = koinInject<SkillRepository>()
-            val records = remember(repository) { repository.observeBest() }
             BrainScreen(
-                records = records,
+                viewModel = koinViewModel(),
                 onOpen = { gameId -> navController.navigate(routeForGame(gameId)) },
                 onBack = { navController.popBackStack() },
             )
@@ -200,9 +230,57 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                 DigitSpanScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.popBackStack() })
             }
         }
-        composable<GridMemoryRoute> {
+        composable<GridMemoryRoute> { entry ->
+            val route = entry.toRoute<GridMemoryRoute>()
             WithProfile(appState, retry) { profile ->
-                GridMemoryScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.popBackStack() })
+                GridMemoryScreen(
+                    viewModel = koinViewModel { parametersOf(profile.grade.value, route.stageId) },
+                    onExit = { navController.popBackStack() },
+                )
+            }
+        }
+        composable<SchulteRoute> {
+            WithProfile(appState, retry) { profile ->
+                SchulteScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.popBackStack() })
+            }
+        }
+        composable<StroopRoute> {
+            WithProfile(appState, retry) { profile ->
+                StroopScreen(viewModel = koinViewModel { parametersOf(profile.grade.value) }, onExit = { navController.popBackStack() })
+            }
+        }
+        composable<IqRoute> { entry ->
+            val route = entry.toRoute<IqRoute>()
+            WithProfile(appState, retry) { profile ->
+                IqScreen(
+                    viewModel = koinViewModel { parametersOf(profile.grade.value, route.count, route.stageId) },
+                    onExit = { navController.popBackStack() },
+                )
+            }
+        }
+        composable<GrowthRoute> {
+            GrowthScreen(viewModel = koinViewModel(), onBack = { navController.popBackStack() })
+        }
+        composable<WorkoutRoute> { entry ->
+            val route = entry.toRoute<WorkoutRoute>()
+            val toHub: () -> Unit = { navController.popBackStack<BrainRoute>(inclusive = false) }
+            val next: () -> Unit = {
+                navController.navigate(WorkoutRoute(route.step + 1)) { popUpTo<WorkoutRoute> { inclusive = true } }
+            }
+            val step = WorkoutStep(route.step, WORKOUT_STEPS, next)
+            WithProfile(appState, retry) { profile ->
+                val grade = profile.grade.value
+                when (route.step) {
+                    1 -> AnzanScreen(koinViewModel { parametersOf(grade, WORKOUT_ANZAN_ROUNDS) }, onExit = toHub, workout = step)
+                    2 -> DigitSpanScreen(koinViewModel { parametersOf(grade) }, onExit = toHub, workout = step)
+                    3 -> SchulteScreen(koinViewModel { parametersOf(grade) }, onExit = toHub, workout = step)
+                    4 -> IqScreen(koinViewModel { parametersOf(grade, WORKOUT_IQ_COUNT, null) }, onExit = toHub, workout = step)
+                    else -> WorkoutDoneScreen(
+                        viewModel = koinViewModel(),
+                        onGrowth = { navController.navigate(GrowthRoute) { popUpTo<WorkoutRoute> { inclusive = true } } },
+                        onHome = toHub,
+                    )
+                }
             }
         }
         composable<TricksRoute> {
@@ -364,6 +442,8 @@ private fun routeForStation(station: Station): Any = when (station) {
         LogicGame.Pizza -> SeriesRoute(GameIds.PIZZA, questionCount = SeriesKind.PIZZA.defaultQuestionCount, stageId = station.id)
         is LogicGame.Sudoku -> SudokuRoute(game.size.name, station.id)
         is LogicGame.Tangram -> TangramRoute(game.levelIndex, station.id)
+        LogicGame.Memory -> GridMemoryRoute(station.id)
+        LogicGame.Iq -> IqRoute(count = ROADMAP_IQ_COUNT, stageId = station.id)
     }
 }
 
@@ -374,7 +454,12 @@ private fun routeForGame(gameId: String): Any = when (gameId) {
     GameIds.TANGRAM -> TangramRoute()
     GameIds.ANZAN -> AnzanRoute
     GameIds.DIGIT_SPAN -> DigitSpanRoute
-    GameIds.GRID_MEMORY -> GridMemoryRoute
+    GameIds.GRID_MEMORY -> GridMemoryRoute()
+    GameIds.SCHULTE -> SchulteRoute
+    GameIds.STROOP -> StroopRoute
+    GameIds.IQ -> IqRoute()
+    GameIds.GROWTH -> GrowthRoute
+    GameIds.WORKOUT -> WorkoutRoute()
     GameIds.TRICKS -> TricksRoute
     GameIds.BRAIN -> BrainRoute
     else -> {

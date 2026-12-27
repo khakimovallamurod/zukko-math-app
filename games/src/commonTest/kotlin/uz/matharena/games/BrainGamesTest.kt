@@ -39,10 +39,18 @@ class FakeSkillRepository(initial: Map<String, Int> = emptyMap()) : SkillReposit
     override fun observeBest(): Flow<Map<String, Int>> = best
     override suspend fun saveScore(skill: String, day: Long, score: Int) {
         saved += Triple(skill, day, score)
-        best.value = best.value + (skill to maxOf(score, best.value[skill] ?: 0))
+        val current = best.value[skill]
+        if (current == null || Skills.isBetter(skill, score, current)) best.value = best.value + (skill to score)
     }
+    /** Haqiqiy baza kabi: kun bo'yicha faqat eng yaxshi natija, kun tartibida. */
     override suspend fun history(skill: String, fromDay: Long): List<SkillPoint> =
-        saved.filter { it.first == skill && it.second >= fromDay }.map { SkillPoint(it.second, it.third) }
+        saved.filter { it.first == skill && it.second >= fromDay }
+            .groupBy { it.second }
+            .map { (day, rows) ->
+                val scores = rows.map { it.third }
+                SkillPoint(day, if (Skills.lowerIsBetter(skill)) scores.min() else scores.max())
+            }
+            .sortedBy { it.day }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)

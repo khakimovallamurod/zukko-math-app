@@ -63,6 +63,11 @@ object Images {
         "grid_memory" to Res.drawable.game_grid_memory,
         "tricks" to Res.drawable.game_tricks,
         "brain" to Res.drawable.game_brain,
+        "schulte" to Res.drawable.game_schulte,
+        "stroop" to Res.drawable.game_stroop,
+        "iq" to Res.drawable.game_iq,
+        "workout" to Res.drawable.game_workout,
+        "growth" to Res.drawable.game_growth,
     )
 
     /** Sarguzasht olamlari foni: 0 — o'rmon, 1 — tog', 2 — dengiz, 3 — kosmos. */

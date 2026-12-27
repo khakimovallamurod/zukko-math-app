@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Kunlik miya mashqi: miya va kalendar belgisi -->
+  <rect x="10" y="22" width="108" height="96" rx="14" fill="#FFFFFF"/>
+  <rect x="10" y="22" width="108" height="24" rx="12" fill="#FF6B6B"/>
+  <rect x="10" y="34" width="108" height="12" fill="#FF6B6B"/>
+  <rect x="30" y="12" width="10" height="22" rx="5" fill="#2E2580"/>
+  <rect x="88" y="12" width="10" height="22" rx="5" fill="#2E2580"/>
+  <path d="M62 56 C52 50 40 56 40 66 C32 70 32 82 40 86 C40 98 52 104 62 98 Z" fill="#FF8FB1"/>
+  <path d="M66 56 C76 50 88 56 88 66 C96 70 96 82 88 86 C88 98 76 104 66 98 Z" fill="#FF8FB1"/>
+  <path d="M64 58 V98" fill="none" stroke="#D94F7F" stroke-width="3" stroke-linecap="round"/>
+  <path d="M46 72 Q52 68 56 74 M80 72 Q76 68 72 74" fill="none" stroke="#D94F7F" stroke-width="3" stroke-linecap="round"/>
+</svg>

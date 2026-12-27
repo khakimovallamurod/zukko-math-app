@@ -125,6 +125,11 @@ internal object UzbekStrings : Strings {
         "grid_memory" -> "Yonib o‘chgan kataklar"
         "tricks" -> "Tez hisoblash usullari"
         "brain" -> "Aql mashqlari"
+        "schulte" -> "Schulte jadvali"
+        "stroop" -> "Rang va so‘z"
+        "iq" -> "Mantiq masalalari"
+        "workout" -> "Bugungi miya mashqi"
+        "growth" -> "Mening o‘sishim"
         else -> gameId
     }
     override fun gameSubtitle(gameId: String) = when (gameId) {
@@ -143,6 +148,11 @@ internal object UzbekStrings : Strings {
         "grid_memory" -> "Yongan kataklarni eslab qol"
         "tricks" -> "Hisoblashning oson yo‘llari"
         "brain" -> "Hisob, xotira va diqqat"
+        "schulte" -> "Sonlarni tartib bilan tez top"
+        "stroop" -> "So‘zning rangini tanla"
+        "iq" -> "Qonuniyatni top"
+        "workout" -> "4 bo‘lim, 5–7 daqiqa"
+        "growth" -> "Rekordlar va 30 kunlik grafik"
         else -> ""
     }
     override fun questionProgress(current: Int, total: Int) = "$current / $total"
@@ -323,4 +333,35 @@ internal object UzbekStrings : Strings {
     override fun gridTapCells(count: Int) = "$count ta katakni bos"
     override fun gridCell(row: Int, column: Int, lit: Boolean) = "$row-qator, $column-ustun" + if (lit) ", yongan" else ""
     override val tricksIntro = "Har usulni avval bilib ol, keyin mashq qil."
+    override val reduceMotionSetting = "Harakatni kamaytirish"
+    override fun brainSeconds(tenths: Int) = "${tenths / 10},${tenths % 10} s"
+    override fun brainResultScore(score: Int) = "Natijang: $score ball"
+    override fun brainResultTime(time: String) = "Natijang: $time"
+    override val schulteIntro = "1 dan boshlab sonlarni tartib bilan bos. Qancha tez bo‘lsa, shuncha yaxshi."
+    override fun schulteFind(number: Int) = "Top: $number"
+    override fun schulteCell(number: Int) = "$number soni"
+    override val stroopIntro = "So‘z qaysi rangda yozilganini tanla. So‘zni emas, rangini! 45 soniya."
+    override fun stroopScore(score: Int) = "Ball: $score"
+    override fun inkName(index: Int) = listOf("QIZIL", "KO‘K", "YASHIL", "SARIQ")[index]
+    override val iqIntro = "Har masalada qoidani top va to‘g‘ri javobni tanla."
+    override fun iqPrompt(kind: Int) = listOf(
+        "Bo‘sh katakka qaysi rasm keladi?",
+        "Qaysi biri ortiqcha?",
+        "Qaysi biri shu shaklning burilgani? Ko‘zgudagi aksi emas!",
+        "A dan B ga qanday o‘zgargan bo‘lsa, C ham shunday o‘zgaradi. ? o‘rniga qaysi rasm?",
+    )[kind]
+    override fun figureDescription(shape: Int, color: Int, count: Int) =
+        "$count ta " + listOf("qizil", "ko‘k", "yashil", "to‘q sariq", "binafsha")[color] + " " +
+            listOf("doira", "kvadrat", "uchburchak", "romb", "yulduz")[shape]
+    override fun iqOption(number: Int) = "$number-variant"
+    override val workoutIntro = "Har kuni 4 ta qisqa mashq: hisob, xotira, diqqat va mantiq."
+    override fun workoutStep(step: Int, total: Int) = "Mashq $step / $total"
+    override val workoutNextExercise = "Keyingi mashq"
+    override val workoutDone = "Bugungi miya mashqi bajarildi! Zo‘r!"
+    override val workoutDoneToday = "Bugun bajarildi ✓"
+    override fun workoutDays(days: Int) = "Mashq qilingan kunlar: $days"
+    override val growthEmpty = "Hali natija yo‘q. Mashq qil, grafik shu yerda paydo bo‘ladi."
+    override val growthLast30 = "Oxirgi 30 kun"
+    override val growthLowerBetter = "Kamroq vaqt — yaxshiroq"
+    override fun growthLatest(value: String) = "Oxirgisi: $value"
 }

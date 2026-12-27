@@ -26,6 +26,9 @@ data class Dimensions(
 private val StandardDimensions = Dimensions(buttonHeight = 56.dp, answerButtonHeight = 72.dp)
 private val PrimaryGradeDimensions = Dimensions(buttonHeight = 72.dp, answerButtonHeight = 88.dp)
 
+/** `true` — bezak animatsiyalari (yulduz portlashi, ekran o'tishlari) o'chiriladi. */
+val LocalReduceMotion = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 val LocalDimensions = androidx.compose.runtime.staticCompositionLocalOf { StandardDimensions }
 
 private val MathArenaShapes = Shapes(
@@ -39,6 +42,7 @@ fun MathArenaTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     language: AppLanguage = AppLanguage.UZBEK,
     largeMode: Boolean = false,
+    reduceMotion: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val dark = when (themeMode) {
@@ -50,6 +54,7 @@ fun MathArenaTheme(
         LocalExtraColors provides if (dark) DarkExtraColors else LightExtraColors,
         LocalStrings provides stringsFor(language),
         LocalDimensions provides if (largeMode) PrimaryGradeDimensions else StandardDimensions,
+        LocalReduceMotion provides reduceMotion,
     ) {
         MaterialTheme(
             colorScheme = if (dark) DarkColors else LightColors,
