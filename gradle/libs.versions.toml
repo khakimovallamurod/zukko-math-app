@@ -12,7 +12,7 @@ serialization = "1.13.0"
 sqldelight = "2.4.1"
 turbine = "1.2.1"
 
-android-compileSdk = "36"
+android-compileSdk = "37"
 android-targetSdk = "36"
 android-minSdk = "26"
 
