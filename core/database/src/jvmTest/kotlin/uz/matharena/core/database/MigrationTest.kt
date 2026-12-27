@@ -7,8 +7,9 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import uz.matharena.core.practice.PlayerProgress
+import uz.matharena.core.profile.PersonalInfo
 
-/** 1-bosqichda o'rnatilgan baza (1-versiya) 2-versiyaga ma'lumot yo'qotmasdan o'tishini tekshiradi. */
+/** 1-bosqichda o'rnatilgan baza (1-versiya) oxirgi versiyaga ma'lumot yo'qotmasdan o'tishini tekshiradi. */
 class MigrationTest {
     private val version1Schema = listOf(
         """
@@ -52,6 +53,7 @@ class MigrationTest {
         assertEquals(31, profile.coins)
         assertEquals(true, profile.voiceEnabled)
         assertEquals(PlayerProgress(), LocalPracticeRepository(database, Dispatchers.Unconfined).loadProgress())
-        assertEquals(2L, MathArenaDatabase.Schema.version)
+        assertEquals(3L, MathArenaDatabase.Schema.version)
+        assertEquals(PersonalInfo(), profile.personal)
     }
 }

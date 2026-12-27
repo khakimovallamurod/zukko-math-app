@@ -155,4 +155,26 @@ internal val nativeLanguageName: (AppLanguage) -> String = { language ->
     }
 }
 
-val LocalStrings = staticCompositionLocalOf<Strings> { UzbekStrings }
+val LocalStrings = staticCompositionLocalOf<Strings> { UzbekStrings
+
+    // Profil: ism, familiya, yosh (faqat telefonda)
+    val firstNameLabel: String
+    val lastNameLabel: String
+    val optionalHint: String
+    val nameInvalid: String
+    val ageTitle: String
+    fun ageLabel(age: Int): String
+    val ageRequired: String
+    val personalPrivacyNote: String
+    val profileTitle: String
+    val editProfile: String
+    val save: String
+    val cancel: String
+    val statsTitle: String
+    val totalCorrectLabel: String
+    val gamesPlayedLabel: String
+    val notSet: String
+    val nicknameLabel: String
+    val coinsLabel: String
+    val streakLabel: String
+}

@@ -11,6 +11,7 @@ import uz.matharena.core.model.Difficulty
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.model.ThemeMode
 import uz.matharena.core.practice.PlayerProgress
+import uz.matharena.core.profile.PersonalInfo
 import uz.matharena.core.practice.PracticeRecord
 
 class LocalRepositoriesTest {
@@ -22,7 +23,7 @@ class LocalRepositoriesTest {
     fun profileIsCreatedAndUpdated() = runTest {
         profiles.observeProfile().test {
             assertNull(awaitItem())
-            profiles.createProfile("Lochin7", 3, GradeLevel(2), AppLanguage.UZBEK)
+            profiles.createProfile("Lochin7", 3, GradeLevel(2), AppLanguage.UZBEK, PersonalInfo(age = 8))
             val created = awaitItem()!!
             assertEquals("Lochin7", created.nickname)
             assertEquals(GradeLevel(2), created.grade)
@@ -37,7 +38,7 @@ class LocalRepositoriesTest {
 
     @Test
     fun savingResultUpdatesTopicAndProfile() = runTest {
-        profiles.createProfile("Burgut12", 1, GradeLevel(1), AppLanguage.UZBEK)
+        profiles.createProfile("Burgut12", 1, GradeLevel(1), AppLanguage.UZBEK, PersonalInfo(age = 8))
         val day = 20_000L
         assertEquals(Difficulty.EASY, practice.topicProgress("g1.add20", day).difficulty)
 
@@ -60,7 +61,7 @@ class LocalRepositoriesTest {
 
     @Test
     fun xpTodayResetsOnNewDay() = runTest {
-        profiles.createProfile("Sher5", 1, GradeLevel(1), AppLanguage.UZBEK)
+        profiles.createProfile("Sher5", 1, GradeLevel(1), AppLanguage.UZBEK, PersonalInfo(age = 8))
         practice.saveResult(record(id = "a", xp = 400, coins = 1, difficulty = Difficulty.EASY, day = 10), PlayerProgress(), 0, 0)
         practice.saveResult(record(id = "b", xp = 50, coins = 1, difficulty = Difficulty.EASY, day = 11), PlayerProgress(), 0, 0)
         assertEquals(50, practice.topicProgress("g1.add20", 11).xpToday)
@@ -68,7 +69,7 @@ class LocalRepositoriesTest {
 
     @Test
     fun progressRoundTripsAndBonusGoesToProfile() = runTest {
-        profiles.createProfile("Yulduz3", 1, GradeLevel(1), AppLanguage.UZBEK)
+        profiles.createProfile("Yulduz3", 1, GradeLevel(1), AppLanguage.UZBEK, PersonalInfo(age = 8))
         assertEquals(PlayerProgress(), practice.loadProgress())
         val progress = PlayerProgress(
             totalCorrect = 12, hardCorrect = 3, logicCorrect = 4, gamesFinished = 2, dailyTasksDone = 1,
@@ -92,13 +93,25 @@ class LocalRepositoriesTest {
 
     @Test
     fun avatarAndVoiceSettings() = runTest {
-        profiles.createProfile("Sher5", 0, GradeLevel(1), AppLanguage.UZBEK)
+        profiles.createProfile("Sher5", 0, GradeLevel(1), AppLanguage.UZBEK, PersonalInfo(age = 8))
         profiles.updateAvatar(7)
         profiles.updateVoiceEnabled(false)
         profiles.observeProfile().test {
             val profile = awaitItem()!!
             assertEquals(7, profile.avatarId)
             assertEquals(false, profile.voiceEnabled)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun personalInfoStaysOnProfile() = runTest {
+        profiles.createProfile("Kamalak9", 2, GradeLevel(3), AppLanguage.UZBEK, PersonalInfo("Ali", "Valiyev", 9))
+        profiles.updatePersonalInfo(PersonalInfo("Ali", "Karimov", 10))
+        profiles.observeProfile().test {
+            val personal = awaitItem()!!.personal
+            assertEquals("Ali Karimov", personal.fullName)
+            assertEquals(10, personal.age)
             cancelAndIgnoreRemainingEvents()
         }
     }

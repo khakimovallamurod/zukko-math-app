@@ -9,6 +9,7 @@ import kotlinx.coroutines.withContext
 import uz.matharena.core.model.AppLanguage
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.model.ThemeMode
+import uz.matharena.core.profile.PersonalInfo
 import uz.matharena.core.profile.Profile
 import uz.matharena.core.profile.ProfileRepository
 
@@ -21,9 +22,29 @@ class LocalProfileRepository(
     override fun observeProfile(): Flow<Profile?> =
         queries.selectProfile().asFlow().mapToOneOrNull(ioDispatcher).map { row -> row?.toProfile() }
 
-    override suspend fun createProfile(nickname: String, avatarId: Int, grade: GradeLevel, language: AppLanguage) {
+    override suspend fun createProfile(
+        nickname: String,
+        avatarId: Int,
+        grade: GradeLevel,
+        language: AppLanguage,
+        personal: PersonalInfo,
+    ) {
         withContext(ioDispatcher) {
-            queries.insertProfile(nickname, avatarId.toLong(), grade.value.toLong(), language.code)
+            queries.insertProfile(
+                nickname,
+                avatarId.toLong(),
+                grade.value.toLong(),
+                language.code,
+                personal.firstName,
+                personal.lastName,
+                personal.age?.toLong(),
+            )
+        }
+    }
+
+    override suspend fun updatePersonalInfo(personal: PersonalInfo) {
+        withContext(ioDispatcher) {
+            queries.updatePersonalInfo(personal.firstName, personal.lastName, personal.age?.toLong())
         }
     }
 
@@ -56,5 +77,6 @@ class LocalProfileRepository(
         totalXp = total_xp,
         coins = coins,
         voiceEnabled = voice_enabled != 0L,
+        personal = PersonalInfo(first_name, last_name, age?.toInt()),
     )
 }

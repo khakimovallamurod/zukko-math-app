@@ -9,7 +9,13 @@ interface ProfileRepository {
     /** Profil hali yaratilmagan bo'lsa `null`. */
     fun observeProfile(): Flow<Profile?>
 
-    suspend fun createProfile(nickname: String, avatarId: Int, grade: GradeLevel, language: AppLanguage)
+    suspend fun createProfile(
+        nickname: String,
+        avatarId: Int,
+        grade: GradeLevel,
+        language: AppLanguage,
+        personal: PersonalInfo,
+    )
 
     suspend fun updateGrade(grade: GradeLevel)
 
@@ -20,4 +26,6 @@ interface ProfileRepository {
     suspend fun updateAvatar(avatarId: Int)
 
     suspend fun updateVoiceEnabled(enabled: Boolean)
+
+    suspend fun updatePersonalInfo(personal: PersonalInfo)
 }

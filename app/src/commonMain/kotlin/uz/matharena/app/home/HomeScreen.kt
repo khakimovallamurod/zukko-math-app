@@ -1,6 +1,7 @@
 package uz.matharena.app.home
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uz.matharena.core.profile.Profile
@@ -44,6 +46,7 @@ fun HomeScreen(
     viewModel: HomeViewModel,
     onGame: (gameId: String) -> Unit,
     onBadges: () -> Unit,
+    onProfile: () -> Unit,
     onSettings: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -54,8 +57,12 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Image(Images.avatar(profile.avatarId), contentDescription = strings.avatarDescription, modifier = Modifier.size(56.dp).clip(CircleShape))
-            Column(Modifier.weight(1f)) {
+            Image(
+                Images.avatar(profile.avatarId),
+                contentDescription = strings.profileTitle,
+                modifier = Modifier.size(56.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onProfile),
+            )
+            Column(Modifier.weight(1f).clickable(onClick = onProfile)) {
                 Text(profile.nickname, style = MaterialTheme.typography.titleLarge)
                 Text(strings.gradeLabel(profile.grade.value), style = MaterialTheme.typography.bodyMedium, color = MathArena.extraColors.muted)
             }

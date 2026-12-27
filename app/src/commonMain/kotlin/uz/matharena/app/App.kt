@@ -28,6 +28,8 @@ import org.koin.core.parameter.parametersOf
 import uz.matharena.app.badges.BadgesScreen
 import uz.matharena.app.home.HomeScreen
 import uz.matharena.app.navigation.BadgesRoute
+import uz.matharena.app.navigation.ProfileRoute
+import uz.matharena.app.profile.ProfileScreen
 import uz.matharena.app.navigation.SeriesRoute
 import uz.matharena.app.navigation.TestSetupRoute
 import uz.matharena.app.navigation.HomeRoute
@@ -130,7 +132,18 @@ private fun AppNavHost(appState: AppState, language: AppLanguage, onIntent: (App
                     viewModel = koinViewModel(),
                     onGame = { gameId -> navController.navigate(routeForGame(gameId)) },
                     onBadges = { navController.navigate(BadgesRoute) },
+                    onProfile = { navController.navigate(ProfileRoute) },
                     onSettings = { navController.navigate(SettingsRoute) },
+                )
+            }
+        }
+        composable<ProfileRoute> {
+            WithProfile(appState, retry) { profile ->
+                ProfileScreen(
+                    profile = profile,
+                    viewModel = koinViewModel(),
+                    onBadges = { navController.navigate(BadgesRoute) },
+                    onBack = { navController.popBackStack() },
                 )
             }
         }

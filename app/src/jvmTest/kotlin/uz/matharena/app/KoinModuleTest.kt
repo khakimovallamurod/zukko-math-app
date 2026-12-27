@@ -24,6 +24,7 @@ import uz.matharena.core.profile.ProfileRepository
 import uz.matharena.games.quickmath.QuickMathViewModel
 import uz.matharena.games.series.SeriesViewModel
 import uz.matharena.app.home.HomeViewModel
+import uz.matharena.app.profile.ProfileViewModel
 
 /** Koin grafidagi barcha bog'liqliklar haqiqatda yaratila olishini tekshiradi. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -48,6 +49,7 @@ class KoinModuleTest {
         assertNotNull(koin.get<NicknameViewModel> { parametersOf(1) })
         assertNotNull(koin.get<QuickMathViewModel> { parametersOf("g1.add20", 1) })
         assertNotNull(koin.get<HomeViewModel>())
+        assertNotNull(koin.get<ProfileViewModel>())
         assertNotNull(koin.get<SeriesViewModel> { parametersOf("bridge", 2, null, 10) })
         assertNotNull(koin.get<SeriesViewModel> { parametersOf("test", 3, "g3.divide", 20) })
         koin.close()

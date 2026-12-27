@@ -128,3 +128,13 @@ Hali ochiq: maktablar ro‘yxati manbasi (5), admin panel shakli (6), hosting (7
 - **2b**: Mini-sudoku, Shakl ustasi (tangram), Kasr pitsasi (3–4-sinf: oddiy ulushlar; kasrlarni qo‘shish 5-bosqichda).
 
 Promptda berilmagan 12 ta nishonni men taklif qildim ([04-nishonlar.md](04-nishonlar.md)); ro‘yxatni istalgan vaqtda tahrirlash mumkin.
+
+## 9. Profil va shaxsiy ma'lumotlar (2026-12-27)
+
+Promptning 12-bo‘limidagi “ism-familiya yig‘ilmaydi” qoidasi o‘zgartirildi:
+
+- Bola ism, familiya (ixtiyoriy) va yoshini (majburiy, 5–18) kiritadi.
+- Bu ma’lumot **faqat telefonda** saqlanadi: serverga yuborilmaydi, reytingda va boshqa o‘quvchilarga ko‘rinmaydi. Boshqalar faqat taxallus va avatarni ko‘radi.
+- Profil oynasi: avatar (o‘zgartirish shu yerda), ism, yosh, sinf, daraja, statistika, nishonlar. Reyting o‘rni 3-bosqichda server bilan qo‘shiladi.
+- “Dasturchi haqida” bo‘limi matni berilgach qo‘shiladi; tashqi havolalar ota-ona darvozasi orqali ochiladi.
+- Maxfiylik siyosati (3-bosqich) shunga ko‘ra yoziladi.

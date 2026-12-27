@@ -12,7 +12,6 @@ sealed interface SettingsIntent {
     data class ChangeLanguage(val language: AppLanguage) : SettingsIntent
     data class ChangeTheme(val mode: ThemeMode) : SettingsIntent
     data class ChangeGrade(val grade: GradeLevel) : SettingsIntent
-    data class ChangeAvatar(val avatarId: Int) : SettingsIntent
     data class ChangeVoice(val enabled: Boolean) : SettingsIntent
 }
 
@@ -26,7 +25,6 @@ class SettingsViewModel(private val profileRepository: ProfileRepository) :
                 is SettingsIntent.ChangeLanguage -> profileRepository.updateLanguage(intent.language)
                 is SettingsIntent.ChangeTheme -> profileRepository.updateThemeMode(intent.mode)
                 is SettingsIntent.ChangeGrade -> profileRepository.updateGrade(intent.grade)
-                is SettingsIntent.ChangeAvatar -> profileRepository.updateAvatar(intent.avatarId)
                 is SettingsIntent.ChangeVoice -> profileRepository.updateVoiceEnabled(intent.enabled)
             }
         }

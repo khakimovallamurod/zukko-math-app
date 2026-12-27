@@ -24,6 +24,7 @@ import uz.matharena.app.root.AppViewModel
 import uz.matharena.core.model.AppLanguage
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.model.ThemeMode
+import uz.matharena.core.profile.PersonalInfo
 import uz.matharena.core.profile.Profile
 import uz.matharena.core.profile.ProfileRepository
 
@@ -37,12 +38,19 @@ class AppViewModelTest {
     @AfterTest
     fun tearDown() = Dispatchers.resetMain()
 
-    private class FakeProfiles : ProfileRepository {
+    internal class FakeProfiles : ProfileRepository {
         val profile = MutableStateFlow<Profile?>(null)
         override fun observeProfile(): Flow<Profile?> = profile
-        override suspend fun createProfile(nickname: String, avatarId: Int, grade: GradeLevel, language: AppLanguage) {
-            profile.value = Profile(nickname, avatarId, grade, language, ThemeMode.SYSTEM, totalXp = 0, coins = 0)
+        override suspend fun createProfile(
+            nickname: String,
+            avatarId: Int,
+            grade: GradeLevel,
+            language: AppLanguage,
+            personal: PersonalInfo,
+        ) {
+            profile.value = Profile(nickname, avatarId, grade, language, ThemeMode.SYSTEM, totalXp = 0, coins = 0, personal = personal)
         }
+        override suspend fun updatePersonalInfo(personal: PersonalInfo) = profile.update { it?.copy(personal = personal) }
         override suspend fun updateGrade(grade: GradeLevel) = profile.update { it?.copy(grade = grade) }
         override suspend fun updateLanguage(language: AppLanguage) = profile.update { it?.copy(language = language) }
         override suspend fun updateThemeMode(mode: ThemeMode) = profile.update { it?.copy(themeMode = mode) }
@@ -62,6 +70,10 @@ class AppViewModelTest {
         val nickname = NicknameViewModel(GradeLevel(2), profiles)
         nickname.onIntent(NicknameIntent.Change("Lochin7"))
         nickname.onIntent(NicknameIntent.SelectAvatar(5))
+        nickname.onIntent(NicknameIntent.Submit(AppLanguage.RUSSIAN))
+        assertEquals(null, profiles.profile.value, "yoshsiz profil yaratilmaydi")
+        assertEquals(true, nickname.state.value.submitAttempted)
+        nickname.onIntent(NicknameIntent.ChangePersonal(PersonalInfo("Ali", "Valiyev", 8)))
         val effects = mutableListOf<NicknameEffect>()
         val job = launch { nickname.effects.collect { effects += it } }
         nickname.onIntent(NicknameIntent.Submit(AppLanguage.RUSSIAN))
@@ -71,6 +83,7 @@ class AppViewModelTest {
         assertEquals(AppLanguage.RUSSIAN, ready.profile.language)
         assertEquals(GradeLevel(2), ready.profile.grade)
         assertEquals(5, ready.profile.avatarId)
+        assertEquals(PersonalInfo("Ali", "Valiyev", 8), ready.profile.personal)
         assertEquals(listOf<NicknameEffect>(NicknameEffect.ProfileCreated), effects)
         job.cancel()
     }
@@ -80,6 +93,7 @@ class AppViewModelTest {
         val profiles = FakeProfiles()
         val nickname = NicknameViewModel(GradeLevel(1), profiles)
         nickname.onIntent(NicknameIntent.Change("Ali Valiyev"))
+        nickname.onIntent(NicknameIntent.ChangePersonal(PersonalInfo(age = 7)))
         assertEquals(false, nickname.state.value.isValid)
         nickname.onIntent(NicknameIntent.Submit(AppLanguage.UZBEK))
         assertEquals(null, profiles.profile.value)

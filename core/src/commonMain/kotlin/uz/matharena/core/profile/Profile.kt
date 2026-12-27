@@ -4,7 +4,10 @@ import uz.matharena.core.model.AppLanguage
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.model.ThemeMode
 
-/** Qurilmadagi o'quvchi profili. Ism-familiya yo'q, faqat taxallus va avatar. */
+/**
+ * Qurilmadagi o'quvchi profili. Boshqalarga faqat [nickname] va avatar ko'rinadi;
+ * [personal] (ism, familiya, yosh) faqat shu telefonda.
+ */
 data class Profile(
     val nickname: String,
     val avatarId: Int,
@@ -15,4 +18,5 @@ data class Profile(
     val coins: Long,
     /** 1–4-sinf uchun savollarni ovoz chiqarib o'qish. */
     val voiceEnabled: Boolean = true,
+    val personal: PersonalInfo = PersonalInfo(),
 )

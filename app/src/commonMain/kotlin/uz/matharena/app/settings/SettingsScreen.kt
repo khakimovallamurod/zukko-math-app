@@ -18,7 +18,6 @@ import uz.matharena.core.model.AppLanguage
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.model.ThemeMode
 import uz.matharena.core.profile.Profile
-import uz.matharena.app.common.AvatarPicker
 import uz.matharena.designsystem.components.BackTopBar
 import uz.matharena.designsystem.components.rememberSpeechAvailable
 import uz.matharena.designsystem.theme.MathArena
@@ -57,8 +56,6 @@ fun SettingsScreen(profile: Profile, viewModel: SettingsViewModel, onBack: () ->
             if (!rememberSpeechAvailable()) {
                 Text(strings.voiceUnavailable, style = MaterialTheme.typography.bodyMedium, color = MathArena.extraColors.muted)
             }
-            Text(strings.chooseAvatar, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 12.dp))
-            AvatarPicker(selected = profile.avatarId, onSelect = { viewModel.onIntent(SettingsIntent.ChangeAvatar(it)) })
             Section(strings.grade) {
                 GradeLevel.all.filter(TopicCatalog::hasContent).forEach { grade ->
                     Option(strings.gradeLabel(grade.value), profile.grade == grade) {

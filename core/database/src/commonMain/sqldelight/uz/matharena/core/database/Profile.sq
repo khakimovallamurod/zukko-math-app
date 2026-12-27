@@ -7,15 +7,22 @@ CREATE TABLE LocalProfile (
     theme_mode TEXT NOT NULL DEFAULT 'SYSTEM',
     total_xp INTEGER NOT NULL DEFAULT 0,
     coins INTEGER NOT NULL DEFAULT 0,
-    voice_enabled INTEGER NOT NULL DEFAULT 1
+    voice_enabled INTEGER NOT NULL DEFAULT 1,
+    -- Faqat telefonda saqlanadi, serverga yuborilmaydi.
+    first_name TEXT NOT NULL DEFAULT '',
+    last_name TEXT NOT NULL DEFAULT '',
+    age INTEGER
 );
 
 selectProfile:
 SELECT * FROM LocalProfile WHERE id = 1;
 
 insertProfile:
-INSERT OR REPLACE INTO LocalProfile (id, nickname, avatar_id, grade, language, theme_mode, total_xp, coins)
-VALUES (1, ?, ?, ?, ?, 'SYSTEM', 0, 0);
+INSERT OR REPLACE INTO LocalProfile (id, nickname, avatar_id, grade, language, theme_mode, total_xp, coins, first_name, last_name, age)
+VALUES (1, ?, ?, ?, ?, 'SYSTEM', 0, 0, ?, ?, ?);
+
+updatePersonalInfo:
+UPDATE LocalProfile SET first_name = ?, last_name = ?, age = ? WHERE id = 1;
 
 updateGrade:
 UPDATE LocalProfile SET grade = ? WHERE id = 1;

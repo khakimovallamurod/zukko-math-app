@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uz.matharena.core.model.AppLanguage
 import uz.matharena.app.common.AvatarPicker
+import uz.matharena.app.common.PersonalInfoFields
 import uz.matharena.designsystem.components.BackTopBar
 import uz.matharena.designsystem.components.Images
 import uz.matharena.designsystem.components.PrimaryButton
@@ -49,15 +50,22 @@ fun NicknameScreen(
         }
     }
     Column(Modifier.fillMaxSize().imePadding()) {
-        BackTopBar(strings.nicknameTitle, onBack)
+        BackTopBar(strings.profileTitle, onBack)
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(MathArena.dimensions.screenPadding),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            PersonalInfoFields(
+                info = state.personal,
+                onChange = { viewModel.onIntent(NicknameIntent.ChangePersonal(it)) },
+                showAgeError = state.submitAttempted,
+            )
+            Text(strings.personalPrivacyNote, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
             Image(Images.avatar(state.avatarId), contentDescription = strings.avatarDescription, modifier = Modifier.size(112.dp))
             Text(strings.chooseAvatar, style = MaterialTheme.typography.titleMedium)
             AvatarPicker(selected = state.avatarId, onSelect = { viewModel.onIntent(NicknameIntent.SelectAvatar(it)) })
+            Text(strings.nicknameTitle, style = MaterialTheme.typography.titleMedium)
             Text(strings.nicknameSubtitle, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
             OutlinedTextField(
                 value = state.nickname,

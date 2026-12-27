@@ -1,0 +1,4 @@
+-- 2 → 3: bolaning ismi, familiyasi va yoshi (faqat telefonda saqlanadi).
+ALTER TABLE LocalProfile ADD COLUMN first_name TEXT NOT NULL DEFAULT '';
+ALTER TABLE LocalProfile ADD COLUMN last_name TEXT NOT NULL DEFAULT '';
+ALTER TABLE LocalProfile ADD COLUMN age INTEGER;

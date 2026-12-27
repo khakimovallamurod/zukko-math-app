@@ -22,6 +22,7 @@ import uz.matharena.games.series.SeriesKind
 import uz.matharena.games.series.SeriesViewModel
 import uz.matharena.rewards.RecordGameResult
 import uz.matharena.app.home.HomeViewModel
+import uz.matharena.app.profile.ProfileViewModel
 
 /** Platforma moduli `SqlDriver` va [IO_DISPATCHER] nomli dispatcher'ni beradi. */
 const val IO_DISPATCHER = "io"
@@ -49,6 +50,7 @@ val appModule = module {
         )
     }
     viewModel { HomeViewModel(get(), get()) }
+    viewModel { ProfileViewModel(get(), get(), get()) }
     viewModel { params ->
         val gameId = params.get<String>(0)
         SeriesViewModel(
