@@ -8,6 +8,11 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    # pipefail: `| tee` Gradle xatosini yashirmasin
+    shell: bash
+
 jobs:
   build:
     runs-on: ubuntu-latest
