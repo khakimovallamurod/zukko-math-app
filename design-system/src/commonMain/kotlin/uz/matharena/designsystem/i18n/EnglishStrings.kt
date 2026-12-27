@@ -371,5 +371,4 @@ internal object EnglishStrings : Strings {
     override fun stationsDone(done: Int, total: Int) = "Stations: $done / $total"
     override val openMap = "Open the map"
     override val seeAll = "See all →"
-    override val gamesTitle = "Games"
 }

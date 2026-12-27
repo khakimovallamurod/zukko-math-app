@@ -367,5 +367,4 @@ internal object UzbekStrings : Strings {
     override fun stationsDone(done: Int, total: Int) = "Bekatlar: $done / $total"
     override val openMap = "Xaritani ochish"
     override val seeAll = "Hammasi →"
-    override val gamesTitle = "O‘yinlar"
 }

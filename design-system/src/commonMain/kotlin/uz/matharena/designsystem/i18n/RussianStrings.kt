@@ -388,5 +388,4 @@ internal object RussianStrings : Strings {
     override fun stationsDone(done: Int, total: Int) = "Станции: $done / $total"
     override val openMap = "Открыть карту"
     override val seeAll = "Все →"
-    override val gamesTitle = "Игры"
 }

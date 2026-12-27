@@ -256,7 +256,6 @@ interface Strings {
     fun stationsDone(done: Int, total: Int): String
     val openMap: String
     val seeAll: String
-    val gamesTitle: String
 }
 
 fun stringsFor(language: AppLanguage): Strings = when (language) {
