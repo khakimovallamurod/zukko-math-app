@@ -1,5 +1,9 @@
 package uz.matharena.games.quickmath
 
+import uz.matharena.core.audio.SoundEffect
+import uz.matharena.designsystem.components.Confetti
+import uz.matharena.designsystem.components.GameMusic
+import uz.matharena.designsystem.components.PlaySoundOnce
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -46,6 +50,7 @@ import uz.matharena.games.common.QuestionCard
 @Composable
 fun QuickMathScreen(viewModel: QuickMathViewModel, onExit: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    GameMusic()
     when (state.phase) {
         QuickMathPhase.LOADING -> LoadingView()
         QuickMathPhase.ERROR -> ErrorView(onRetry = { viewModel.onIntent(QuickMathIntent.PlayAgain) })
@@ -94,6 +99,7 @@ private fun PlayingContent(state: QuickMathState, onChoose: (Int) -> Unit, onExi
     val question = state.question ?: return
     var confirmExit by remember { mutableStateOf(false) }
     GameBackHandler(enabled = !confirmExit) { confirmExit = true }
+    PlaySoundOnce(state.reveal, if (state.reveal?.isCorrect == true) SoundEffect.CORRECT else SoundEffect.WRONG)
 
     Box(Modifier.fillMaxSize()) {
         Column(

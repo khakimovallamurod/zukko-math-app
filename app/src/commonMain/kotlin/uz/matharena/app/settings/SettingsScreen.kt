@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import uz.matharena.core.model.AppLanguage
 import uz.matharena.core.model.GradeLevel
 import uz.matharena.core.model.ThemeMode
+import uz.matharena.app.common.AboutCard
 import uz.matharena.core.profile.Profile
 import uz.matharena.designsystem.components.BackTopBar
 import uz.matharena.designsystem.components.rememberSpeechAvailable
@@ -56,10 +57,19 @@ fun SettingsScreen(profile: Profile, viewModel: SettingsViewModel, onBack: () ->
             if (!rememberSpeechAvailable()) {
                 Text(strings.voiceUnavailable, style = MaterialTheme.typography.bodyMedium, color = MathArena.extraColors.muted)
             }
+            Section(strings.soundSetting) {
+                Option(strings.enabled, profile.soundEnabled) { viewModel.onIntent(SettingsIntent.ChangeSound(true)) }
+                Option(strings.disabled, !profile.soundEnabled) { viewModel.onIntent(SettingsIntent.ChangeSound(false)) }
+            }
+            Section(strings.musicSetting) {
+                Option(strings.enabled, profile.musicEnabled) { viewModel.onIntent(SettingsIntent.ChangeMusic(true)) }
+                Option(strings.disabled, !profile.musicEnabled) { viewModel.onIntent(SettingsIntent.ChangeMusic(false)) }
+            }
             Section(strings.reduceMotionSetting) {
                 Option(strings.enabled, profile.reduceMotion) { viewModel.onIntent(SettingsIntent.ChangeReduceMotion(true)) }
                 Option(strings.disabled, !profile.reduceMotion) { viewModel.onIntent(SettingsIntent.ChangeReduceMotion(false)) }
             }
+            AboutCard(Modifier.padding(top = 16.dp))
         }
     }
 }

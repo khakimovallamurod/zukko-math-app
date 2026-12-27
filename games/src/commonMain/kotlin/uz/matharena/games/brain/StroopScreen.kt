@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uz.matharena.designsystem.components.BackTopBar
+import uz.matharena.designsystem.components.GameMusic
 import uz.matharena.designsystem.components.PrimaryButton
 import uz.matharena.designsystem.theme.MathArena
 import uz.matharena.engine.brain.InkColor
@@ -35,6 +36,7 @@ import uz.matharena.engine.game.GameId
 @Composable
 fun StroopScreen(viewModel: StroopViewModel, onExit: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    GameMusic()
     val strings = MathArena.strings
     val requestExit = rememberExitGuard(state.phase == BrainPhase.INPUT, onExit)
     Column(Modifier.fillMaxSize()) {

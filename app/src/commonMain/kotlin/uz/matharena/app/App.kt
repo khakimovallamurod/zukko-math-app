@@ -71,11 +71,14 @@ import uz.matharena.core.model.AppLanguage
 import uz.matharena.core.model.ThemeMode
 import uz.matharena.core.practice.PracticeRepository
 import uz.matharena.core.profile.Profile
+import uz.matharena.core.audio.SoundPlayer
 import uz.matharena.core.speech.Speaker
 import uz.matharena.designsystem.components.ErrorView
 import uz.matharena.designsystem.components.Images
 import uz.matharena.designsystem.components.LoadingView
+import uz.matharena.designsystem.components.LocalSound
 import uz.matharena.designsystem.components.LocalSpeech
+import uz.matharena.designsystem.components.SoundSettings
 import uz.matharena.designsystem.components.SpeechSettings
 import uz.matharena.designsystem.theme.MathArena
 import uz.matharena.designsystem.theme.MathArenaTheme
@@ -136,7 +139,12 @@ fun App() {
             language = language,
             autoRead = profile != null && profile.voiceEnabled && profile.grade.isPrimary,
         )
-        CompositionLocalProvider(LocalSpeech provides speech) {
+        val sound = SoundSettings(
+            player = getKoin().getOrNull<SoundPlayer>(),
+            effects = profile?.soundEnabled ?: true,
+            music = profile?.musicEnabled ?: true,
+        )
+        CompositionLocalProvider(LocalSpeech provides speech, LocalSound provides sound) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 Box(Modifier.safeDrawingPadding()) {
                     AppNavHost(appState, language, onIntent = appViewModel::onIntent)

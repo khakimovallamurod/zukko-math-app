@@ -1,7 +1,12 @@
 package uz.matharena.games.brain
 
+import uz.matharena.core.audio.SoundEffect
+import uz.matharena.designsystem.components.Confetti
+import uz.matharena.designsystem.components.GameMusic
+import uz.matharena.designsystem.components.PlaySoundOnce
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -95,6 +100,7 @@ internal fun BrainFeedback(correct: Boolean, onNext: () -> Unit, details: @Compo
     val strings = MathArena.strings
     val message = if (correct) strings.correct else strings.brainWrong
     AutoRead(message)
+    PlaySoundOnce(Unit, if (correct) SoundEffect.CORRECT else SoundEffect.WRONG)
     Card(
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
@@ -135,6 +141,13 @@ internal fun BrainFinished(
     workout: WorkoutStep? = null,
 ) {
     val strings = MathArena.strings
+    // Rekord — fanfara va konfetti; daraja o'tilgan bo'lsa — quvnoq ohang.
+    val record = outcome?.isNewRecord == true
+    PlaySoundOnce(
+        outcome?.takeIf { it.best > 0 },
+        if (record) SoundEffect.CELEBRATE else SoundEffect.SUCCESS,
+    )
+    Box {
     Column(
         Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -163,6 +176,8 @@ internal fun BrainFinished(
             PrimaryButton(strings.playAgain, onAgain)
         }
         SecondaryButton(strings.toHome, onHome)
+    }
+    Confetti(if (record) outcome else null, Modifier.matchParentSize())
     }
 }
 

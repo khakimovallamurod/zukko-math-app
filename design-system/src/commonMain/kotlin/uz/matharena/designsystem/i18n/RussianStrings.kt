@@ -388,4 +388,10 @@ internal object RussianStrings : Strings {
     override fun stationsDone(done: Int, total: Int) = "Станции: $done / $total"
     override val openMap = "Открыть карту"
     override val seeAll = "Все →"
+    override val soundSetting = "Звуки"
+    override val musicSetting = "Фоновая музыка"
+    override val aboutTitle = "Автор приложения"
+    override val aboutAuthorLabel = "Автор"
+    override val aboutText = "Приложение для детей и молодёжи, развивающее устный счёт, память, внимание и логику. Работает без интернета, все данные хранятся только на этом телефоне."
+    override val copyrightNotice = "© 2026 $AUTHOR_NAME. Все права защищены."
 }

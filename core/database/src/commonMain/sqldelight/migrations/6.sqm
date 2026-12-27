@@ -1,0 +1,3 @@
+-- 6 → 7: ovozlar va fon musiqasi sozlamalari.
+ALTER TABLE LocalProfile ADD COLUMN sound_enabled INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE LocalProfile ADD COLUMN music_enabled INTEGER NOT NULL DEFAULT 1;

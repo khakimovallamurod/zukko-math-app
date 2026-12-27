@@ -39,3 +39,9 @@ python3 tools/svg2vector.py design/launcher androidApp/src/main/res/drawable
 Ikkinchi buyruqdan keyin `ic_launcher_foreground.xml` dagi o‘lchamni 108dp ga qo‘ying (adaptive icon).
 
 Shrift: Nunito, SIL Open Font License 1.1 (`design-system/src/commonMain/composeResources/font/OFL-nunito.txt`).
+
+## Muallif va mualliflik huquqi
+
+© 2026 Khakimov Allamurod. Barcha huquqlar himoyalangan.
+
+Ilovadagi ovozlar va fon musiqasi `tools/audio/make_sounds.py` bilan noldan sintez qilingan, rasmlar `design/svg` da loyiha uchun chizilgan. Tashqi ovoz yoki rasm namunalari ishlatilmagan.

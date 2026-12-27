@@ -1,5 +1,7 @@
 package uz.matharena.app.profile
 
+import uz.matharena.app.common.AboutCard
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -75,6 +77,7 @@ fun ProfileScreen(profile: Profile, viewModel: ProfileViewModel, onBadges: () ->
 
             Text(strings.chooseAvatar, style = MaterialTheme.typography.titleLarge, modifier = Modifier.fillMaxWidth())
             AvatarPicker(selected = profile.avatarId, onSelect = { viewModel.onIntent(ProfileIntent.ChangeAvatar(it)) })
+            AboutCard()
         }
     }
 

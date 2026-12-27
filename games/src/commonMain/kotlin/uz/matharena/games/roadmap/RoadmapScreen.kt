@@ -1,5 +1,9 @@
 package uz.matharena.games.roadmap
 
+import uz.matharena.core.audio.SoundEffect
+import uz.matharena.designsystem.components.Confetti
+import uz.matharena.designsystem.components.GameMusic
+import uz.matharena.designsystem.components.PlaySoundOnce
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -123,6 +127,7 @@ fun RoadmapScreen(
         }
     }
 
+    PlaySoundOnce(state.chestReward, SoundEffect.SUCCESS)
     state.chestReward?.let { coins ->
         AlertDialog(
             onDismissRequest = { viewModel.onIntent(RoadmapIntent.DismissChest) },

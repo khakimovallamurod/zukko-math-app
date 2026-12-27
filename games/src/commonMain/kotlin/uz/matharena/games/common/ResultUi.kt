@@ -1,7 +1,12 @@
 package uz.matharena.games.common
 
+import uz.matharena.core.audio.SoundEffect
+import uz.matharena.designsystem.components.Confetti
+import uz.matharena.designsystem.components.GameMusic
+import uz.matharena.designsystem.components.PlaySoundOnce
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -46,6 +51,10 @@ internal fun GameResultContent(
     onHome: () -> Unit,
 ) {
     val strings = MathArena.strings
+    // Yaxshi natija (2–3 yulduz) — fanfara va konfetti; qolganida ham quvnoq, dalda beruvchi ohang.
+    val great = result.stars >= 2
+    PlaySoundOnce(result, if (great) SoundEffect.CELEBRATE else SoundEffect.SUCCESS)
+    Box(Modifier.fillMaxSize()) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(MathArena.dimensions.screenPadding),
         verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -84,6 +93,8 @@ internal fun GameResultContent(
         if (result.answers.isNotEmpty()) SecondaryButton(strings.reviewMistakes, onReview)
         PrimaryButton(strings.playAgain, onPlayAgain)
         SecondaryButton(strings.toHome, onHome)
+    }
+    Confetti(if (great) result else null, Modifier.matchParentSize())
     }
 }
 

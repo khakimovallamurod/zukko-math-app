@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uz.matharena.designsystem.components.BackTopBar
+import uz.matharena.designsystem.components.GameMusic
 import uz.matharena.designsystem.components.PrimaryButton
 import uz.matharena.designsystem.theme.MathArena
 import uz.matharena.engine.game.GameId
@@ -33,6 +34,7 @@ import uz.matharena.engine.iq.IqPuzzle
 @Composable
 fun IqScreen(viewModel: IqViewModel, onExit: () -> Unit, workout: WorkoutStep? = null) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    GameMusic()
     val strings = MathArena.strings
     val playing = state.phase == BrainPhase.INPUT || state.phase == BrainPhase.FEEDBACK
     val requestExit = rememberExitGuard(playing, onExit)

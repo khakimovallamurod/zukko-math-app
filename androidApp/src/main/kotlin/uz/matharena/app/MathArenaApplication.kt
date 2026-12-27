@@ -10,6 +10,7 @@ import org.koin.dsl.module
 import uz.matharena.app.di.IO_DISPATCHER
 import uz.matharena.app.di.appModule
 import uz.matharena.core.database.createAndroidDriver
+import uz.matharena.core.audio.SoundPlayer
 import uz.matharena.core.speech.Speaker
 
 class MathArenaApplication : Application() {
@@ -19,6 +20,7 @@ class MathArenaApplication : Application() {
             single { createAndroidDriver(androidContext()) }
             single<CoroutineDispatcher>(named(IO_DISPATCHER)) { Dispatchers.IO }
             single<Speaker> { AndroidSpeaker(androidContext()) }
+            single<SoundPlayer> { AndroidSoundPlayer(androidContext()) }
         }
         startKoin {
             androidContext(this@MathArenaApplication)

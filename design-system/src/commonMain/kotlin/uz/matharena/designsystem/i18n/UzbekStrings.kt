@@ -367,4 +367,10 @@ internal object UzbekStrings : Strings {
     override fun stationsDone(done: Int, total: Int) = "Bekatlar: $done / $total"
     override val openMap = "Xaritani ochish"
     override val seeAll = "Hammasi →"
+    override val soundSetting = "Ovozlar"
+    override val musicSetting = "Fon musiqasi"
+    override val aboutTitle = "Ilova muallifi"
+    override val aboutAuthorLabel = "Muallif"
+    override val aboutText = "Bolalar va yoshlar uchun aqliy hisob, xotira, diqqat va mantiqni rivojlantiruvchi ilova. Internetsiz ishlaydi, barcha ma’lumotlar faqat shu telefonda saqlanadi."
+    override val copyrightNotice = "© 2026 $AUTHOR_NAME. Barcha huquqlar himoyalangan."
 }

@@ -1,7 +1,12 @@
 package uz.matharena.games.common
 
+import uz.matharena.core.audio.SoundEffect
+import uz.matharena.designsystem.components.Confetti
+import uz.matharena.designsystem.components.GameMusic
+import uz.matharena.designsystem.components.PlaySoundOnce
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,6 +33,8 @@ internal fun PuzzleSolved(
     onHome: () -> Unit,
 ) {
     val strings = MathArena.strings
+    PlaySoundOnce(Unit, SoundEffect.CELEBRATE)
+    Box {
     Column(
         Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -49,5 +56,7 @@ internal fun PuzzleSolved(
         }
         PrimaryButton(primaryLabel, onPrimary)
         SecondaryButton(strings.toHome, onHome)
+    }
+    Confetti(Unit, Modifier.matchParentSize())
     }
 }

@@ -1,5 +1,9 @@
 package uz.matharena.games.series
 
+import uz.matharena.core.audio.SoundEffect
+import uz.matharena.designsystem.components.Confetti
+import uz.matharena.designsystem.components.GameMusic
+import uz.matharena.designsystem.components.PlaySoundOnce
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -54,6 +58,7 @@ import uz.matharena.games.pizza.PizzaBoard
 fun SeriesScreen(viewModel: SeriesViewModel, onExit: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val strings = MathArena.strings
+    GameMusic()
     when (state.phase) {
         SeriesPhase.LOADING -> LoadingView()
         SeriesPhase.ERROR -> ErrorView(onRetry = { viewModel.onIntent(SeriesIntent.PlayAgain) })
@@ -92,6 +97,7 @@ private fun Playing(state: SeriesState, onChoose: (Int) -> Unit, onSubmitValue: 
     val question = state.question ?: return
     var confirmExit by remember { mutableStateOf(false) }
     GameBackHandler(enabled = !confirmExit) { confirmExit = true }
+    PlaySoundOnce(state.reveal, if (state.reveal?.isCorrect == true) SoundEffect.CORRECT else SoundEffect.WRONG)
     val current = (state.answeredCount + if (state.reveal == null) 1 else 0).coerceAtMost(state.questionCount)
 
     val scroll = rememberScrollState()

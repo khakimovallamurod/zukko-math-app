@@ -1,5 +1,9 @@
 package uz.matharena.games.sudoku
 
+import uz.matharena.core.audio.SoundEffect
+import uz.matharena.designsystem.components.Confetti
+import uz.matharena.designsystem.components.GameMusic
+import uz.matharena.designsystem.components.PlaySoundOnce
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,6 +49,7 @@ fun SudokuScreen(viewModel: SudokuViewModel, onExit: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val strings = MathArena.strings
     val puzzle = state.puzzle
+    GameMusic()
     Column(Modifier.fillMaxSize()) {
         BackTopBar(strings.gameTitle("sudoku"), onBack = onExit)
         when {

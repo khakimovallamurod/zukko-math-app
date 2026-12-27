@@ -12,6 +12,8 @@ sealed interface SettingsIntent {
     data class ChangeTheme(val mode: ThemeMode) : SettingsIntent
     data class ChangeVoice(val enabled: Boolean) : SettingsIntent
     data class ChangeReduceMotion(val enabled: Boolean) : SettingsIntent
+    data class ChangeSound(val enabled: Boolean) : SettingsIntent
+    data class ChangeMusic(val enabled: Boolean) : SettingsIntent
 }
 
 /** Sozlamalar profilda saqlanadi; ekran profilni ilova holatidan oladi, shuning uchun bu yerda holat yo'q. */
@@ -25,6 +27,8 @@ class SettingsViewModel(private val profileRepository: ProfileRepository) :
                 is SettingsIntent.ChangeTheme -> profileRepository.updateThemeMode(intent.mode)
                 is SettingsIntent.ChangeVoice -> profileRepository.updateVoiceEnabled(intent.enabled)
                 is SettingsIntent.ChangeReduceMotion -> profileRepository.updateReduceMotion(intent.enabled)
+                is SettingsIntent.ChangeSound -> profileRepository.updateSoundEnabled(intent.enabled)
+                is SettingsIntent.ChangeMusic -> profileRepository.updateMusicEnabled(intent.enabled)
             }
         }
     }

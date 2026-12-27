@@ -22,6 +22,7 @@ kotlin {
             api(libs.compose.ui)
             api(libs.compose.material3)
             api(libs.compose.components.resources)
+            implementation(libs.androidx.lifecycle.runtime.compose)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

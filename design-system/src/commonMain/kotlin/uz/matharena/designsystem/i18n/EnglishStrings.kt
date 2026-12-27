@@ -371,4 +371,10 @@ internal object EnglishStrings : Strings {
     override fun stationsDone(done: Int, total: Int) = "Stations: $done / $total"
     override val openMap = "Open the map"
     override val seeAll = "See all →"
+    override val soundSetting = "Sounds"
+    override val musicSetting = "Background music"
+    override val aboutTitle = "About the author"
+    override val aboutAuthorLabel = "Author"
+    override val aboutText = "An app for children and young people that builds mental maths, memory, focus and logic. Works offline; all data stays on this phone."
+    override val copyrightNotice = "© 2026 $AUTHOR_NAME. All rights reserved."
 }

@@ -1,7 +1,12 @@
 package uz.matharena.games.brain
 
+import uz.matharena.core.audio.SoundEffect
+import uz.matharena.designsystem.components.Confetti
+import uz.matharena.designsystem.components.GameMusic
+import uz.matharena.designsystem.components.PlaySoundOnce
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -20,7 +25,6 @@ import uz.matharena.designsystem.components.Images
 import uz.matharena.designsystem.components.OwlMood
 import uz.matharena.designsystem.components.PrimaryButton
 import uz.matharena.designsystem.components.SecondaryButton
-import uz.matharena.designsystem.components.StarBurst
 import uz.matharena.designsystem.theme.MathArena
 
 /** Kunlik miya mashqi tugadi: bugun belgilanadi, mashq qilingan kunlar soni ko'rsatiladi. */
@@ -29,16 +33,19 @@ fun WorkoutDoneScreen(viewModel: WorkoutDoneViewModel, onGrowth: () -> Unit, onH
     val state by viewModel.state.collectAsStateWithLifecycle()
     val strings = MathArena.strings
     AutoRead(strings.workoutDone)
+    PlaySoundOnce(Unit, SoundEffect.CELEBRATE)
+    Box(Modifier.fillMaxSize()) {
     Column(
         Modifier.fillMaxSize().padding(MathArena.dimensions.screenPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
     ) {
-        StarBurst(trigger = 1)
         Image(Images.owl(OwlMood.HAPPY), contentDescription = strings.owlDescription, modifier = Modifier.size(160.dp))
         Text(strings.workoutDone, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         if (state.workoutDays > 0) Text(strings.workoutDays(state.workoutDays), style = MaterialTheme.typography.titleLarge)
         PrimaryButton(strings.gameTitle("growth"), onGrowth)
         SecondaryButton(strings.toHome, onHome)
+    }
+    Confetti(Unit, Modifier.matchParentSize())
     }
 }

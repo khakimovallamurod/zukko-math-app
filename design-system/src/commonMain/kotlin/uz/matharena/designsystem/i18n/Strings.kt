@@ -256,7 +256,16 @@ interface Strings {
     fun stationsDone(done: Int, total: Int): String
     val openMap: String
     val seeAll: String
+    val soundSetting: String
+    val musicSetting: String
+    val aboutTitle: String
+    val aboutAuthorLabel: String
+    val aboutText: String
+    val copyrightNotice: String
 }
+
+/** Ilova muallifi (mualliflik huquqi egasi). Ism har tilda bir xil yoziladi. */
+const val AUTHOR_NAME = "Khakimov Allamurod"
 
 fun stringsFor(language: AppLanguage): Strings = when (language) {
     AppLanguage.UZBEK -> UzbekStrings

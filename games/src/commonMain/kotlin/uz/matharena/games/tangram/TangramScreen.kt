@@ -1,5 +1,9 @@
 package uz.matharena.games.tangram
 
+import uz.matharena.core.audio.SoundEffect
+import uz.matharena.designsystem.components.Confetti
+import uz.matharena.designsystem.components.GameMusic
+import uz.matharena.designsystem.components.PlaySoundOnce
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
@@ -65,6 +69,7 @@ fun TangramScreen(viewModel: TangramViewModel, onExit: () -> Unit) {
     val strings = MathArena.strings
     val board = state.board
     val levelIndex = state.levelIndex
+    GameMusic()
     Column(Modifier.fillMaxSize()) {
         if (board == null || levelIndex == null) {
             BackTopBar(strings.gameTitle("tangram"), onBack = onExit)

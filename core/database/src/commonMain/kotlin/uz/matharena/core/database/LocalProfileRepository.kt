@@ -77,6 +77,14 @@ class LocalProfileRepository(
         withContext(ioDispatcher) { queries.updateReduceMotion(if (enabled) 1L else 0L) }
     }
 
+    override suspend fun updateSoundEnabled(enabled: Boolean) {
+        withContext(ioDispatcher) { queries.updateSoundEnabled(if (enabled) 1L else 0L) }
+    }
+
+    override suspend fun updateMusicEnabled(enabled: Boolean) {
+        withContext(ioDispatcher) { queries.updateMusicEnabled(if (enabled) 1L else 0L) }
+    }
+
     private fun LocalProfile.toProfile() = Profile(
         nickname = nickname,
         avatarId = avatar_id.toInt(),
@@ -88,5 +96,7 @@ class LocalProfileRepository(
         voiceEnabled = voice_enabled != 0L,
         personal = PersonalInfo(first_name, last_name, age?.toInt()),
         reduceMotion = reduce_motion != 0L,
+        soundEnabled = sound_enabled != 0L,
+        musicEnabled = music_enabled != 0L,
     )
 }
