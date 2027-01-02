@@ -53,9 +53,10 @@ class MigrationTest {
         assertEquals(31, profile.coins)
         assertEquals(true, profile.voiceEnabled)
         assertEquals(PlayerProgress(), LocalPracticeRepository(database, Dispatchers.Unconfined).loadProgress())
-        assertEquals(7L, MathArenaDatabase.Schema.version)
+        assertEquals(8L, MathArenaDatabase.Schema.version)
         assertEquals(true, profile.soundEnabled)
         assertEquals(true, profile.musicEnabled)
+        assertEquals(true, profile.hapticsEnabled)
         assertEquals(false, profile.reduceMotion)
         assertEquals(PersonalInfo(), profile.personal)
         val stages = LocalStageRepository(database, Dispatchers.Unconfined)
@@ -64,5 +65,81 @@ class MigrationTest {
         val skills = LocalSkillRepository(database, Dispatchers.Unconfined)
         skills.saveScore("anzan", 20_000, 3)
         assertEquals(mapOf("anzan" to 3), skills.observeBest().first())
+    }
+
+    @Test
+    fun version7MigratesToVersion8PreservingAllUserData() = runTest {
+        val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
+        version1Schema.forEach { driver.execute(null, it.trimIndent(), 0) }
+        MathArenaDatabase.Schema.migrate(driver, 1L, 7L)
+
+        // Populate rich existing user data at v7 before upgrading to v8.
+        driver.execute(
+            null,
+            """
+            UPDATE LocalProfile
+            SET nickname = 'ZukkoAli',
+                avatar_id = 4,
+                grade = 5,
+                language = 'uz',
+                theme_mode = 'LIGHT',
+                total_xp = 1480,
+                coins = 215,
+                voice_enabled = 0,
+                first_name = 'Ali',
+                last_name = 'Karimov',
+                age = 11,
+                reduce_motion = 1,
+                sound_enabled = 0,
+                music_enabled = 1
+            WHERE id = 1
+            """.trimIndent(),
+            0,
+        )
+        driver.execute(
+            null,
+            "INSERT INTO StageProgress (stage_id, stars) VALUES ('adv.g1.add20.EASY', 3)",
+            0,
+        )
+        driver.execute(
+            null,
+            "INSERT INTO SkillScore (skill, day, score) VALUES ('anzan', 20100, 5)",
+            0,
+        )
+        driver.execute(
+            null,
+            "INSERT INTO TopicState (topic_code, difficulty, xp_day, xp_today) VALUES ('g1.add20', 'HARD', 20100, 120)",
+            0,
+        )
+
+        // Upgrade strictly from v7 -> v8.
+        MathArenaDatabase.Schema.migrate(driver, 7L, 8L)
+
+        val database = MathArenaDatabase(driver)
+        val profile = LocalProfileRepository(database, Dispatchers.Unconfined).observeProfile().first()!!
+        assertEquals("ZukkoAli", profile.nickname)
+        assertEquals(4, profile.avatarId)
+        assertEquals(5, profile.grade.value)
+        assertEquals("uz", profile.language.code)
+        assertEquals("LIGHT", profile.themeMode.name)
+        assertEquals(1480L, profile.totalXp)
+        assertEquals(215L, profile.coins)
+        assertEquals(false, profile.voiceEnabled)
+        assertEquals(PersonalInfo("Ali", "Karimov", 11), profile.personal)
+        assertEquals(true, profile.reduceMotion)
+        assertEquals(false, profile.soundEnabled)
+        assertEquals(true, profile.musicEnabled)
+        assertEquals(true, profile.hapticsEnabled)
+
+        // Verify toggling haptics persists without altering anything else.
+        val profileRepo = LocalProfileRepository(database, Dispatchers.Unconfined)
+        profileRepo.updateHapticsEnabled(false)
+        assertEquals(false, profileRepo.observeProfile().first()!!.hapticsEnabled)
+        assertEquals(1480L, profileRepo.observeProfile().first()!!.totalXp)
+
+        // Verify stages, skills, and topic state are untouched.
+        assertEquals(mapOf("adv.g1.add20.EASY" to 3), LocalStageRepository(database, Dispatchers.Unconfined).observeStars().first())
+        assertEquals(mapOf("anzan" to 5), LocalSkillRepository(database, Dispatchers.Unconfined).observeBest().first())
+        assertEquals(120, LocalPracticeRepository(database, Dispatchers.Unconfined).topicProgress("g1.add20", 20100).xpToday)
     }
 }

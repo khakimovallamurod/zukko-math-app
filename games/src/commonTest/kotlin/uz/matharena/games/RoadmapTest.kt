@@ -114,6 +114,7 @@ class RoadmapTest {
         override suspend fun updateReduceMotion(enabled: Boolean) = Unit
         override suspend fun updateSoundEnabled(enabled: Boolean) = Unit
         override suspend fun updateMusicEnabled(enabled: Boolean) = Unit
+        override suspend fun updateHapticsEnabled(enabled: Boolean) = Unit
         override suspend fun updatePersonalInfo(personal: PersonalInfo) = Unit
         override suspend fun addRewards(xp: Int, coins: Int) = profile.update { it?.copy(coins = it.coins + coins) }
     }

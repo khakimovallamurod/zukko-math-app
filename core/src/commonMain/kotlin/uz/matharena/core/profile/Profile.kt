@@ -25,6 +25,8 @@ data class Profile(
     val soundEnabled: Boolean = true,
     /** O'yin paytidagi sokin fon musiqasi. */
     val musicEnabled: Boolean = true,
+    /** Tugmalar va javoblarda yengil tebranish. */
+    val hapticsEnabled: Boolean = true,
 ) {
     /** Ekranda ko'rsatiladigan ism: bola yozgan ism, bo'lmasa taxallus (1-bosqich profillari). */
     val displayName: String get() = personal.fullName.ifEmpty { nickname }

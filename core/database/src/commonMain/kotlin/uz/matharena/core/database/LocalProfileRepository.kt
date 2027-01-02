@@ -85,12 +85,16 @@ class LocalProfileRepository(
         withContext(ioDispatcher) { queries.updateMusicEnabled(if (enabled) 1L else 0L) }
     }
 
+    override suspend fun updateHapticsEnabled(enabled: Boolean) {
+        withContext(ioDispatcher) { queries.updateHapticsEnabled(if (enabled) 1L else 0L) }
+    }
+
     private fun LocalProfile.toProfile() = Profile(
         nickname = nickname,
         avatarId = avatar_id.toInt(),
         grade = GradeLevel(grade.toInt()),
         language = AppLanguage.fromCode(language),
-        themeMode = ThemeMode.entries.firstOrNull { it.name == theme_mode } ?: ThemeMode.SYSTEM,
+        themeMode = ThemeMode.entries.firstOrNull { it.name == theme_mode } ?: ThemeMode.LIGHT,
         totalXp = total_xp,
         coins = coins,
         voiceEnabled = voice_enabled != 0L,
@@ -98,5 +102,6 @@ class LocalProfileRepository(
         reduceMotion = reduce_motion != 0L,
         soundEnabled = sound_enabled != 0L,
         musicEnabled = music_enabled != 0L,
+        hapticsEnabled = haptics_enabled != 0L,
     )
 }

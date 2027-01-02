@@ -32,10 +32,13 @@ class AndroidSoundPlayer(context: Context) : SoundPlayer {
         )
     }
 
-    override fun play(effect: SoundEffect) {
+    override fun play(effect: SoundEffect) = play(effect, pitch = 1f)
+
+    override fun play(effect: SoundEffect, pitch: Float) {
         val id = ids[effect] ?: return
         // Hali yuklanmagan ovoz o'tkazib yuboriladi (ilova endi ochilgan bo'lsa).
-        if (id in loaded) pool.play(id, EFFECT_VOLUME, EFFECT_VOLUME, 1, 0, 1f)
+        val rate = pitch.coerceIn(0.8f, 1.5f)
+        if (id in loaded) pool.play(id, EFFECT_VOLUME, EFFECT_VOLUME, 1, 0, rate)
     }
 
     override fun startMusic() {

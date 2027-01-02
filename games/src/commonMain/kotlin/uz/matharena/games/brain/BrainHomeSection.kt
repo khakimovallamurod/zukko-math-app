@@ -25,8 +25,8 @@ private val homeExercises = listOf(
 )
 
 /**
- * Bosh sahifadagi aql bloki: "Bugungi miya mashqi" katta kartasi, keyin 6 ta mashq rekordlari bilan
- * va "Hammasi →" (tez hisoblash usullari, "Mening o'sishim").
+ * Bosh sahifadagi aql bloki: "Bugungi miya mashqi" katta kartasi, keyin 6 ta rang-barang mashq
+ * rekordlari bilan va "Hammasi →".
  */
 @Composable
 fun BrainHomeSection(viewModel: BrainHubViewModel, onOpen: (gameId: String) -> Unit) {
@@ -43,10 +43,12 @@ fun BrainHomeSection(viewModel: BrainHubViewModel, onOpen: (gameId: String) -> U
         SectionHeader(strings.brainTitle, action = strings.seeAll, onAction = { onOpen(GameIds.BRAIN) })
         TwoColumnGrid(homeExercises) { gameId, modifier ->
             val record = recordText(strings, gameId, state.records)
+            val world = MathArena.gameWorld(gameId)
             ActionTile(
                 icon = Images.game(gameId),
                 title = strings.gameTitle(gameId),
                 subtitle = record,
+                accent = world.accent,
                 onClick = { onOpen(gameId) },
                 modifier = modifier,
             )

@@ -7,6 +7,7 @@ import androidx.compose.material3.Shapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import uz.matharena.core.model.AppLanguage
@@ -15,31 +16,31 @@ import uz.matharena.designsystem.i18n.LocalStrings
 import uz.matharena.designsystem.i18n.Strings
 import uz.matharena.designsystem.i18n.stringsFor
 
-/** O'lchamlar. Tugma balandligi kamida 56 dp, 1–4-sinf rejimida 72 dp. */
+/** O'lchamlar. Barcha tugmalar kamida 48 dp; 1–4-sinf rejimida yanada qulay. */
 data class Dimensions(
     val buttonHeight: Dp,
     val answerButtonHeight: Dp,
-    val screenPadding: Dp = 20.dp,
-    val gap: Dp = 16.dp,
+    val screenPadding: Dp = 18.dp,
+    val gap: Dp = 14.dp,
 )
 
 private val StandardDimensions = Dimensions(buttonHeight = 56.dp, answerButtonHeight = 72.dp)
-private val PrimaryGradeDimensions = Dimensions(buttonHeight = 72.dp, answerButtonHeight = 88.dp)
+private val PrimaryGradeDimensions = Dimensions(buttonHeight = 68.dp, answerButtonHeight = 84.dp)
 
-/** `true` — bezak animatsiyalari (yulduz portlashi, ekran o'tishlari) o'chiriladi. */
-val LocalReduceMotion = androidx.compose.runtime.staticCompositionLocalOf { false }
+/** `true` — bezak animatsiyalari (portlash, silkinish, sakrash, o'tishlar) o'chiriladi. */
+val LocalReduceMotion = staticCompositionLocalOf { false }
 
-val LocalDimensions = androidx.compose.runtime.staticCompositionLocalOf { StandardDimensions }
+val LocalDimensions = staticCompositionLocalOf { StandardDimensions }
 
 private val MathArenaShapes = Shapes(
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(20.dp),
-    large = RoundedCornerShape(28.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(22.dp),
 )
 
 @Composable
 fun MathArenaTheme(
-    themeMode: ThemeMode = ThemeMode.SYSTEM,
+    themeMode: ThemeMode = ThemeMode.LIGHT,
     language: AppLanguage = AppLanguage.UZBEK,
     largeMode: Boolean = false,
     reduceMotion: Boolean = false,
@@ -58,7 +59,7 @@ fun MathArenaTheme(
     ) {
         MaterialTheme(
             colorScheme = if (dark) DarkColors else LightColors,
-            typography = mathArenaTypography(scale = if (largeMode) 1.25f else 1f),
+            typography = mathArenaTypography(scale = if (largeMode) 1.15f else 1f),
             shapes = MathArenaShapes,
             content = content,
         )
@@ -74,4 +75,8 @@ object MathArena {
 
     val dimensions: Dimensions
         @Composable @ReadOnlyComposable get() = LocalDimensions.current
+
+    @Composable
+    @ReadOnlyComposable
+    fun gameWorld(gameId: String): GameWorldColors = gameWorldColors(gameId, LocalExtraColors.current.isDark)
 }

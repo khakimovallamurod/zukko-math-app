@@ -14,6 +14,7 @@ sealed interface SettingsIntent {
     data class ChangeReduceMotion(val enabled: Boolean) : SettingsIntent
     data class ChangeSound(val enabled: Boolean) : SettingsIntent
     data class ChangeMusic(val enabled: Boolean) : SettingsIntent
+    data class ChangeHaptics(val enabled: Boolean) : SettingsIntent
 }
 
 /** Sozlamalar profilda saqlanadi; ekran profilni ilova holatidan oladi, shuning uchun bu yerda holat yo'q. */
@@ -29,6 +30,7 @@ class SettingsViewModel(private val profileRepository: ProfileRepository) :
                 is SettingsIntent.ChangeReduceMotion -> profileRepository.updateReduceMotion(intent.enabled)
                 is SettingsIntent.ChangeSound -> profileRepository.updateSoundEnabled(intent.enabled)
                 is SettingsIntent.ChangeMusic -> profileRepository.updateMusicEnabled(intent.enabled)
+                is SettingsIntent.ChangeHaptics -> profileRepository.updateHapticsEnabled(intent.enabled)
             }
         }
     }

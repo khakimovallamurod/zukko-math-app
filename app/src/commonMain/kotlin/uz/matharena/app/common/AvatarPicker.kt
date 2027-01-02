@@ -28,8 +28,8 @@ fun AvatarPicker(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Mo
     val description = MathArena.strings.avatarDescription
     FlowRow(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         repeat(Images.avatarCount) { id ->
             val isSelected = id == selected
@@ -37,9 +37,9 @@ fun AvatarPicker(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Mo
                 Images.avatar(id),
                 contentDescription = "$description ${id + 1}",
                 modifier = Modifier
-                    .size(64.dp)
+                    .size(56.dp)
                     .clip(CircleShape)
-                    .border(4.dp, if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent, CircleShape)
+                    .border(3.dp, if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent, CircleShape)
                     .semantics { this.selected = isSelected }
                     .clickable(role = Role.RadioButton) { onSelect(id) }
                     .padding(2.dp),

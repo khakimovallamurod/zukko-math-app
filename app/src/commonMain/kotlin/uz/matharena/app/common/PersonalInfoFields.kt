@@ -36,7 +36,7 @@ fun PersonalInfoFields(
         NameField(strings.lastNameLabel, info.lastName) { onChange(info.copy(lastName = it)) }
         Text(strings.optionalHint, style = MaterialTheme.typography.bodySmall, color = MathArena.extraColors.muted)
         Text(strings.ageTitle, style = MaterialTheme.typography.titleMedium)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             PersonalInfo.ages.forEach { age ->
                 FilterChip(
                     selected = info.age == age,

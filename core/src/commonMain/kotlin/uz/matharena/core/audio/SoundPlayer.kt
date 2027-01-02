@@ -19,6 +19,9 @@ enum class SoundEffect {
 interface SoundPlayer {
     fun play(effect: SoundEffect)
 
+    /** Comboda balandroq ohangda chalish uchun (0.8..1.5 oralig'ida). */
+    fun play(effect: SoundEffect, pitch: Float) = play(effect)
+
     /** Sokin fon musiqasi halqada chaladi; allaqachon chalinayotgan bo'lsa hech narsa qilmaydi. */
     fun startMusic()
 

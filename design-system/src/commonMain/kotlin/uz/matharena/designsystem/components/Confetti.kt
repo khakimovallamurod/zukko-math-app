@@ -19,7 +19,12 @@ import kotlin.random.Random
 import uz.matharena.designsystem.theme.LocalReduceMotion
 
 private val confettiColors = listOf(
-    Color(0xFFFF6B6B), Color(0xFFFFB020), Color(0xFF22B573), Color(0xFF1E88E5), Color(0xFF9D4EDD), Color(0xFFFF8FB1),
+    Color(0xFF2F5BEA),
+    Color(0xFFFFC53D),
+    Color(0xFF17B890),
+    Color(0xFFFF5A5F),
+    Color(0xFF2FA4E7),
+    Color(0xFF0D9488),
 )
 
 private class Piece(

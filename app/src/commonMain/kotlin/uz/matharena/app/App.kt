@@ -74,8 +74,11 @@ import uz.matharena.core.profile.Profile
 import uz.matharena.core.audio.SoundPlayer
 import uz.matharena.core.speech.Speaker
 import uz.matharena.designsystem.components.ErrorView
+import uz.matharena.designsystem.components.GridPaperBackground
+import uz.matharena.designsystem.components.HapticsSettings
 import uz.matharena.designsystem.components.Images
 import uz.matharena.designsystem.components.LoadingView
+import uz.matharena.designsystem.components.LocalHaptics
 import uz.matharena.designsystem.components.LocalSound
 import uz.matharena.designsystem.components.LocalSpeech
 import uz.matharena.designsystem.components.SoundSettings
@@ -129,7 +132,7 @@ fun App() {
     val language = profile?.language ?: (appState as? AppState.NeedsOnboarding)?.language ?: AppLanguage.UZBEK
 
     MathArenaTheme(
-        themeMode = profile?.themeMode ?: ThemeMode.SYSTEM,
+        themeMode = profile?.themeMode ?: ThemeMode.LIGHT,
         language = language,
         largeMode = profile?.grade?.isPrimary ?: true,
         reduceMotion = profile?.reduceMotion ?: false,
@@ -144,10 +147,13 @@ fun App() {
             effects = profile?.soundEnabled ?: true,
             music = profile?.musicEnabled ?: true,
         )
-        CompositionLocalProvider(LocalSpeech provides speech, LocalSound provides sound) {
+        val haptics = HapticsSettings(enabled = profile?.hapticsEnabled ?: true)
+        CompositionLocalProvider(LocalSpeech provides speech, LocalSound provides sound, LocalHaptics provides haptics) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                Box(Modifier.safeDrawingPadding()) {
-                    AppNavHost(appState, language, onIntent = appViewModel::onIntent)
+                GridPaperBackground(Modifier.fillMaxSize()) {
+                    Box(Modifier.safeDrawingPadding()) {
+                        AppNavHost(appState, language, onIntent = appViewModel::onIntent)
+                    }
                 }
             }
         }

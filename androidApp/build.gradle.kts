@@ -20,8 +20,14 @@ android {
 
     // Yuklash kaliti (upload key) faqat CI'da, GitHub Secrets'dan keladi; repoda kalit ham, parol ham yo'q.
     val keystorePath = System.getenv("ZUKKO_KEYSTORE_FILE")
-    if (keystorePath != null) {
-        signingConfigs {
+    signingConfigs {
+        create("debugConfig") {
+            storeFile = file("${rootDir}/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+        if (keystorePath != null) {
             create("release") {
                 storeFile = file(keystorePath)
                 storePassword = System.getenv("ZUKKO_KEYSTORE_PASSWORD")
@@ -32,6 +38,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debugConfig")
+        }
         release {
             signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
@@ -51,3 +60,29 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.koin.android)
 }
+
+val mirrorDebugApk = tasks.register<Copy>("mirrorDebugApkToAppOutputs") {
+    dependsOn("packageDebug")
+    from(layout.buildDirectory.file("outputs/apk/debug/androidApp-debug.apk"))
+    into(rootProject.layout.projectDirectory.dir("app/build/outputs/apk/debug"))
+    rename("androidApp-debug.apk", "app-debug.apk")
+}
+
+val mirrorDebugMetadata = tasks.register("mirrorDebugMetadataToAppOutputs") {
+    dependsOn("packageDebug", mirrorDebugApk)
+    val srcMeta = layout.buildDirectory.file("outputs/apk/debug/output-metadata.json")
+    val dstMeta = rootProject.layout.projectDirectory.file("app/build/outputs/apk/debug/output-metadata.json")
+    inputs.file(srcMeta)
+    outputs.file(dstMeta)
+    doLast {
+        if (srcMeta.get().asFile.exists()) {
+            val text = srcMeta.get().asFile.readText()
+            dstMeta.asFile.writeText(text.replace("androidApp-debug.apk", "app-debug.apk"))
+        }
+    }
+}
+
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+    finalizedBy(mirrorDebugMetadata)
+}
+

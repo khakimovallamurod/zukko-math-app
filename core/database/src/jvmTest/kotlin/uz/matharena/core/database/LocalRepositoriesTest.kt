@@ -27,7 +27,7 @@ class LocalRepositoriesTest {
             val created = awaitItem()!!
             assertEquals("Lochin7", created.nickname)
             assertEquals(GradeLevel(2), created.grade)
-            assertEquals(ThemeMode.SYSTEM, created.themeMode)
+            assertEquals(ThemeMode.LIGHT, created.themeMode)
             assertEquals(0, created.totalXp)
 
             profiles.updateLanguage(AppLanguage.RUSSIAN)

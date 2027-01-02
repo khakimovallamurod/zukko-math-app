@@ -10,10 +10,14 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import uz.matharena.core.audio.SoundEffect
 import uz.matharena.core.audio.SoundPlayer
 
+/** Ketma-ket to'g'ri javoblar (combo) ohangini sekin ko'taradi: 1.0 → 1.38. */
+fun comboPitch(streak: Int): Float =
+    (1f + (streak - 1).coerceAtLeast(0) * 0.045f).coerceAtMost(1.38f)
+
 /** Ovoz sozlamalari: [effects] — qisqa ovozlar, [music] — o'yin paytidagi fon musiqasi. */
 data class SoundSettings(val player: SoundPlayer?, val effects: Boolean, val music: Boolean) {
-    fun play(effect: SoundEffect) {
-        if (effects) player?.play(effect)
+    fun play(effect: SoundEffect, pitch: Float = 1f) {
+        if (effects) player?.play(effect, pitch)
     }
 }
 
@@ -45,11 +49,11 @@ fun GameMusic() {
     }
 }
 
-/** [key] o'zgarganda (masalan, yangi natija) [effect] ni bir marta chaladi; `key == null` — hech narsa. */
+/** [key] o'zgarganda [effect] ni bir marta chaladi; `key == null` — hech narsa. */
 @Composable
-fun PlaySoundOnce(key: Any?, effect: SoundEffect) {
+fun PlaySoundOnce(key: Any?, effect: SoundEffect, pitch: Float = 1f) {
     val sound = LocalSound.current
     LaunchedEffect(key) {
-        if (key != null) sound.play(effect)
+        if (key != null) sound.play(effect, pitch)
     }
 }

@@ -60,6 +60,7 @@ class AppViewModelTest {
         override suspend fun updateReduceMotion(enabled: Boolean) = profile.update { it?.copy(reduceMotion = enabled) }
         override suspend fun updateSoundEnabled(enabled: Boolean) = profile.update { it?.copy(soundEnabled = enabled) }
         override suspend fun updateMusicEnabled(enabled: Boolean) = profile.update { it?.copy(musicEnabled = enabled) }
+        override suspend fun updateHapticsEnabled(enabled: Boolean) = profile.update { it?.copy(hapticsEnabled = enabled) }
     }
 
     @Test

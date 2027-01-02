@@ -33,6 +33,8 @@ interface ProfileRepository {
 
     suspend fun updateMusicEnabled(enabled: Boolean)
 
+    suspend fun updateHapticsEnabled(enabled: Boolean)
+
     suspend fun updatePersonalInfo(personal: PersonalInfo)
 
     /** O'yindan tashqari mukofot (masalan, xazina sandig'i). */
